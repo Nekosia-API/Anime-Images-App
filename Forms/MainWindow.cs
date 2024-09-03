@@ -9,17 +9,14 @@ public partial class MainWindow : Form
 
 	static MainWindow()
 	{
-		HttpClient = new HttpClient
-		{
-			DefaultRequestHeaders = { { "User-Agent", "NekoImagesApp/1.0" } }
-		};
+		HttpClient = new HttpClient { DefaultRequestHeaders = { { "User-Agent", "NekoImagesApp/1.0" } } };
 	}
 
 	public MainWindow()
 	{
 		InitializeComponent();
 		InitializeWebView();
-		FetchCatGirlImage();
+		FetchImage("https://api.nekosia.cat/api/v1/images/catgirl");
 	}
 
 	private async void InitializeWebView()
@@ -30,17 +27,14 @@ public partial class MainWindow : Form
 		await webView21.EnsureCoreWebView2Async(webView2Environment).ConfigureAwait(false);
 	}
 
-	private async void FetchCatGirlImage()
+	private async void FetchImage(string url)
 	{
-		const string url = "https://api.nekosia.cat/api/v1/images/catgirl";
-
 		try
 		{
 			HttpResponseMessage response = await HttpClient.GetAsync(url).ConfigureAwait(true);
 			response.EnsureSuccessStatusCode();
 
 			string responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(true);
-			;
 			NekosiaResponse? responseData = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
 
 			if (responseData is not null) webView21.Source = new Uri(responseData.Image.Original.Url);
