@@ -7,7 +7,6 @@ namespace NekoImages.Forms;
 public partial class MainWindow : Form
 {
 	private const string CatGirlEndpoint = "https://api.nekosia.cat/api/v1/images/catgirl";
-
 	private static readonly HttpClient HttpClient;
 	private static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 
@@ -33,15 +32,15 @@ public partial class MainWindow : Form
 			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
 				$"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{webView21.CoreWebView2.Environment.BrowserVersionString} Safari/537.36");
 
-			FetchImage(CatGirlEndpoint);
+			await FetchImage(CatGirlEndpoint).ConfigureAwait(true);
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show($@"Failed to initialize WebView2: {ex.Message}");
+			MessageBox.Show($@"Failed to initialize WebView2: {ex.Message}", "Initialization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
-	private async void FetchImage(string url)
+	private async Task FetchImage(string url)
 	{
 		try
 		{
@@ -51,11 +50,18 @@ public partial class MainWindow : Form
 			string responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(true);
 			NekosiaResponse? responseData = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
 
-			if (responseData is not null) webView21.Source = new Uri(responseData.Image.Original.Url);
+			if (responseData?.Image?.Original?.Url is not null)
+				webView21.Source = new Uri(responseData.Image.Original.Url);
+			else
+				MessageBox.Show(@"No image data received from the API.", @"Image Fetch Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 		catch (HttpRequestException e)
 		{
-			MessageBox.Show($@"Error fetching image: {e.Message}");
+			MessageBox.Show($@"Error fetching image: {e.Message}", @"Network Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+		catch (Exception e)
+		{
+			MessageBox.Show($@"Unexpected error: {e.Message}", @"Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 }
