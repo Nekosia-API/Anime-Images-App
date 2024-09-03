@@ -63,6 +63,7 @@ namespace NekoImages.Forms
 				rjButton1.BorderColor = Color.PaleVioletRed;
 				rjButton1.BorderRadius = 5;
 				rjButton1.BorderSize = 0;
+				rjButton1.Cursor = Cursors.Hand;
 				rjButton1.FlatAppearance.BorderSize = 0;
 				rjButton1.FlatStyle = FlatStyle.Flat;
 				rjButton1.ForeColor = Color.White;
@@ -83,6 +84,7 @@ namespace NekoImages.Forms
 				rjButton2.BorderColor = Color.PaleVioletRed;
 				rjButton2.BorderRadius = 5;
 				rjButton2.BorderSize = 0;
+				rjButton2.Cursor = Cursors.Hand;
 				rjButton2.FlatAppearance.BorderSize = 0;
 				rjButton2.FlatStyle = FlatStyle.Flat;
 				rjButton2.ForeColor = Color.White;
@@ -103,6 +105,7 @@ namespace NekoImages.Forms
 				rjButton3.BorderColor = Color.PaleVioletRed;
 				rjButton3.BorderRadius = 5;
 				rjButton3.BorderSize = 0;
+				rjButton3.Cursor = Cursors.Hand;
 				rjButton3.FlatAppearance.BorderSize = 0;
 				rjButton3.FlatStyle = FlatStyle.Flat;
 				rjButton3.ForeColor = Color.White;
@@ -123,6 +126,7 @@ namespace NekoImages.Forms
 				rjButton4.BorderColor = Color.PaleVioletRed;
 				rjButton4.BorderRadius = 5;
 				rjButton4.BorderSize = 0;
+				rjButton4.Cursor = Cursors.Hand;
 				rjButton4.FlatAppearance.BorderSize = 0;
 				rjButton4.FlatStyle = FlatStyle.Flat;
 				rjButton4.ForeColor = Color.White;
@@ -168,6 +172,7 @@ namespace NekoImages.Forms
 				rjButton5.BorderColor = Color.PaleVioletRed;
 				rjButton5.BorderRadius = 5;
 				rjButton5.BorderSize = 0;
+				rjButton5.Cursor = Cursors.Hand;
 				rjButton5.FlatAppearance.BorderSize = 0;
 				rjButton5.FlatStyle = FlatStyle.Flat;
 				rjButton5.ForeColor = Color.White;
@@ -187,6 +192,7 @@ namespace NekoImages.Forms
 				rjButton6.BorderColor = Color.PaleVioletRed;
 				rjButton6.BorderRadius = 5;
 				rjButton6.BorderSize = 0;
+				rjButton6.Cursor = Cursors.Hand;
 				rjButton6.FlatAppearance.BorderSize = 0;
 				rjButton6.FlatStyle = FlatStyle.Flat;
 				rjButton6.ForeColor = Color.White;
@@ -206,6 +212,7 @@ namespace NekoImages.Forms
 				rjButton7.BorderColor = Color.PaleVioletRed;
 				rjButton7.BorderRadius = 5;
 				rjButton7.BorderSize = 0;
+				rjButton7.Cursor = Cursors.Hand;
 				rjButton7.FlatAppearance.BorderSize = 0;
 				rjButton7.FlatStyle = FlatStyle.Flat;
 				rjButton7.ForeColor = Color.White;

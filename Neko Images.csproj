@@ -18,6 +18,7 @@
     <Title>Random Anime Images</Title>
     <Product>Random Anime Images</Product>
     <ApplicationIcon>Assets\cat-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -31,11 +32,7 @@
   <ItemGroup>
     <None Remove=".editorconfig" />
     <None Remove=".gitignore" />
-    <None Remove="LICENSE" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
+    <None Remove="Neko Images.sln.DotSettings" />
   </ItemGroup>
 
   <ItemGroup>
@@ -44,13 +41,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Content Include="assets\cat-icon.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Update="assets\nekosia-icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
@@ -61,18 +60,6 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="assets\nekosia-icon.ico">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
 
   <ItemGroup>
     <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
