@@ -30,10 +30,8 @@ public partial class MainWindow : Form
 			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, userDataFolder).ConfigureAwait(true);
 			await webView21.EnsureCoreWebView2Async(webView2Environment).ConfigureAwait(true);
 
-			string browserVersion = webView21.CoreWebView2.Environment.BrowserVersionString;
-			HttpClient.DefaultRequestHeaders.UserAgent.Clear();
 			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
-				$"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{browserVersion} Safari/537.36");
+				$"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{webView21.CoreWebView2.Environment.BrowserVersionString} Safari/537.36");
 
 			FetchImage(CatGirlEndpoint);
 		}
@@ -57,7 +55,7 @@ public partial class MainWindow : Form
 		}
 		catch (HttpRequestException e)
 		{
-			MessageBox.Show($"Error fetching image: {e.Message}");
+			MessageBox.Show($@"Error fetching image: {e.Message}");
 		}
 	}
 }
