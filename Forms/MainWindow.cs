@@ -1,15 +1,17 @@
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
+using System.Reflection;
 
 namespace NekoImages.Forms;
 
 public partial class MainWindow : Form
 {
 	private static readonly HttpClient HttpClient;
+	private static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 
 	static MainWindow()
 	{
-		HttpClient = new HttpClient { DefaultRequestHeaders = { { "User-Agent", "NekoImagesApp/1.0" } } };
+		HttpClient = new HttpClient { DefaultRequestHeaders = { { "User-Agent", $"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat)" } } };
 	}
 
 	public MainWindow()
