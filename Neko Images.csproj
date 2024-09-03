@@ -3,15 +3,20 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
-    <RootNamespace>Neko_Images</RootNamespace>
+    <RootNamespace>NekoImages</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove=".editorconfig" />
     <None Remove=".gitignore" />
     <None Remove="LICENSE" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
   </ItemGroup>
 
 </Project>
