@@ -17,6 +17,7 @@ public partial class MainWindow : Form
 	public MainWindow()
 	{
 		InitializeComponent();
+		WindowState = FormWindowState.Maximized;
 	}
 
 	private void MainWindow_Load(object sender, EventArgs e)
@@ -60,12 +61,34 @@ public partial class MainWindow : Form
 			response.EnsureSuccessStatusCode();
 
 			string responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(true);
-			NekosiaResponse? responseData = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
+			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
 
-			if (responseData?.Image?.Original?.Url is not null)
-				webView21.Source = new Uri(responseData.Image.Original.Url);
+			if (res?.Image?.Original?.Url is not null)
+			{
+				webView21.Source = new Uri(res.Image.Original.Url);
+
+				animeTitleLabel.Text = res?.Anime?.Title ?? "Unknown";
+				characterNameLabel.Text = res?.Anime?.Character ?? "Unknown";
+				categoryLabel.Text = res?.Category?.ToUpper() ?? "Unknown";
+
+				ToolTip toolTip = new();
+
+				string tagsStr = res?.Tags != null ? string.Join(", ", res.Tags) : "No tags";
+				tagsLabel.Text = tagsStr;
+				toolTip.SetToolTip(tagsLabel, tagsStr);
+
+				string? sourceUrlStr = res?.Source?.Url?.Replace("http://", "").Replace("https://", "");
+				sourceLinkLabel.Text = sourceUrlStr;
+				toolTip.SetToolTip(sourceLinkLabel, sourceUrlStr);
+
+				string booruUrl = $@"https://nekosia.cat/booru/tags/{res?.Category}/{res?.Id}";
+				booruLinkLabel.Text = $@"View on Nekosia Booru ({res?.Category}/{res?.Id});";
+				booruLinkLabel.LinkClicked += (_, _) => { webView21.Source = new Uri(booruUrl); };
+			}
 			else
+			{
 				MessageBox.Show(@"No image data received from the API.", @"Image Fetch Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			}
 		}
 		catch (HttpRequestException e)
 		{

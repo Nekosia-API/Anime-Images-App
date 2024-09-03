@@ -28,6 +28,7 @@ namespace NekoImages.Forms
 		  /// </summary>
 		  private void InitializeComponent()
 		  {
+				components = new System.ComponentModel.Container();
 				webView21 = new Microsoft.Web.WebView2.WinForms.WebView2();
 				rjButton1 = new RjButton();
 				rjButton2 = new RjButton();
@@ -38,6 +39,19 @@ namespace NekoImages.Forms
 				rjButton5 = new RjButton();
 				rjButton6 = new RjButton();
 				rjButton7 = new RjButton();
+				label3 = new Label();
+				label5 = new Label();
+				label7 = new Label();
+				label9 = new Label();
+				label8 = new Label();
+				sourceLinkLabel = new LinkLabel();
+				booruLinkLabel = new LinkLabel();
+				tagsLabel = new Label();
+				characterNameLabel = new Label();
+				animeTitleLabel = new Label();
+				toolTip1 = new ToolTip(components);
+				categoryLabel = new Label();
+				label6 = new Label();
 				((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 				SuspendLayout();
 				// 
@@ -224,12 +238,184 @@ namespace NekoImages.Forms
 				rjButton7.TextColor = Color.White;
 				rjButton7.UseVisualStyleBackColor = false;
 				// 
+				// label3
+				// 
+				label3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label3.AutoSize = true;
+				label3.BackColor = Color.Transparent;
+				label3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label3.ForeColor = Color.White;
+				label3.Location = new Point(1296, 740);
+				label3.Name = "label3";
+				label3.Size = new Size(88, 20);
+				label3.TabIndex = 13;
+				label3.Text = "Anime Title:";
+				// 
+				// label5
+				// 
+				label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label5.AutoSize = true;
+				label5.BackColor = Color.Transparent;
+				label5.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label5.ForeColor = Color.White;
+				label5.Location = new Point(1296, 764);
+				label5.Name = "label5";
+				label5.Size = new Size(75, 20);
+				label5.TabIndex = 14;
+				label5.Text = "Character:";
+				// 
+				// label7
+				// 
+				label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label7.AutoSize = true;
+				label7.BackColor = Color.Transparent;
+				label7.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label7.ForeColor = Color.White;
+				label7.Location = new Point(1296, 806);
+				label7.Name = "label7";
+				label7.Size = new Size(41, 20);
+				label7.TabIndex = 15;
+				label7.Text = "Tags:";
+				// 
+				// label9
+				// 
+				label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label9.AutoSize = true;
+				label9.BackColor = Color.Transparent;
+				label9.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label9.ForeColor = Color.White;
+				label9.Location = new Point(1296, 871);
+				label9.Name = "label9";
+				label9.Size = new Size(57, 20);
+				label9.TabIndex = 16;
+				label9.Text = "Source:";
+				// 
+				// label8
+				// 
+				label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label8.AutoSize = true;
+				label8.BackColor = Color.Transparent;
+				label8.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label8.ForeColor = Color.White;
+				label8.Location = new Point(1296, 895);
+				label8.Name = "label8";
+				label8.Size = new Size(52, 20);
+				label8.TabIndex = 17;
+				label8.Text = "Booru:";
+				// 
+				// sourceLinkLabel
+				// 
+				sourceLinkLabel.ActiveLinkColor = Color.DeepSkyBlue;
+				sourceLinkLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				sourceLinkLabel.BackColor = Color.Transparent;
+				sourceLinkLabel.DisabledLinkColor = Color.FromArgb(64, 64, 64);
+				sourceLinkLabel.Font = new Font("Segoe UI", 11.25F);
+				sourceLinkLabel.ForeColor = Color.DodgerBlue;
+				sourceLinkLabel.LinkBehavior = LinkBehavior.HoverUnderline;
+				sourceLinkLabel.LinkColor = Color.DodgerBlue;
+				sourceLinkLabel.Location = new Point(1394, 871);
+				sourceLinkLabel.Name = "sourceLinkLabel";
+				sourceLinkLabel.Size = new Size(361, 20);
+				sourceLinkLabel.TabIndex = 18;
+				sourceLinkLabel.TabStop = true;
+				sourceLinkLabel.Text = "linkLabel";
+				// 
+				// booruLinkLabel
+				// 
+				booruLinkLabel.ActiveLinkColor = Color.DeepSkyBlue;
+				booruLinkLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				booruLinkLabel.BackColor = Color.Transparent;
+				booruLinkLabel.DisabledLinkColor = Color.FromArgb(64, 64, 64);
+				booruLinkLabel.Font = new Font("Segoe UI", 11.25F);
+				booruLinkLabel.ForeColor = Color.DodgerBlue;
+				booruLinkLabel.LinkBehavior = LinkBehavior.HoverUnderline;
+				booruLinkLabel.LinkColor = Color.DodgerBlue;
+				booruLinkLabel.Location = new Point(1394, 895);
+				booruLinkLabel.Name = "booruLinkLabel";
+				booruLinkLabel.Size = new Size(361, 20);
+				booruLinkLabel.TabIndex = 19;
+				booruLinkLabel.TabStop = true;
+				booruLinkLabel.Text = "linkLabel";
+				// 
+				// tagsLabel
+				// 
+				tagsLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				tagsLabel.BackColor = Color.Transparent;
+				tagsLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				tagsLabel.ForeColor = Color.White;
+				tagsLabel.Location = new Point(1394, 806);
+				tagsLabel.Name = "tagsLabel";
+				tagsLabel.Size = new Size(361, 61);
+				tagsLabel.TabIndex = 20;
+				tagsLabel.Text = "label\r\nlabel\r\nlabel";
+				// 
+				// characterNameLabel
+				// 
+				characterNameLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				characterNameLabel.BackColor = Color.Transparent;
+				characterNameLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				characterNameLabel.ForeColor = Color.White;
+				characterNameLabel.Location = new Point(1394, 764);
+				characterNameLabel.Name = "characterNameLabel";
+				characterNameLabel.Size = new Size(361, 20);
+				characterNameLabel.TabIndex = 21;
+				characterNameLabel.Text = "label";
+				// 
+				// animeTitleLabel
+				// 
+				animeTitleLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				animeTitleLabel.BackColor = Color.Transparent;
+				animeTitleLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				animeTitleLabel.ForeColor = Color.White;
+				animeTitleLabel.Location = new Point(1394, 740);
+				animeTitleLabel.Name = "animeTitleLabel";
+				animeTitleLabel.Size = new Size(361, 20);
+				animeTitleLabel.TabIndex = 22;
+				animeTitleLabel.Text = "label";
+				// 
+				// categoryLabel
+				// 
+				categoryLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				categoryLabel.BackColor = Color.Transparent;
+				categoryLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				categoryLabel.ForeColor = Color.White;
+				categoryLabel.Location = new Point(1394, 785);
+				categoryLabel.Name = "categoryLabel";
+				categoryLabel.Size = new Size(361, 20);
+				categoryLabel.TabIndex = 24;
+				categoryLabel.Text = "label";
+				// 
+				// label6
+				// 
+				label6.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				label6.AutoSize = true;
+				label6.BackColor = Color.Transparent;
+				label6.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				label6.ForeColor = Color.White;
+				label6.Location = new Point(1296, 785);
+				label6.Name = "label6";
+				label6.Size = new Size(72, 20);
+				label6.TabIndex = 23;
+				label6.Text = "Category:";
+				// 
 				// MainWindow
 				// 
 				AutoScaleDimensions = new SizeF(96F, 96F);
 				AutoScaleMode = AutoScaleMode.Dpi;
 				BackColor = SystemColors.Desktop;
 				ClientSize = new Size(1767, 924);
+				Controls.Add(categoryLabel);
+				Controls.Add(label6);
+				Controls.Add(animeTitleLabel);
+				Controls.Add(characterNameLabel);
+				Controls.Add(tagsLabel);
+				Controls.Add(booruLinkLabel);
+				Controls.Add(sourceLinkLabel);
+				Controls.Add(label8);
+				Controls.Add(label9);
+				Controls.Add(label7);
+				Controls.Add(label5);
+				Controls.Add(label3);
 				Controls.Add(rjButton7);
 				Controls.Add(rjButton6);
 				Controls.Add(rjButton5);
@@ -262,5 +448,18 @@ namespace NekoImages.Forms
 		  private RjButton rjButton5;
 		  private RjButton rjButton6;
 		  private RjButton rjButton7;
+		  private Label label3;
+		  private Label label5;
+		  private Label label9;
+		  private Label label7;
+		  private Label label8;
+		  private LinkLabel sourceLinkLabel;
+		  private LinkLabel booruLinkLabel;
+		  private Label tagsLabel;
+		  private Label characterNameLabel;
+		  private Label animeTitleLabel;
+		  private ToolTip toolTip1;
+		  private Label categoryLabel;
+		  private Label label6;
 	 }
 }
