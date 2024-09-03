@@ -24,4 +24,8 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
+  </ItemGroup>
+
 </Project>

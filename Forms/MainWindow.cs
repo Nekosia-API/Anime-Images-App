@@ -64,4 +64,14 @@ public partial class MainWindow : Form
 			MessageBox.Show($@"Unexpected error: {e.Message}", @"Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
+
+	private async void FetchNeko_Click(object sender, EventArgs e)
+	{
+		await FetchImage(CatGirlEndpoint).ConfigureAwait(true);
+	}
+
+	private async void FetchFoxGirl_Click(object sender, EventArgs e)
+	{
+		await FetchImage("https://api.nekosia.cat/api/v1/images/foxgirl").ConfigureAwait(true);
+	}
 }
