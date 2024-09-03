@@ -6,7 +6,6 @@ namespace NekoImages.Forms;
 
 public partial class MainWindow : Form
 {
-	private const string CatGirlEndpoint = "https://api.nekosia.cat/api/v1/images/catgirl";
 	private static readonly HttpClient HttpClient;
 	private static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 
@@ -21,6 +20,11 @@ public partial class MainWindow : Form
 		InitializeWebView();
 	}
 
+	private static string GenerateUrl(string type)
+	{
+		return $"https://api.nekosia.cat/api/v1/images/{type}?session=ip";
+	}
+
 	private async void InitializeWebView()
 	{
 		try
@@ -32,7 +36,7 @@ public partial class MainWindow : Form
 			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
 				$"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{webView21.CoreWebView2.Environment.BrowserVersionString} Safari/537.36");
 
-			await FetchImage(CatGirlEndpoint).ConfigureAwait(true);
+			await FetchImage("catgirl").ConfigureAwait(true);
 		}
 		catch (Exception ex)
 		{
@@ -40,8 +44,10 @@ public partial class MainWindow : Form
 		}
 	}
 
-	private async Task FetchImage(string url)
+	private async Task FetchImage(string type)
 	{
+		string url = GenerateUrl(type);
+
 		try
 		{
 			HttpResponseMessage response = await HttpClient.GetAsync(url).ConfigureAwait(true);
@@ -67,11 +73,16 @@ public partial class MainWindow : Form
 
 	private async void FetchNeko_Click(object sender, EventArgs e)
 	{
-		await FetchImage(CatGirlEndpoint).ConfigureAwait(true);
+		await FetchImage("catgirl").ConfigureAwait(true);
 	}
 
 	private async void FetchFoxGirl_Click(object sender, EventArgs e)
 	{
-		await FetchImage("https://api.nekosia.cat/api/v1/images/foxgirl").ConfigureAwait(true);
+		await FetchImage("foxgirl").ConfigureAwait(true);
+	}
+
+	private async void FetchWolfGirl_Click(object sender, EventArgs e)
+	{
+		await FetchImage("wolf-girl").ConfigureAwait(true);
 	}
 }

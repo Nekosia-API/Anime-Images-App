@@ -32,6 +32,12 @@ namespace NekoImages.Forms
 				rjButton1 = new RjButton();
 				rjButton2 = new RjButton();
 				rjButton3 = new RjButton();
+				rjButton4 = new RjButton();
+				label1 = new Label();
+				label2 = new Label();
+				rjButton5 = new RjButton();
+				rjButton6 = new RjButton();
+				rjButton7 = new RjButton();
 				((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 				SuspendLayout();
 				// 
@@ -60,7 +66,7 @@ namespace NekoImages.Forms
 				rjButton1.FlatAppearance.BorderSize = 0;
 				rjButton1.FlatStyle = FlatStyle.Flat;
 				rjButton1.ForeColor = Color.White;
-				rjButton1.Location = new Point(1296, 12);
+				rjButton1.Location = new Point(1296, 82);
 				rjButton1.Name = "rjButton1";
 				rjButton1.Size = new Size(149, 32);
 				rjButton1.TabIndex = 2;
@@ -80,7 +86,7 @@ namespace NekoImages.Forms
 				rjButton2.FlatAppearance.BorderSize = 0;
 				rjButton2.FlatStyle = FlatStyle.Flat;
 				rjButton2.ForeColor = Color.White;
-				rjButton2.Location = new Point(1451, 12);
+				rjButton2.Location = new Point(1451, 82);
 				rjButton2.Name = "rjButton2";
 				rjButton2.Size = new Size(149, 32);
 				rjButton2.TabIndex = 3;
@@ -100,13 +106,116 @@ namespace NekoImages.Forms
 				rjButton3.FlatAppearance.BorderSize = 0;
 				rjButton3.FlatStyle = FlatStyle.Flat;
 				rjButton3.ForeColor = Color.White;
-				rjButton3.Location = new Point(1606, 12);
+				rjButton3.Location = new Point(1606, 82);
 				rjButton3.Name = "rjButton3";
 				rjButton3.Size = new Size(149, 32);
 				rjButton3.TabIndex = 4;
-				rjButton3.Text = "Fetch nekos";
+				rjButton3.Text = "Fetch wolf girl";
 				rjButton3.TextColor = Color.White;
 				rjButton3.UseVisualStyleBackColor = false;
+				rjButton3.Click += FetchWolfGirl_Click;
+				// 
+				// rjButton4
+				// 
+				rjButton4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton4.BackColor = Color.MediumSlateBlue;
+				rjButton4.BackgroundColor = Color.MediumSlateBlue;
+				rjButton4.BorderColor = Color.PaleVioletRed;
+				rjButton4.BorderRadius = 5;
+				rjButton4.BorderSize = 0;
+				rjButton4.FlatAppearance.BorderSize = 0;
+				rjButton4.FlatStyle = FlatStyle.Flat;
+				rjButton4.ForeColor = Color.White;
+				rjButton4.Location = new Point(1296, 189);
+				rjButton4.Name = "rjButton4";
+				rjButton4.Size = new Size(106, 32);
+				rjButton4.TabIndex = 5;
+				rjButton4.Text = "Animal ears";
+				rjButton4.TextColor = Color.White;
+				rjButton4.UseVisualStyleBackColor = false;
+				// 
+				// label1
+				// 
+				label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				label1.AutoSize = true;
+				label1.BackColor = Color.Transparent;
+				label1.Font = new Font("Segoe UI", 18.75F);
+				label1.ForeColor = Color.White;
+				label1.Location = new Point(1296, 44);
+				label1.Name = "label1";
+				label1.Size = new Size(103, 35);
+				label1.TabIndex = 6;
+				label1.Text = "Animals";
+				// 
+				// label2
+				// 
+				label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				label2.AutoSize = true;
+				label2.BackColor = Color.Transparent;
+				label2.Font = new Font("Segoe UI", 18.75F);
+				label2.ForeColor = Color.White;
+				label2.Location = new Point(1296, 151);
+				label2.Name = "label2";
+				label2.Size = new Size(165, 35);
+				label2.TabIndex = 7;
+				label2.Text = "Other images";
+				// 
+				// rjButton5
+				// 
+				rjButton5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton5.BackColor = Color.MediumSlateBlue;
+				rjButton5.BackgroundColor = Color.MediumSlateBlue;
+				rjButton5.BorderColor = Color.PaleVioletRed;
+				rjButton5.BorderRadius = 5;
+				rjButton5.BorderSize = 0;
+				rjButton5.FlatAppearance.BorderSize = 0;
+				rjButton5.FlatStyle = FlatStyle.Flat;
+				rjButton5.ForeColor = Color.White;
+				rjButton5.Location = new Point(1408, 189);
+				rjButton5.Name = "rjButton5";
+				rjButton5.Size = new Size(83, 32);
+				rjButton5.TabIndex = 8;
+				rjButton5.Text = "Tail";
+				rjButton5.TextColor = Color.White;
+				rjButton5.UseVisualStyleBackColor = false;
+				// 
+				// rjButton6
+				// 
+				rjButton6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton6.BackColor = Color.MediumSlateBlue;
+				rjButton6.BackgroundColor = Color.MediumSlateBlue;
+				rjButton6.BorderColor = Color.PaleVioletRed;
+				rjButton6.BorderRadius = 5;
+				rjButton6.BorderSize = 0;
+				rjButton6.FlatAppearance.BorderSize = 0;
+				rjButton6.FlatStyle = FlatStyle.Flat;
+				rjButton6.ForeColor = Color.White;
+				rjButton6.Location = new Point(1497, 189);
+				rjButton6.Name = "rjButton6";
+				rjButton6.Size = new Size(113, 32);
+				rjButton6.TabIndex = 9;
+				rjButton6.Text = "Tail with ribbon";
+				rjButton6.TextColor = Color.White;
+				rjButton6.UseVisualStyleBackColor = false;
+				// 
+				// rjButton7
+				// 
+				rjButton7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton7.BackColor = Color.MediumSlateBlue;
+				rjButton7.BackgroundColor = Color.MediumSlateBlue;
+				rjButton7.BorderColor = Color.PaleVioletRed;
+				rjButton7.BorderRadius = 5;
+				rjButton7.BorderSize = 0;
+				rjButton7.FlatAppearance.BorderSize = 0;
+				rjButton7.FlatStyle = FlatStyle.Flat;
+				rjButton7.ForeColor = Color.White;
+				rjButton7.Location = new Point(1616, 189);
+				rjButton7.Name = "rjButton7";
+				rjButton7.Size = new Size(139, 32);
+				rjButton7.TabIndex = 10;
+				rjButton7.Text = "Tail from under skirt";
+				rjButton7.TextColor = Color.White;
+				rjButton7.UseVisualStyleBackColor = false;
 				// 
 				// MainWindow
 				// 
@@ -114,6 +223,12 @@ namespace NekoImages.Forms
 				AutoScaleMode = AutoScaleMode.Dpi;
 				BackColor = SystemColors.Desktop;
 				ClientSize = new Size(1767, 924);
+				Controls.Add(rjButton7);
+				Controls.Add(rjButton6);
+				Controls.Add(rjButton5);
+				Controls.Add(label2);
+				Controls.Add(label1);
+				Controls.Add(rjButton4);
 				Controls.Add(rjButton3);
 				Controls.Add(rjButton2);
 				Controls.Add(rjButton1);
@@ -124,6 +239,7 @@ namespace NekoImages.Forms
 				Text = "Cute Neko Images";
 				((System.ComponentModel.ISupportInitialize)webView21).EndInit();
 				ResumeLayout(false);
+				PerformLayout();
 		  }
 
 		  #endregion
@@ -132,5 +248,11 @@ namespace NekoImages.Forms
 		  private RjButton rjButton1;
 		  private RjButton rjButton2;
 		  private RjButton rjButton3;
+		  private RjButton rjButton4;
+		  private Label label1;
+		  private Label label2;
+		  private RjButton rjButton5;
+		  private RjButton rjButton6;
+		  private RjButton rjButton7;
 	 }
 }
