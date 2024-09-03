@@ -7,6 +7,24 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <NeutralLanguage>en</NeutralLanguage>
+    <RepositoryUrl>https://github.com/Nekosia-API/Neko-Images</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://nekosia.cat</PackageProjectUrl>
+    <Copyright>Copyright 2024 © by Nekosia. All Rights Reserved.</Copyright>
+    <Description>Random anime images</Description>
+    <Company>Nekosia</Company>
+    <Authors>Nekosia API</Authors>
+    <Title>Random Anime Images</Title>
+    <Product>Random Anime Images</Product>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>none</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
