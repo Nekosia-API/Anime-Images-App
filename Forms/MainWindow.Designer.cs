@@ -20,20 +20,49 @@ namespace NekoImages.Forms
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+		  #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
-        }
+		  /// <summary>
+		  ///  Required method for Designer support - do not modify
+		  ///  the contents of this method with the code editor.
+		  /// </summary>
+		  private void InitializeComponent()
+		  {
+				webView21 = new Microsoft.Web.WebView2.WinForms.WebView2();
+				((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
+				SuspendLayout();
+				// 
+				// webView21
+				// 
+				webView21.AllowExternalDrop = true;
+				webView21.BackColor = Color.FromArgb(17, 17, 17);
+				webView21.CreationProperties = null;
+				webView21.DefaultBackgroundColor = Color.White;
+				webView21.Dock = DockStyle.Left;
+				webView21.ForeColor = Color.White;
+				webView21.Location = new Point(0, 0);
+				webView21.Name = "webView21";
+				webView21.Size = new Size(1168, 823);
+				webView21.TabIndex = 0;
+				webView21.ZoomFactor = 1D;
+				// 
+				// MainWindow
+				// 
+				AutoScaleDimensions = new SizeF(96F, 96F);
+				AutoScaleMode = AutoScaleMode.Dpi;
+				BackColor = SystemColors.Desktop;
+				ClientSize = new Size(1600, 823);
+				Controls.Add(webView21);
+				DoubleBuffered = true;
+				Name = "MainWindow";
+				StartPosition = FormStartPosition.CenterScreen;
+				Text = "Cute Neko Images";
+				((System.ComponentModel.ISupportInitialize)webView21).EndInit();
+				ResumeLayout(false);
+		  }
 
-        #endregion
-    }
+		  #endregion
+
+		  private Microsoft.Web.WebView2.WinForms.WebView2 webView21;
+	 }
 }
