@@ -1,4 +1,4 @@
-public class NekosiaResponse
+﻿public class NekosiaResponse
 {
 	public bool Success { get; set; }
 	public int Status { get; set; }
