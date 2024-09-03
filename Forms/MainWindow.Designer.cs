@@ -237,6 +237,7 @@ namespace NekoImages.Forms
 				Name = "MainWindow";
 				StartPosition = FormStartPosition.CenterScreen;
 				Text = "Cute Neko Images";
+				Load += MainWindow_Load;
 				((System.ComponentModel.ISupportInitialize)webView21).EndInit();
 				ResumeLayout(false);
 				PerformLayout();

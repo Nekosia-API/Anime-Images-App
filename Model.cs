@@ -1,73 +1,77 @@
-﻿public class NekosiaResponse
+using Newtonsoft.Json;
+
+namespace NekoImages;
+
+public class NekosiaResponse
 {
-	public bool Success { get; set; }
-	public int Status { get; set; }
-	public string Key { get; set; }
-	public int Count { get; set; }
-	public string Id { get; set; }
-	public Colors Colors { get; set; }
-	public ImageUrls Image { get; set; }
-	public Metadata Metadata { get; set; }
-	public string Category { get; set; }
-	public string[] Tags { get; set; }
-	public string Rating { get; set; }
-	public Anime Anime { get; set; }
-	public Source Source { get; set; }
-	public Attribution Attribution { get; set; }
+	[JsonProperty("success")] public bool Success { get; set; }
+	[JsonProperty("status")] public int Status { get; set; }
+	[JsonProperty("key")] public string? Key { get; set; }
+	[JsonProperty("count")] public int Count { get; set; }
+	[JsonProperty("id")] public string? Id { get; set; }
+	[JsonProperty("colors")] public Colors? Colors { get; set; }
+	[JsonProperty("image")] public ImageUrls? Image { get; set; }
+	[JsonProperty("metadata")] public Metadata? Metadata { get; set; }
+	[JsonProperty("category")] public string? Category { get; set; }
+	[JsonProperty("tags")] public string[]? Tags { get; set; }
+	[JsonProperty("rating")] public string? Rating { get; set; }
+	[JsonProperty("anime")] public Anime? Anime { get; set; }
+	[JsonProperty("source")] public Source? Source { get; set; }
+	[JsonProperty("attribution")] public Attribution? Attribution { get; set; }
 }
 
 public class Colors
 {
-	public string Main { get; set; }
-	public string[] Palette { get; set; }
+	[JsonProperty("main")] public string? Main { get; set; }
+	[JsonProperty("palette")] public string[]? Palette { get; set; }
 }
 
 public class ImageUrls
 {
-	public ImageDetail Original { get; set; }
-	public ImageDetail Compressed { get; set; }
+	[JsonProperty("original")] public ImageDetail? Original { get; set; }
+	[JsonProperty("compressed")] public ImageDetail? Compressed { get; set; }
 }
 
 public class ImageDetail
 {
-	public string Url { get; set; }
-	public string Extension { get; set; }
+	[JsonProperty("url")] public string? Url { get; set; }
+	[JsonProperty("extension")] public string? Extension { get; set; }
 }
 
 public class Metadata
 {
-	public ImageMetadata Original { get; set; }
-	public ImageMetadata Compressed { get; set; }
+	[JsonProperty("original")] public ImageMetadata? Original { get; set; }
+	[JsonProperty("compressed")] public ImageMetadata? Compressed { get; set; }
 }
 
 public class ImageMetadata
 {
-	public int Width { get; set; }
-	public int Height { get; set; }
-	public int Size { get; set; }
-	public string Extension { get; set; }
+	[JsonProperty("width")] public int Width { get; set; }
+	[JsonProperty("height")] public int Height { get; set; }
+	[JsonProperty("size")] public int Size { get; set; }
+	[JsonProperty("extension")] public string? Extension { get; set; }
 }
 
 public class Anime
 {
-	public string Title { get; set; }
-	public string Character { get; set; }
+	[JsonProperty("title")] public string? Title { get; set; }
+	[JsonProperty("character")] public string? Character { get; set; }
 }
 
 public class Source
 {
-	public string Url { get; set; }
-	public string Direct { get; set; }
+	[JsonProperty("url")] public string? Url { get; set; }
+	[JsonProperty("direct")] public string? Direct { get; set; }
 }
 
 public class Attribution
 {
-	public Artist Artist { get; set; }
-	public string Copyright { get; set; }
+	[JsonProperty("artist")] public Artist? Artist { get; set; }
+	[JsonProperty("copyright")] public string? Copyright { get; set; }
 }
 
 public class Artist
 {
-	public string Username { get; set; }
-	public string Profile { get; set; }
+	[JsonProperty("username")] public string? Username { get; set; }
+	[JsonProperty("profile")] public string? Profile { get; set; }
 }

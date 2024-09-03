@@ -17,6 +17,12 @@ public partial class MainWindow : Form
 	public MainWindow()
 	{
 		InitializeComponent();
+	}
+
+	private void MainWindow_Load(object sender, EventArgs e)
+	{
+		string iconPath = Path.Combine("assets", "nekosia-icon.ico");
+		if (File.Exists(iconPath)) Icon = new Icon(iconPath);
 		InitializeWebView();
 	}
 
@@ -40,7 +46,7 @@ public partial class MainWindow : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show($@"Failed to initialize WebView2: {ex.Message}", "Initialization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show($@"Failed to initialize WebView2: {ex.Message}", @"Initialization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
