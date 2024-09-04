@@ -461,20 +461,16 @@ public partial class MainWindow : Form
 
 	private async void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
 	{
-		string currentUrl = webView21.Source.ToString();
-		string title = webView21.CoreWebView2.DocumentTitle;
-		DateTime visitDate = DateTime.Now;
-
-		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
-
-		if (_history.All(h => h.Url != currentUrl))
-		{
-			_history.Add((currentUrl, title, visitDate));
-			HistoryDatabase.SaveHistory(currentUrl, title, faviconPath); // Zapis do osobnej bazy danych history.db
-		}
-
 		rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
 		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
+
+		string currentUrl = webView21.Source.ToString();
+		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
+		if (_history.Any(h => h.Url == currentUrl)) return;
+
+		string title = webView21.CoreWebView2.DocumentTitle;
+		_history.Add((currentUrl, title, DateTime.Now));
+		HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
 	}
 
 	private void WebViewBack_Click(object sender, EventArgs e)
@@ -494,7 +490,9 @@ public partial class MainWindow : Form
 
 	private void History_Click(object sender, EventArgs e)
 	{
-		History historyForm = new() { Owner = this };
+		History historyForm = Application.OpenForms.OfType<History>().FirstOrDefault() ?? new History { Owner = this };
+		if (historyForm.WindowState == FormWindowState.Minimized) historyForm.WindowState = FormWindowState.Normal;
+		historyForm.BringToFront();
 		historyForm.Show();
 	}
 

@@ -6,12 +6,10 @@ namespace AnimeImages.Forms;
 public partial class History : Form
 {
 	private static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
-	private static Image? _defaultIcon;
 
 	public History()
 	{
 		InitializeComponent();
-		_defaultIcon = Image.FromFile(Path.Combine(Application.StartupPath, "assets", "worldwide.png"));
 		LoadHistory();
 	}
 
@@ -52,7 +50,7 @@ public partial class History : Form
 
 	private int AddDefaultIcon()
 	{
-		if (_defaultIcon != null) imageList1.Images.Add(_defaultIcon);
+		if (Program.GlobeImage != null) imageList1.Images.Add(Program.GlobeImage);
 		int defaultIndex = imageList1.Images.Count - 1;
 		return defaultIndex;
 	}
@@ -62,10 +60,9 @@ public partial class History : Form
 		try
 		{
 			Uri uri = new(url);
-			string faviconUrl = $"{uri.Scheme}://{uri.Host}/favicon.ico";
 
 			using HttpClient client = new();
-			HttpResponseMessage response = await client.GetAsync(faviconUrl);
+			HttpResponseMessage response = await client.GetAsync($"{uri.Scheme}://{uri.Host}/favicon.ico");
 
 			if (response.IsSuccessStatusCode)
 			{
@@ -84,7 +81,7 @@ public partial class History : Form
 		return Path.Combine(Application.StartupPath, "assets", "worldwide.png");
 	}
 
-	private void History_MouseDoubleClick(object sender, MouseEventArgs e)
+	private void History_DoubleClick(object sender, EventArgs e)
 	{
 		if (listView1.SelectedItems.Count <= 0) return;
 

@@ -7,6 +7,7 @@ internal static class Program
 {
 	public static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 	public static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "NekosiaAPI");
+	public static readonly Image? GlobeImage = Image.FromFile(Path.Combine(Application.StartupPath, "assets", "worldwide.png"));
 
 	/// <summary>
 	///    The main entry point for the application.

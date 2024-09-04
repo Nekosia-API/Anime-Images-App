@@ -1,4 +1,4 @@
-﻿namespace AnimeImages.Forms
+namespace AnimeImages.Forms
 {
 	 partial class History
 	 {
@@ -44,22 +44,24 @@
 				// 
 				// listView1
 				// 
-				listView1.BackColor = Color.Black;
+				listView1.BackColor = Color.FromArgb(9, 9, 9);
 				listView1.Columns.AddRange(new ColumnHeader[] { favicon, date, title });
 				listView1.Dock = DockStyle.Fill;
 				listView1.ForeColor = Color.White;
+				listView1.FullRowSelect = true;
 				listView1.Location = new Point(0, 0);
 				listView1.Name = "listView1";
-				listView1.Size = new Size(659, 571);
+				listView1.Size = new Size(539, 584);
 				listView1.SmallImageList = imageList1;
 				listView1.TabIndex = 0;
 				listView1.UseCompatibleStateImageBehavior = false;
 				listView1.View = View.Details;
-				listView1.MouseDoubleClick += History_MouseDoubleClick;
+				listView1.DoubleClick += History_DoubleClick;
 				// 
 				// favicon
 				// 
-				favicon.Text = "Icon";
+				favicon.Text = "";
+				favicon.Width = 28;
 				// 
 				// date
 				// 
@@ -69,15 +71,16 @@
 				// title
 				// 
 				title.Text = "Title";
-				title.Width = 470;
+				title.Width = 360;
 				// 
 				// History
 				// 
 				AutoScaleDimensions = new SizeF(7F, 15F);
 				AutoScaleMode = AutoScaleMode.Font;
-				ClientSize = new Size(659, 571);
+				ClientSize = new Size(539, 584);
 				Controls.Add(listView1);
 				Name = "History";
+				StartPosition = FormStartPosition.CenterScreen;
 				Text = "History";
 				ResumeLayout(false);
 		  }
