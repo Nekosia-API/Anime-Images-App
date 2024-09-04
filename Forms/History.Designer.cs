@@ -50,7 +50,7 @@
 				listView1.ForeColor = Color.White;
 				listView1.Location = new Point(0, 0);
 				listView1.Name = "listView1";
-				listView1.Size = new Size(800, 450);
+				listView1.Size = new Size(659, 571);
 				listView1.SmallImageList = imageList1;
 				listView1.TabIndex = 0;
 				listView1.UseCompatibleStateImageBehavior = false;
@@ -59,23 +59,23 @@
 				// 
 				// favicon
 				// 
-				favicon.Text = "Favicon";
+				favicon.Text = "Icon";
 				// 
 				// date
 				// 
 				date.Text = "Date";
-				date.Width = 140;
+				date.Width = 125;
 				// 
 				// title
 				// 
 				title.Text = "Title";
-				title.Width = 450;
+				title.Width = 470;
 				// 
 				// History
 				// 
 				AutoScaleDimensions = new SizeF(7F, 15F);
 				AutoScaleMode = AutoScaleMode.Font;
-				ClientSize = new Size(800, 450);
+				ClientSize = new Size(659, 571);
 				Controls.Add(listView1);
 				Name = "History";
 				Text = "History";
