@@ -91,7 +91,7 @@ public partial class History : Form
 		ListViewItem selectedItem = listView1.SelectedItems[0];
 		if (selectedItem.Tag != null)
 		{
-			string selectedUrl = selectedItem.Tag.ToString()!
+			string selectedUrl = selectedItem.Tag.ToString()!;
 			if (Owner is MainWindow mainWindow)
 				mainWindow.NavigateToUrl(selectedUrl);
 			else
