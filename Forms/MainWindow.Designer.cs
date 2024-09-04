@@ -1,4 +1,4 @@
-namespace AnimeImages.Forms
+﻿namespace AnimeImages.Forms
 {
     partial class MainWindow
     {
@@ -118,7 +118,7 @@ namespace AnimeImages.Forms
 				rjButton1.FlatStyle = FlatStyle.Flat;
 				rjButton1.Font = new Font("Segoe UI", 9.75F);
 				rjButton1.ForeColor = Color.White;
-				rjButton1.Location = new Point(1296, 74);
+				rjButton1.Location = new Point(1299, 117);
 				rjButton1.Name = "rjButton1";
 				rjButton1.Size = new Size(149, 32);
 				rjButton1.TabIndex = 2;
@@ -140,7 +140,7 @@ namespace AnimeImages.Forms
 				rjButton2.FlatStyle = FlatStyle.Flat;
 				rjButton2.Font = new Font("Segoe UI", 9.75F);
 				rjButton2.ForeColor = Color.White;
-				rjButton2.Location = new Point(1451, 74);
+				rjButton2.Location = new Point(1454, 117);
 				rjButton2.Name = "rjButton2";
 				rjButton2.Size = new Size(149, 32);
 				rjButton2.TabIndex = 3;
@@ -162,7 +162,7 @@ namespace AnimeImages.Forms
 				rjButton3.FlatStyle = FlatStyle.Flat;
 				rjButton3.Font = new Font("Segoe UI", 9.75F);
 				rjButton3.ForeColor = Color.White;
-				rjButton3.Location = new Point(1606, 74);
+				rjButton3.Location = new Point(1609, 117);
 				rjButton3.Name = "rjButton3";
 				rjButton3.Size = new Size(149, 32);
 				rjButton3.TabIndex = 4;
@@ -184,7 +184,7 @@ namespace AnimeImages.Forms
 				rjButton4.FlatStyle = FlatStyle.Flat;
 				rjButton4.Font = new Font("Segoe UI", 9.75F);
 				rjButton4.ForeColor = Color.White;
-				rjButton4.Location = new Point(1296, 112);
+				rjButton4.Location = new Point(1299, 155);
 				rjButton4.Name = "rjButton4";
 				rjButton4.Size = new Size(103, 32);
 				rjButton4.TabIndex = 5;
@@ -200,7 +200,7 @@ namespace AnimeImages.Forms
 				label1.BackColor = Color.Transparent;
 				label1.Font = new Font("Segoe UI", 18.75F);
 				label1.ForeColor = Color.White;
-				label1.Location = new Point(1296, 34);
+				label1.Location = new Point(1299, 77);
 				label1.Name = "label1";
 				label1.Size = new Size(103, 35);
 				label1.TabIndex = 6;
@@ -213,7 +213,7 @@ namespace AnimeImages.Forms
 				label2.BackColor = Color.Transparent;
 				label2.Font = new Font("Segoe UI", 18.75F);
 				label2.ForeColor = Color.White;
-				label2.Location = new Point(1296, 483);
+				label2.Location = new Point(1299, 499);
 				label2.Name = "label2";
 				label2.Size = new Size(166, 35);
 				label2.TabIndex = 7;
@@ -232,7 +232,7 @@ namespace AnimeImages.Forms
 				rjButton5.FlatStyle = FlatStyle.Flat;
 				rjButton5.Font = new Font("Segoe UI", 9.75F);
 				rjButton5.ForeColor = Color.White;
-				rjButton5.Location = new Point(1405, 112);
+				rjButton5.Location = new Point(1408, 155);
 				rjButton5.Name = "rjButton5";
 				rjButton5.Size = new Size(57, 32);
 				rjButton5.TabIndex = 8;
@@ -254,7 +254,7 @@ namespace AnimeImages.Forms
 				rjButton6.FlatStyle = FlatStyle.Flat;
 				rjButton6.Font = new Font("Segoe UI", 9.75F);
 				rjButton6.ForeColor = Color.White;
-				rjButton6.Location = new Point(1624, 112);
+				rjButton6.Location = new Point(1627, 155);
 				rjButton6.Name = "rjButton6";
 				rjButton6.Size = new Size(131, 32);
 				rjButton6.TabIndex = 9;
@@ -276,7 +276,7 @@ namespace AnimeImages.Forms
 				rjButton7.FlatStyle = FlatStyle.Flat;
 				rjButton7.Font = new Font("Segoe UI", 9.75F);
 				rjButton7.ForeColor = Color.White;
-				rjButton7.Location = new Point(1468, 112);
+				rjButton7.Location = new Point(1471, 155);
 				rjButton7.Name = "rjButton7";
 				rjButton7.Size = new Size(150, 32);
 				rjButton7.TabIndex = 10;
@@ -458,7 +458,7 @@ namespace AnimeImages.Forms
 				rjButton8.FlatStyle = FlatStyle.Flat;
 				rjButton8.Font = new Font("Segoe UI", 9.75F);
 				rjButton8.ForeColor = Color.White;
-				rjButton8.Location = new Point(1299, 525);
+				rjButton8.Location = new Point(1302, 541);
 				rjButton8.Name = "rjButton8";
 				rjButton8.Size = new Size(106, 32);
 				rjButton8.TabIndex = 25;
@@ -480,7 +480,7 @@ namespace AnimeImages.Forms
 				rjButton9.FlatStyle = FlatStyle.Flat;
 				rjButton9.Font = new Font("Segoe UI", 9.75F);
 				rjButton9.ForeColor = Color.White;
-				rjButton9.Location = new Point(1296, 150);
+				rjButton9.Location = new Point(1299, 193);
 				rjButton9.Name = "rjButton9";
 				rjButton9.Size = new Size(458, 32);
 				rjButton9.TabIndex = 26;
@@ -502,7 +502,7 @@ namespace AnimeImages.Forms
 				rjButton10.FlatStyle = FlatStyle.Flat;
 				rjButton10.Font = new Font("Segoe UI", 9.75F);
 				rjButton10.ForeColor = Color.White;
-				rjButton10.Location = new Point(1299, 563);
+				rjButton10.Location = new Point(1302, 579);
 				rjButton10.Name = "rjButton10";
 				rjButton10.Size = new Size(103, 32);
 				rjButton10.TabIndex = 27;
@@ -524,7 +524,7 @@ namespace AnimeImages.Forms
 				rjButton11.FlatStyle = FlatStyle.Flat;
 				rjButton11.Font = new Font("Segoe UI", 9.75F);
 				rjButton11.ForeColor = Color.White;
-				rjButton11.Location = new Point(1411, 525);
+				rjButton11.Location = new Point(1414, 541);
 				rjButton11.Name = "rjButton11";
 				rjButton11.Size = new Size(96, 32);
 				rjButton11.TabIndex = 28;
@@ -546,7 +546,7 @@ namespace AnimeImages.Forms
 				rjButton12.FlatStyle = FlatStyle.Flat;
 				rjButton12.Font = new Font("Segoe UI", 9.75F);
 				rjButton12.ForeColor = Color.White;
-				rjButton12.Location = new Point(1526, 293);
+				rjButton12.Location = new Point(1529, 326);
 				rjButton12.Name = "rjButton12";
 				rjButton12.Size = new Size(94, 32);
 				rjButton12.TabIndex = 29;
@@ -568,7 +568,7 @@ namespace AnimeImages.Forms
 				rjButton13.FlatStyle = FlatStyle.Flat;
 				rjButton13.Font = new Font("Segoe UI", 9.75F);
 				rjButton13.ForeColor = Color.White;
-				rjButton13.Location = new Point(1407, 255);
+				rjButton13.Location = new Point(1410, 288);
 				rjButton13.Name = "rjButton13";
 				rjButton13.Size = new Size(93, 32);
 				rjButton13.TabIndex = 30;
@@ -590,7 +590,7 @@ namespace AnimeImages.Forms
 				rjButton14.FlatStyle = FlatStyle.Flat;
 				rjButton14.Font = new Font("Segoe UI", 9.75F);
 				rjButton14.ForeColor = Color.White;
-				rjButton14.Location = new Point(1506, 255);
+				rjButton14.Location = new Point(1509, 288);
 				rjButton14.Name = "rjButton14";
 				rjButton14.Size = new Size(129, 32);
 				rjButton14.TabIndex = 31;
@@ -612,7 +612,7 @@ namespace AnimeImages.Forms
 				rjButton15.FlatStyle = FlatStyle.Flat;
 				rjButton15.Font = new Font("Segoe UI", 9.75F);
 				rjButton15.ForeColor = Color.White;
-				rjButton15.Location = new Point(1583, 563);
+				rjButton15.Location = new Point(1586, 579);
 				rjButton15.Name = "rjButton15";
 				rjButton15.Size = new Size(103, 32);
 				rjButton15.TabIndex = 32;
@@ -634,7 +634,7 @@ namespace AnimeImages.Forms
 				rjButton16.FlatStyle = FlatStyle.Flat;
 				rjButton16.Font = new Font("Segoe UI", 9.75F);
 				rjButton16.ForeColor = Color.White;
-				rjButton16.Location = new Point(1513, 525);
+				rjButton16.Location = new Point(1516, 541);
 				rjButton16.Name = "rjButton16";
 				rjButton16.Size = new Size(113, 32);
 				rjButton16.TabIndex = 33;
@@ -656,7 +656,7 @@ namespace AnimeImages.Forms
 				rjButton17.FlatStyle = FlatStyle.Flat;
 				rjButton17.Font = new Font("Segoe UI", 9.75F);
 				rjButton17.ForeColor = Color.White;
-				rjButton17.Location = new Point(1299, 601);
+				rjButton17.Location = new Point(1302, 617);
 				rjButton17.Name = "rjButton17";
 				rjButton17.Size = new Size(113, 32);
 				rjButton17.TabIndex = 34;
@@ -678,7 +678,7 @@ namespace AnimeImages.Forms
 				rjButton18.FlatStyle = FlatStyle.Flat;
 				rjButton18.Font = new Font("Segoe UI", 9.75F);
 				rjButton18.ForeColor = Color.White;
-				rjButton18.Location = new Point(1408, 563);
+				rjButton18.Location = new Point(1411, 579);
 				rjButton18.Name = "rjButton18";
 				rjButton18.Size = new Size(169, 32);
 				rjButton18.TabIndex = 35;
@@ -700,7 +700,7 @@ namespace AnimeImages.Forms
 				rjButton19.FlatStyle = FlatStyle.Flat;
 				rjButton19.Font = new Font("Segoe UI", 9.75F);
 				rjButton19.ForeColor = Color.White;
-				rjButton19.Location = new Point(1692, 563);
+				rjButton19.Location = new Point(1695, 579);
 				rjButton19.Name = "rjButton19";
 				rjButton19.Size = new Size(63, 32);
 				rjButton19.TabIndex = 36;
@@ -722,7 +722,7 @@ namespace AnimeImages.Forms
 				rjButton20.FlatStyle = FlatStyle.Flat;
 				rjButton20.Font = new Font("Segoe UI", 9.75F);
 				rjButton20.ForeColor = Color.White;
-				rjButton20.Location = new Point(1632, 525);
+				rjButton20.Location = new Point(1635, 541);
 				rjButton20.Name = "rjButton20";
 				rjButton20.Size = new Size(123, 32);
 				rjButton20.TabIndex = 37;
@@ -744,7 +744,7 @@ namespace AnimeImages.Forms
 				rjButton21.FlatStyle = FlatStyle.Flat;
 				rjButton21.Font = new Font("Segoe UI", 9.75F);
 				rjButton21.ForeColor = Color.White;
-				rjButton21.Location = new Point(1626, 293);
+				rjButton21.Location = new Point(1629, 326);
 				rjButton21.Name = "rjButton21";
 				rjButton21.Size = new Size(128, 32);
 				rjButton21.TabIndex = 38;
@@ -766,7 +766,7 @@ namespace AnimeImages.Forms
 				rjButton22.FlatStyle = FlatStyle.Flat;
 				rjButton22.Font = new Font("Segoe UI", 9.75F);
 				rjButton22.ForeColor = Color.White;
-				rjButton22.Location = new Point(1296, 331);
+				rjButton22.Location = new Point(1299, 364);
 				rjButton22.Name = "rjButton22";
 				rjButton22.Size = new Size(125, 32);
 				rjButton22.TabIndex = 39;
@@ -788,7 +788,7 @@ namespace AnimeImages.Forms
 				rjButton23.FlatStyle = FlatStyle.Flat;
 				rjButton23.Font = new Font("Segoe UI", 9.75F);
 				rjButton23.ForeColor = Color.White;
-				rjButton23.Location = new Point(1427, 331);
+				rjButton23.Location = new Point(1430, 364);
 				rjButton23.Name = "rjButton23";
 				rjButton23.Size = new Size(131, 32);
 				rjButton23.TabIndex = 40;
@@ -810,7 +810,7 @@ namespace AnimeImages.Forms
 				rjButton24.FlatStyle = FlatStyle.Flat;
 				rjButton24.Font = new Font("Segoe UI", 9.75F);
 				rjButton24.ForeColor = Color.White;
-				rjButton24.Location = new Point(1662, 331);
+				rjButton24.Location = new Point(1665, 364);
 				rjButton24.Name = "rjButton24";
 				rjButton24.Size = new Size(93, 32);
 				rjButton24.TabIndex = 41;
@@ -832,7 +832,7 @@ namespace AnimeImages.Forms
 				rjButton25.FlatStyle = FlatStyle.Flat;
 				rjButton25.Font = new Font("Segoe UI", 9.75F);
 				rjButton25.ForeColor = Color.White;
-				rjButton25.Location = new Point(1564, 331);
+				rjButton25.Location = new Point(1567, 364);
 				rjButton25.Name = "rjButton25";
 				rjButton25.Size = new Size(92, 32);
 				rjButton25.TabIndex = 42;
@@ -854,7 +854,7 @@ namespace AnimeImages.Forms
 				rjButton26.FlatStyle = FlatStyle.Flat;
 				rjButton26.Font = new Font("Segoe UI", 9.75F);
 				rjButton26.ForeColor = Color.White;
-				rjButton26.Location = new Point(1606, 407);
+				rjButton26.Location = new Point(1609, 440);
 				rjButton26.Name = "rjButton26";
 				rjButton26.Size = new Size(148, 32);
 				rjButton26.TabIndex = 43;
@@ -876,7 +876,7 @@ namespace AnimeImages.Forms
 				rjButton27.FlatStyle = FlatStyle.Flat;
 				rjButton27.Font = new Font("Segoe UI", 9.75F);
 				rjButton27.ForeColor = Color.White;
-				rjButton27.Location = new Point(1297, 255);
+				rjButton27.Location = new Point(1300, 288);
 				rjButton27.Name = "rjButton27";
 				rjButton27.Size = new Size(105, 32);
 				rjButton27.TabIndex = 44;
@@ -898,7 +898,7 @@ namespace AnimeImages.Forms
 				rjButton28.FlatStyle = FlatStyle.Flat;
 				rjButton28.Font = new Font("Segoe UI", 9.75F);
 				rjButton28.ForeColor = Color.White;
-				rjButton28.Location = new Point(1641, 255);
+				rjButton28.Location = new Point(1644, 288);
 				rjButton28.Name = "rjButton28";
 				rjButton28.Size = new Size(114, 32);
 				rjButton28.TabIndex = 45;
@@ -920,7 +920,7 @@ namespace AnimeImages.Forms
 				rjButton29.FlatStyle = FlatStyle.Flat;
 				rjButton29.Font = new Font("Segoe UI", 9.75F);
 				rjButton29.ForeColor = Color.White;
-				rjButton29.Location = new Point(1297, 293);
+				rjButton29.Location = new Point(1300, 326);
 				rjButton29.Name = "rjButton29";
 				rjButton29.Size = new Size(113, 32);
 				rjButton29.TabIndex = 46;
@@ -942,7 +942,7 @@ namespace AnimeImages.Forms
 				rjButton30.FlatStyle = FlatStyle.Flat;
 				rjButton30.Font = new Font("Segoe UI", 9.75F);
 				rjButton30.ForeColor = Color.White;
-				rjButton30.Location = new Point(1415, 293);
+				rjButton30.Location = new Point(1418, 326);
 				rjButton30.Name = "rjButton30";
 				rjButton30.Size = new Size(105, 32);
 				rjButton30.TabIndex = 47;
@@ -964,7 +964,7 @@ namespace AnimeImages.Forms
 				rjButton31.FlatStyle = FlatStyle.Flat;
 				rjButton31.Font = new Font("Segoe UI", 9.75F);
 				rjButton31.ForeColor = Color.White;
-				rjButton31.Location = new Point(1402, 369);
+				rjButton31.Location = new Point(1405, 402);
 				rjButton31.Name = "rjButton31";
 				rjButton31.Size = new Size(105, 32);
 				rjButton31.TabIndex = 48;
@@ -986,7 +986,7 @@ namespace AnimeImages.Forms
 				rjButton32.FlatStyle = FlatStyle.Flat;
 				rjButton32.Font = new Font("Segoe UI", 9.75F);
 				rjButton32.ForeColor = Color.White;
-				rjButton32.Location = new Point(1632, 369);
+				rjButton32.Location = new Point(1635, 402);
 				rjButton32.Name = "rjButton32";
 				rjButton32.Size = new Size(123, 32);
 				rjButton32.TabIndex = 49;
@@ -1008,7 +1008,7 @@ namespace AnimeImages.Forms
 				rjButton33.FlatStyle = FlatStyle.Flat;
 				rjButton33.Font = new Font("Segoe UI", 9.75F);
 				rjButton33.ForeColor = Color.White;
-				rjButton33.Location = new Point(1513, 369);
+				rjButton33.Location = new Point(1516, 402);
 				rjButton33.Name = "rjButton33";
 				rjButton33.Size = new Size(113, 32);
 				rjButton33.TabIndex = 50;
@@ -1030,7 +1030,7 @@ namespace AnimeImages.Forms
 				rjButton34.FlatStyle = FlatStyle.Flat;
 				rjButton34.Font = new Font("Segoe UI", 9.75F);
 				rjButton34.ForeColor = Color.White;
-				rjButton34.Location = new Point(1297, 369);
+				rjButton34.Location = new Point(1300, 402);
 				rjButton34.Name = "rjButton34";
 				rjButton34.Size = new Size(99, 32);
 				rjButton34.TabIndex = 51;
@@ -1052,7 +1052,7 @@ namespace AnimeImages.Forms
 				rjButton35.FlatStyle = FlatStyle.Flat;
 				rjButton35.Font = new Font("Segoe UI", 9.75F);
 				rjButton35.ForeColor = Color.White;
-				rjButton35.Location = new Point(1297, 407);
+				rjButton35.Location = new Point(1300, 440);
 				rjButton35.Name = "rjButton35";
 				rjButton35.Size = new Size(142, 32);
 				rjButton35.TabIndex = 52;
@@ -1074,7 +1074,7 @@ namespace AnimeImages.Forms
 				rjButton36.FlatStyle = FlatStyle.Flat;
 				rjButton36.Font = new Font("Segoe UI", 9.75F);
 				rjButton36.ForeColor = Color.White;
-				rjButton36.Location = new Point(1446, 407);
+				rjButton36.Location = new Point(1449, 440);
 				rjButton36.Name = "rjButton36";
 				rjButton36.Size = new Size(154, 32);
 				rjButton36.TabIndex = 53;
@@ -1090,7 +1090,7 @@ namespace AnimeImages.Forms
 				label4.BackColor = Color.Transparent;
 				label4.Font = new Font("Segoe UI", 18.75F);
 				label4.ForeColor = Color.White;
-				label4.Location = new Point(1296, 214);
+				label4.Location = new Point(1299, 247);
 				label4.Name = "label4";
 				label4.Size = new Size(297, 35);
 				label4.TabIndex = 54;
@@ -1136,7 +1136,7 @@ namespace AnimeImages.Forms
 				rjButton40.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 				rjButton40.BackColor = Color.FromArgb(102, 82, 220);
 				rjButton40.BackgroundColor = Color.FromArgb(102, 82, 220);
-				rjButton40.BorderColor = Color.DimGray;
+				rjButton40.BorderColor = Color.Transparent;
 				rjButton40.BorderRadius = 5;
 				rjButton40.BorderSize = 0;
 				rjButton40.Cursor = Cursors.Hand;
@@ -1148,7 +1148,7 @@ namespace AnimeImages.Forms
 				rjButton40.Name = "rjButton40";
 				rjButton40.Size = new Size(100, 25);
 				rjButton40.TabIndex = 58;
-				rjButton40.Text = "< Back";
+				rjButton40.Text = "🡸 Back";
 				rjButton40.TextColor = Color.White;
 				rjButton40.UseVisualStyleBackColor = false;
 				rjButton40.Click += WebViewBack_Click;
@@ -1158,7 +1158,7 @@ namespace AnimeImages.Forms
 				rjButton41.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 				rjButton41.BackColor = Color.FromArgb(102, 82, 220);
 				rjButton41.BackgroundColor = Color.FromArgb(102, 82, 220);
-				rjButton41.BorderColor = Color.DimGray;
+				rjButton41.BorderColor = Color.Transparent;
 				rjButton41.BorderRadius = 5;
 				rjButton41.BorderSize = 0;
 				rjButton41.Cursor = Cursors.Hand;
@@ -1170,7 +1170,7 @@ namespace AnimeImages.Forms
 				rjButton41.Name = "rjButton41";
 				rjButton41.Size = new Size(100, 25);
 				rjButton41.TabIndex = 59;
-				rjButton41.Text = "Forward >";
+				rjButton41.Text = "Forward 🡲";
 				rjButton41.TextColor = Color.White;
 				rjButton41.UseVisualStyleBackColor = false;
 				rjButton41.Click += WebViewForward_Click;
@@ -1192,7 +1192,7 @@ namespace AnimeImages.Forms
 				rjButton38.Name = "rjButton38";
 				rjButton38.Size = new Size(165, 25);
 				rjButton38.TabIndex = 60;
-				rjButton38.Text = "Reload page";
+				rjButton38.Text = "↺ Reload";
 				rjButton38.TextColor = Color.White;
 				rjButton38.UseVisualStyleBackColor = false;
 				rjButton38.Click += WebViewReloadPage_Click;

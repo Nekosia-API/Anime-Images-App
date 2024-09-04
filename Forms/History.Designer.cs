@@ -75,11 +75,13 @@ namespace AnimeImages.Forms
 				// 
 				// History
 				// 
-				AutoScaleDimensions = new SizeF(7F, 15F);
-				AutoScaleMode = AutoScaleMode.Font;
+				AutoScaleDimensions = new SizeF(96F, 96F);
+				AutoScaleMode = AutoScaleMode.Dpi;
 				ClientSize = new Size(539, 584);
 				Controls.Add(listView1);
+				DoubleBuffered = true;
 				Name = "History";
+				ShowIcon = false;
 				StartPosition = FormStartPosition.CenterScreen;
 				Text = "History";
 				ResumeLayout(false);
