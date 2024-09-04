@@ -1,8 +1,8 @@
 using Microsoft.Win32;
 
-namespace NekoImages;
+namespace NekoImages.Scripts;
 
-internal static class Utils
+internal static class Sessions
 {
 	private const string SessionKeyPath = @"HKEY_CURRENT_USER\SOFTWARE\NekosiaAPI";
 	private const string SessionIdValueName = "SessionId";
@@ -10,10 +10,7 @@ internal static class Utils
 
 	public static void InitializeSession()
 	{
-		if (!string.IsNullOrEmpty(_sessionId)) return;
-
-		string? sessionIdFromRegistry = Registry.GetValue(SessionKeyPath, SessionIdValueName, null) as string;
-		_sessionId = sessionIdFromRegistry ?? GenerateNewSessionId();
+		_sessionId ??= Registry.GetValue(SessionKeyPath, SessionIdValueName, null) as string ?? GenerateNewSessionId();
 	}
 
 	private static string GenerateNewSessionId()

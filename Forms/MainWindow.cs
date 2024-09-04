@@ -1,5 +1,5 @@
-using System.Reflection;
 using Microsoft.Web.WebView2.Core;
+using NekoImages.Scripts;
 using Newtonsoft.Json;
 
 namespace NekoImages.Forms;
@@ -7,7 +7,6 @@ namespace NekoImages.Forms;
 public partial class MainWindow : Form
 {
 	private static readonly HttpClient HttpClient = new();
-	private static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 	private static bool _isFullScreenBooru;
 	private static Button? _exitFullScreenButton;
 	private static Rectangle _previousWebViewBounds;
@@ -25,24 +24,24 @@ public partial class MainWindow : Form
 		string iconPath = Path.Combine("assets", "nekosia-icon.ico");
 		if (File.Exists(iconPath)) Icon = new Icon(iconPath);
 
-		Utils.InitializeSession();
+		Sessions.InitializeSession();
+		Database.InitializeDatabase();
 		InitializeWebView();
 	}
 
 	private static string GenerateUrl(string type)
 	{
-		return $"https://api.nekosia.cat/api/v1/images/{type}?session=id&id={Utils._sessionId}";
+		return $"https://api.nekosia.cat/api/v1/images/{type}?session=id&id={Sessions._sessionId}";
 	}
 
 	private async void InitializeWebView()
 	{
 		try
 		{
-			string userDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "NekoImages");
-			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, userDataFolder);
+			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, Program.AppData);
 			await webView21.EnsureCoreWebView2Async(webView2Environment);
 
-			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat)");
+			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoImages/{Program.AppVersion}; +https://nekosia.cat)");
 
 			await FetchImage("catgirl", null);
 		}
@@ -155,6 +154,9 @@ public partial class MainWindow : Form
 
 				booruLinkLabel.LinkClicked += Handler2;
 				LinkClickedHandlers[booruLinkLabel] = Handler2;
+
+				// Save to the database
+				Database.SaveImageIdToDatabase(res.Id);
 			}
 			else
 			{
