@@ -52,6 +52,37 @@ namespace NekoImages.Forms
 				toolTip1 = new ToolTip(components);
 				categoryLabel = new Label();
 				label6 = new Label();
+				rjButton8 = new RjButton();
+				rjButton9 = new RjButton();
+				rjButton10 = new RjButton();
+				rjButton11 = new RjButton();
+				rjButton12 = new RjButton();
+				rjButton13 = new RjButton();
+				rjButton14 = new RjButton();
+				rjButton15 = new RjButton();
+				rjButton16 = new RjButton();
+				rjButton17 = new RjButton();
+				rjButton18 = new RjButton();
+				rjButton19 = new RjButton();
+				rjButton20 = new RjButton();
+				rjButton21 = new RjButton();
+				rjButton22 = new RjButton();
+				rjButton23 = new RjButton();
+				rjButton24 = new RjButton();
+				rjButton25 = new RjButton();
+				rjButton26 = new RjButton();
+				rjButton27 = new RjButton();
+				rjButton28 = new RjButton();
+				rjButton29 = new RjButton();
+				rjButton30 = new RjButton();
+				rjButton31 = new RjButton();
+				rjButton32 = new RjButton();
+				rjButton33 = new RjButton();
+				rjButton34 = new RjButton();
+				rjButton35 = new RjButton();
+				rjButton36 = new RjButton();
+				label4 = new Label();
+				copyrightLabel = new Label();
 				((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 				SuspendLayout();
 				// 
@@ -72,16 +103,17 @@ namespace NekoImages.Forms
 				// rjButton1
 				// 
 				rjButton1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton1.BackColor = Color.MediumSlateBlue;
-				rjButton1.BackgroundColor = Color.MediumSlateBlue;
-				rjButton1.BorderColor = Color.PaleVioletRed;
-				rjButton1.BorderRadius = 5;
+				rjButton1.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton1.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton1.BorderColor = Color.Black;
+				rjButton1.BorderRadius = 7;
 				rjButton1.BorderSize = 0;
 				rjButton1.Cursor = Cursors.Hand;
 				rjButton1.FlatAppearance.BorderSize = 0;
 				rjButton1.FlatStyle = FlatStyle.Flat;
+				rjButton1.Font = new Font("Segoe UI", 9.75F);
 				rjButton1.ForeColor = Color.White;
-				rjButton1.Location = new Point(1296, 82);
+				rjButton1.Location = new Point(1296, 71);
 				rjButton1.Name = "rjButton1";
 				rjButton1.Size = new Size(149, 32);
 				rjButton1.TabIndex = 2;
@@ -93,16 +125,17 @@ namespace NekoImages.Forms
 				// rjButton2
 				// 
 				rjButton2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton2.BackColor = Color.MediumSlateBlue;
-				rjButton2.BackgroundColor = Color.MediumSlateBlue;
-				rjButton2.BorderColor = Color.PaleVioletRed;
-				rjButton2.BorderRadius = 5;
+				rjButton2.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton2.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton2.BorderColor = Color.Black;
+				rjButton2.BorderRadius = 7;
 				rjButton2.BorderSize = 0;
 				rjButton2.Cursor = Cursors.Hand;
 				rjButton2.FlatAppearance.BorderSize = 0;
 				rjButton2.FlatStyle = FlatStyle.Flat;
+				rjButton2.Font = new Font("Segoe UI", 9.75F);
 				rjButton2.ForeColor = Color.White;
-				rjButton2.Location = new Point(1451, 82);
+				rjButton2.Location = new Point(1451, 71);
 				rjButton2.Name = "rjButton2";
 				rjButton2.Size = new Size(149, 32);
 				rjButton2.TabIndex = 3;
@@ -114,16 +147,17 @@ namespace NekoImages.Forms
 				// rjButton3
 				// 
 				rjButton3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton3.BackColor = Color.MediumSlateBlue;
-				rjButton3.BackgroundColor = Color.MediumSlateBlue;
-				rjButton3.BorderColor = Color.PaleVioletRed;
-				rjButton3.BorderRadius = 5;
+				rjButton3.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton3.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton3.BorderColor = Color.Black;
+				rjButton3.BorderRadius = 7;
 				rjButton3.BorderSize = 0;
 				rjButton3.Cursor = Cursors.Hand;
 				rjButton3.FlatAppearance.BorderSize = 0;
 				rjButton3.FlatStyle = FlatStyle.Flat;
+				rjButton3.Font = new Font("Segoe UI", 9.75F);
 				rjButton3.ForeColor = Color.White;
-				rjButton3.Location = new Point(1606, 82);
+				rjButton3.Location = new Point(1606, 71);
 				rjButton3.Name = "rjButton3";
 				rjButton3.Size = new Size(149, 32);
 				rjButton3.TabIndex = 4;
@@ -135,18 +169,19 @@ namespace NekoImages.Forms
 				// rjButton4
 				// 
 				rjButton4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton4.BackColor = Color.MediumSlateBlue;
-				rjButton4.BackgroundColor = Color.MediumSlateBlue;
-				rjButton4.BorderColor = Color.PaleVioletRed;
-				rjButton4.BorderRadius = 5;
+				rjButton4.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton4.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton4.BorderColor = Color.Black;
+				rjButton4.BorderRadius = 7;
 				rjButton4.BorderSize = 0;
 				rjButton4.Cursor = Cursors.Hand;
 				rjButton4.FlatAppearance.BorderSize = 0;
 				rjButton4.FlatStyle = FlatStyle.Flat;
+				rjButton4.Font = new Font("Segoe UI", 9.75F);
 				rjButton4.ForeColor = Color.White;
-				rjButton4.Location = new Point(1296, 189);
+				rjButton4.Location = new Point(1296, 109);
 				rjButton4.Name = "rjButton4";
-				rjButton4.Size = new Size(106, 32);
+				rjButton4.Size = new Size(149, 32);
 				rjButton4.TabIndex = 5;
 				rjButton4.Text = "Animal ears";
 				rjButton4.TextColor = Color.White;
@@ -159,7 +194,7 @@ namespace NekoImages.Forms
 				label1.BackColor = Color.Transparent;
 				label1.Font = new Font("Segoe UI", 18.75F);
 				label1.ForeColor = Color.White;
-				label1.Location = new Point(1296, 44);
+				label1.Location = new Point(1296, 31);
 				label1.Name = "label1";
 				label1.Size = new Size(103, 35);
 				label1.TabIndex = 6;
@@ -172,27 +207,28 @@ namespace NekoImages.Forms
 				label2.BackColor = Color.Transparent;
 				label2.Font = new Font("Segoe UI", 18.75F);
 				label2.ForeColor = Color.White;
-				label2.Location = new Point(1296, 151);
+				label2.Location = new Point(1296, 470);
 				label2.Name = "label2";
-				label2.Size = new Size(165, 35);
+				label2.Size = new Size(166, 35);
 				label2.TabIndex = 7;
-				label2.Text = "Other images";
+				label2.Text = "Other Images";
 				// 
 				// rjButton5
 				// 
 				rjButton5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton5.BackColor = Color.MediumSlateBlue;
-				rjButton5.BackgroundColor = Color.MediumSlateBlue;
-				rjButton5.BorderColor = Color.PaleVioletRed;
-				rjButton5.BorderRadius = 5;
+				rjButton5.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton5.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton5.BorderColor = Color.Black;
+				rjButton5.BorderRadius = 7;
 				rjButton5.BorderSize = 0;
 				rjButton5.Cursor = Cursors.Hand;
 				rjButton5.FlatAppearance.BorderSize = 0;
 				rjButton5.FlatStyle = FlatStyle.Flat;
+				rjButton5.Font = new Font("Segoe UI", 9.75F);
 				rjButton5.ForeColor = Color.White;
-				rjButton5.Location = new Point(1408, 189);
+				rjButton5.Location = new Point(1451, 109);
 				rjButton5.Name = "rjButton5";
-				rjButton5.Size = new Size(83, 32);
+				rjButton5.Size = new Size(149, 32);
 				rjButton5.TabIndex = 8;
 				rjButton5.Text = "Tail";
 				rjButton5.TextColor = Color.White;
@@ -201,18 +237,19 @@ namespace NekoImages.Forms
 				// rjButton6
 				// 
 				rjButton6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton6.BackColor = Color.MediumSlateBlue;
-				rjButton6.BackgroundColor = Color.MediumSlateBlue;
-				rjButton6.BorderColor = Color.PaleVioletRed;
-				rjButton6.BorderRadius = 5;
+				rjButton6.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton6.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton6.BorderColor = Color.Black;
+				rjButton6.BorderRadius = 7;
 				rjButton6.BorderSize = 0;
 				rjButton6.Cursor = Cursors.Hand;
 				rjButton6.FlatAppearance.BorderSize = 0;
 				rjButton6.FlatStyle = FlatStyle.Flat;
+				rjButton6.Font = new Font("Segoe UI", 9.75F);
 				rjButton6.ForeColor = Color.White;
-				rjButton6.Location = new Point(1497, 189);
+				rjButton6.Location = new Point(1506, 290);
 				rjButton6.Name = "rjButton6";
-				rjButton6.Size = new Size(113, 32);
+				rjButton6.Size = new Size(129, 32);
 				rjButton6.TabIndex = 9;
 				rjButton6.Text = "Tail with ribbon";
 				rjButton6.TextColor = Color.White;
@@ -221,18 +258,19 @@ namespace NekoImages.Forms
 				// rjButton7
 				// 
 				rjButton7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-				rjButton7.BackColor = Color.MediumSlateBlue;
-				rjButton7.BackgroundColor = Color.MediumSlateBlue;
-				rjButton7.BorderColor = Color.PaleVioletRed;
-				rjButton7.BorderRadius = 5;
+				rjButton7.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton7.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton7.BorderColor = Color.Black;
+				rjButton7.BorderRadius = 7;
 				rjButton7.BorderSize = 0;
 				rjButton7.Cursor = Cursors.Hand;
 				rjButton7.FlatAppearance.BorderSize = 0;
 				rjButton7.FlatStyle = FlatStyle.Flat;
+				rjButton7.Font = new Font("Segoe UI", 9.75F);
 				rjButton7.ForeColor = Color.White;
-				rjButton7.Location = new Point(1616, 189);
+				rjButton7.Location = new Point(1606, 109);
 				rjButton7.Name = "rjButton7";
-				rjButton7.Size = new Size(139, 32);
+				rjButton7.Size = new Size(148, 32);
 				rjButton7.TabIndex = 10;
 				rjButton7.Text = "Tail from under skirt";
 				rjButton7.TextColor = Color.White;
@@ -245,11 +283,11 @@ namespace NekoImages.Forms
 				label3.BackColor = Color.Transparent;
 				label3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				label3.ForeColor = Color.White;
-				label3.Location = new Point(1296, 740);
+				label3.Location = new Point(1296, 731);
 				label3.Name = "label3";
-				label3.Size = new Size(88, 20);
+				label3.Size = new Size(55, 20);
 				label3.TabIndex = 13;
-				label3.Text = "Anime Title:";
+				label3.Text = "Anime:";
 				// 
 				// label5
 				// 
@@ -258,7 +296,7 @@ namespace NekoImages.Forms
 				label5.BackColor = Color.Transparent;
 				label5.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				label5.ForeColor = Color.White;
-				label5.Location = new Point(1296, 764);
+				label5.Location = new Point(1296, 751);
 				label5.Name = "label5";
 				label5.Size = new Size(75, 20);
 				label5.TabIndex = 14;
@@ -271,7 +309,7 @@ namespace NekoImages.Forms
 				label7.BackColor = Color.Transparent;
 				label7.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				label7.ForeColor = Color.White;
-				label7.Location = new Point(1296, 806);
+				label7.Location = new Point(1296, 792);
 				label7.Name = "label7";
 				label7.Size = new Size(41, 20);
 				label7.TabIndex = 15;
@@ -284,7 +322,7 @@ namespace NekoImages.Forms
 				label9.BackColor = Color.Transparent;
 				label9.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				label9.ForeColor = Color.White;
-				label9.Location = new Point(1296, 871);
+				label9.Location = new Point(1296, 875);
 				label9.Name = "label9";
 				label9.Size = new Size(57, 20);
 				label9.TabIndex = 16;
@@ -313,12 +351,12 @@ namespace NekoImages.Forms
 				sourceLinkLabel.ForeColor = Color.DodgerBlue;
 				sourceLinkLabel.LinkBehavior = LinkBehavior.HoverUnderline;
 				sourceLinkLabel.LinkColor = Color.DodgerBlue;
-				sourceLinkLabel.Location = new Point(1394, 871);
+				sourceLinkLabel.Location = new Point(1380, 875);
 				sourceLinkLabel.Name = "sourceLinkLabel";
-				sourceLinkLabel.Size = new Size(361, 20);
+				sourceLinkLabel.Size = new Size(374, 20);
 				sourceLinkLabel.TabIndex = 18;
 				sourceLinkLabel.TabStop = true;
-				sourceLinkLabel.Text = "linkLabel";
+				sourceLinkLabel.Text = "Waiting...";
 				// 
 				// booruLinkLabel
 				// 
@@ -330,12 +368,12 @@ namespace NekoImages.Forms
 				booruLinkLabel.ForeColor = Color.DodgerBlue;
 				booruLinkLabel.LinkBehavior = LinkBehavior.HoverUnderline;
 				booruLinkLabel.LinkColor = Color.DodgerBlue;
-				booruLinkLabel.Location = new Point(1394, 895);
+				booruLinkLabel.Location = new Point(1380, 895);
 				booruLinkLabel.Name = "booruLinkLabel";
-				booruLinkLabel.Size = new Size(361, 20);
+				booruLinkLabel.Size = new Size(374, 20);
 				booruLinkLabel.TabIndex = 19;
 				booruLinkLabel.TabStop = true;
-				booruLinkLabel.Text = "linkLabel";
+				booruLinkLabel.Text = "Waiting...";
 				// 
 				// tagsLabel
 				// 
@@ -343,11 +381,11 @@ namespace NekoImages.Forms
 				tagsLabel.BackColor = Color.Transparent;
 				tagsLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				tagsLabel.ForeColor = Color.White;
-				tagsLabel.Location = new Point(1394, 806);
+				tagsLabel.Location = new Point(1380, 792);
 				tagsLabel.Name = "tagsLabel";
-				tagsLabel.Size = new Size(361, 61);
+				tagsLabel.Size = new Size(374, 61);
 				tagsLabel.TabIndex = 20;
-				tagsLabel.Text = "label\r\nlabel\r\nlabel";
+				tagsLabel.Text = "Waiting...";
 				// 
 				// characterNameLabel
 				// 
@@ -355,11 +393,11 @@ namespace NekoImages.Forms
 				characterNameLabel.BackColor = Color.Transparent;
 				characterNameLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				characterNameLabel.ForeColor = Color.White;
-				characterNameLabel.Location = new Point(1394, 764);
+				characterNameLabel.Location = new Point(1380, 751);
 				characterNameLabel.Name = "characterNameLabel";
-				characterNameLabel.Size = new Size(361, 20);
+				characterNameLabel.Size = new Size(374, 20);
 				characterNameLabel.TabIndex = 21;
-				characterNameLabel.Text = "label";
+				characterNameLabel.Text = "Waiting...";
 				// 
 				// animeTitleLabel
 				// 
@@ -367,11 +405,11 @@ namespace NekoImages.Forms
 				animeTitleLabel.BackColor = Color.Transparent;
 				animeTitleLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				animeTitleLabel.ForeColor = Color.White;
-				animeTitleLabel.Location = new Point(1394, 740);
+				animeTitleLabel.Location = new Point(1379, 731);
 				animeTitleLabel.Name = "animeTitleLabel";
-				animeTitleLabel.Size = new Size(361, 20);
+				animeTitleLabel.Size = new Size(374, 20);
 				animeTitleLabel.TabIndex = 22;
-				animeTitleLabel.Text = "label";
+				animeTitleLabel.Text = "Waiting...";
 				// 
 				// categoryLabel
 				// 
@@ -379,11 +417,11 @@ namespace NekoImages.Forms
 				categoryLabel.BackColor = Color.Transparent;
 				categoryLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				categoryLabel.ForeColor = Color.White;
-				categoryLabel.Location = new Point(1394, 785);
+				categoryLabel.Location = new Point(1380, 772);
 				categoryLabel.Name = "categoryLabel";
-				categoryLabel.Size = new Size(361, 20);
+				categoryLabel.Size = new Size(374, 20);
 				categoryLabel.TabIndex = 24;
-				categoryLabel.Text = "label";
+				categoryLabel.Text = "Waiting...";
 				// 
 				// label6
 				// 
@@ -392,18 +430,684 @@ namespace NekoImages.Forms
 				label6.BackColor = Color.Transparent;
 				label6.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
 				label6.ForeColor = Color.White;
-				label6.Location = new Point(1296, 785);
+				label6.Location = new Point(1296, 772);
 				label6.Name = "label6";
 				label6.Size = new Size(72, 20);
 				label6.TabIndex = 23;
 				label6.Text = "Category:";
 				// 
+				// rjButton8
+				// 
+				rjButton8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton8.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton8.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton8.BorderColor = Color.Black;
+				rjButton8.BorderRadius = 7;
+				rjButton8.BorderSize = 0;
+				rjButton8.Cursor = Cursors.Hand;
+				rjButton8.FlatAppearance.BorderSize = 0;
+				rjButton8.FlatStyle = FlatStyle.Flat;
+				rjButton8.Font = new Font("Segoe UI", 9.75F);
+				rjButton8.ForeColor = Color.White;
+				rjButton8.Location = new Point(1299, 512);
+				rjButton8.Name = "rjButton8";
+				rjButton8.Size = new Size(106, 32);
+				rjButton8.TabIndex = 25;
+				rjButton8.Text = "Cute";
+				rjButton8.TextColor = Color.White;
+				rjButton8.UseVisualStyleBackColor = false;
+				// 
+				// rjButton9
+				// 
+				rjButton9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton9.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton9.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton9.BorderColor = Color.Black;
+				rjButton9.BorderRadius = 7;
+				rjButton9.BorderSize = 0;
+				rjButton9.Cursor = Cursors.Hand;
+				rjButton9.FlatAppearance.BorderSize = 0;
+				rjButton9.FlatStyle = FlatStyle.Flat;
+				rjButton9.Font = new Font("Segoe UI", 9.75F);
+				rjButton9.ForeColor = Color.White;
+				rjButton9.Location = new Point(1296, 147);
+				rjButton9.Name = "rjButton9";
+				rjButton9.Size = new Size(458, 32);
+				rjButton9.TabIndex = 26;
+				rjButton9.Text = "Cuteness is justice";
+				rjButton9.TextColor = Color.White;
+				rjButton9.UseVisualStyleBackColor = false;
+				// 
+				// rjButton10
+				// 
+				rjButton10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton10.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton10.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton10.BorderColor = Color.Black;
+				rjButton10.BorderRadius = 7;
+				rjButton10.BorderSize = 0;
+				rjButton10.Cursor = Cursors.Hand;
+				rjButton10.FlatAppearance.BorderSize = 0;
+				rjButton10.FlatStyle = FlatStyle.Flat;
+				rjButton10.Font = new Font("Segoe UI", 9.75F);
+				rjButton10.ForeColor = Color.White;
+				rjButton10.Location = new Point(1299, 550);
+				rjButton10.Name = "rjButton10";
+				rjButton10.Size = new Size(103, 32);
+				rjButton10.TabIndex = 27;
+				rjButton10.Text = "Blue Archive";
+				rjButton10.TextColor = Color.White;
+				rjButton10.UseVisualStyleBackColor = false;
+				// 
+				// rjButton11
+				// 
+				rjButton11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton11.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton11.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton11.BorderColor = Color.Black;
+				rjButton11.BorderRadius = 7;
+				rjButton11.BorderSize = 0;
+				rjButton11.Cursor = Cursors.Hand;
+				rjButton11.FlatAppearance.BorderSize = 0;
+				rjButton11.FlatStyle = FlatStyle.Flat;
+				rjButton11.Font = new Font("Segoe UI", 9.75F);
+				rjButton11.ForeColor = Color.White;
+				rjButton11.Location = new Point(1411, 512);
+				rjButton11.Name = "rjButton11";
+				rjButton11.Size = new Size(96, 32);
+				rjButton11.TabIndex = 28;
+				rjButton11.Text = "Girl";
+				rjButton11.TextColor = Color.White;
+				rjButton11.UseVisualStyleBackColor = false;
+				// 
+				// rjButton12
+				// 
+				rjButton12.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton12.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton12.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton12.BorderColor = Color.Black;
+				rjButton12.BorderRadius = 7;
+				rjButton12.BorderSize = 0;
+				rjButton12.Cursor = Cursors.Hand;
+				rjButton12.FlatAppearance.BorderSize = 0;
+				rjButton12.FlatStyle = FlatStyle.Flat;
+				rjButton12.Font = new Font("Segoe UI", 9.75F);
+				rjButton12.ForeColor = Color.White;
+				rjButton12.Location = new Point(1534, 328);
+				rjButton12.Name = "rjButton12";
+				rjButton12.Size = new Size(106, 32);
+				rjButton12.TabIndex = 29;
+				rjButton12.Text = "Young girl";
+				rjButton12.TextColor = Color.White;
+				rjButton12.UseVisualStyleBackColor = false;
+				// 
+				// rjButton13
+				// 
+				rjButton13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton13.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton13.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton13.BorderColor = Color.Black;
+				rjButton13.BorderRadius = 7;
+				rjButton13.BorderSize = 0;
+				rjButton13.Cursor = Cursors.Hand;
+				rjButton13.FlatAppearance.BorderSize = 0;
+				rjButton13.FlatStyle = FlatStyle.Flat;
+				rjButton13.Font = new Font("Segoe UI", 9.75F);
+				rjButton13.ForeColor = Color.White;
+				rjButton13.Location = new Point(1407, 252);
+				rjButton13.Name = "rjButton13";
+				rjButton13.Size = new Size(93, 32);
+				rjButton13.TabIndex = 30;
+				rjButton13.Text = "Maid";
+				rjButton13.TextColor = Color.White;
+				rjButton13.UseVisualStyleBackColor = false;
+				// 
+				// rjButton14
+				// 
+				rjButton14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton14.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton14.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton14.BorderColor = Color.Black;
+				rjButton14.BorderRadius = 7;
+				rjButton14.BorderSize = 0;
+				rjButton14.Cursor = Cursors.Hand;
+				rjButton14.FlatAppearance.BorderSize = 0;
+				rjButton14.FlatStyle = FlatStyle.Flat;
+				rjButton14.Font = new Font("Segoe UI", 9.75F);
+				rjButton14.ForeColor = Color.White;
+				rjButton14.Location = new Point(1506, 252);
+				rjButton14.Name = "rjButton14";
+				rjButton14.Size = new Size(129, 32);
+				rjButton14.TabIndex = 31;
+				rjButton14.Text = "Maid uniform";
+				rjButton14.TextColor = Color.White;
+				rjButton14.UseVisualStyleBackColor = false;
+				// 
+				// rjButton15
+				// 
+				rjButton15.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton15.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton15.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton15.BorderColor = Color.Black;
+				rjButton15.BorderRadius = 7;
+				rjButton15.BorderSize = 0;
+				rjButton15.Cursor = Cursors.Hand;
+				rjButton15.FlatAppearance.BorderSize = 0;
+				rjButton15.FlatStyle = FlatStyle.Flat;
+				rjButton15.Font = new Font("Segoe UI", 9.75F);
+				rjButton15.ForeColor = Color.White;
+				rjButton15.Location = new Point(1583, 550);
+				rjButton15.Name = "rjButton15";
+				rjButton15.Size = new Size(103, 32);
+				rjButton15.TabIndex = 32;
+				rjButton15.Text = "VTuber";
+				rjButton15.TextColor = Color.White;
+				rjButton15.UseVisualStyleBackColor = false;
+				// 
+				// rjButton16
+				// 
+				rjButton16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton16.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton16.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton16.BorderColor = Color.Black;
+				rjButton16.BorderRadius = 7;
+				rjButton16.BorderSize = 0;
+				rjButton16.Cursor = Cursors.Hand;
+				rjButton16.FlatAppearance.BorderSize = 0;
+				rjButton16.FlatStyle = FlatStyle.Flat;
+				rjButton16.Font = new Font("Segoe UI", 9.75F);
+				rjButton16.ForeColor = Color.White;
+				rjButton16.Location = new Point(1513, 512);
+				rjButton16.Name = "rjButton16";
+				rjButton16.Size = new Size(113, 32);
+				rjButton16.TabIndex = 33;
+				rjButton16.Text = "W sitting";
+				rjButton16.TextColor = Color.White;
+				rjButton16.UseVisualStyleBackColor = false;
+				// 
+				// rjButton17
+				// 
+				rjButton17.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton17.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton17.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton17.BorderColor = Color.Black;
+				rjButton17.BorderRadius = 7;
+				rjButton17.BorderSize = 0;
+				rjButton17.Cursor = Cursors.Hand;
+				rjButton17.FlatAppearance.BorderSize = 0;
+				rjButton17.FlatStyle = FlatStyle.Flat;
+				rjButton17.Font = new Font("Segoe UI", 9.75F);
+				rjButton17.ForeColor = Color.White;
+				rjButton17.Location = new Point(1299, 588);
+				rjButton17.Name = "rjButton17";
+				rjButton17.Size = new Size(113, 32);
+				rjButton17.TabIndex = 34;
+				rjButton17.Text = "Lying down";
+				rjButton17.TextColor = Color.White;
+				rjButton17.UseVisualStyleBackColor = false;
+				// 
+				// rjButton18
+				// 
+				rjButton18.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton18.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton18.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton18.BorderColor = Color.Black;
+				rjButton18.BorderRadius = 7;
+				rjButton18.BorderSize = 0;
+				rjButton18.Cursor = Cursors.Hand;
+				rjButton18.FlatAppearance.BorderSize = 0;
+				rjButton18.FlatStyle = FlatStyle.Flat;
+				rjButton18.Font = new Font("Segoe UI", 9.75F);
+				rjButton18.ForeColor = Color.White;
+				rjButton18.Location = new Point(1408, 550);
+				rjButton18.Name = "rjButton18";
+				rjButton18.Size = new Size(169, 32);
+				rjButton18.TabIndex = 35;
+				rjButton18.Text = "Hands forming a heart";
+				rjButton18.TextColor = Color.White;
+				rjButton18.UseVisualStyleBackColor = false;
+				// 
+				// rjButton19
+				// 
+				rjButton19.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton19.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton19.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton19.BorderColor = Color.FromArgb(9, 9, 9);
+				rjButton19.BorderRadius = 7;
+				rjButton19.BorderSize = 1;
+				rjButton19.Cursor = Cursors.Hand;
+				rjButton19.FlatAppearance.BorderSize = 0;
+				rjButton19.FlatStyle = FlatStyle.Flat;
+				rjButton19.Font = new Font("Segoe UI", 9.75F);
+				rjButton19.ForeColor = Color.White;
+				rjButton19.Location = new Point(1692, 550);
+				rjButton19.Name = "rjButton19";
+				rjButton19.Size = new Size(63, 32);
+				rjButton19.TabIndex = 36;
+				rjButton19.Text = "Wink";
+				rjButton19.TextColor = Color.White;
+				rjButton19.UseVisualStyleBackColor = false;
+				// 
+				// rjButton20
+				// 
+				rjButton20.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton20.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton20.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton20.BorderColor = Color.Black;
+				rjButton20.BorderRadius = 7;
+				rjButton20.BorderSize = 0;
+				rjButton20.Cursor = Cursors.Hand;
+				rjButton20.FlatAppearance.BorderSize = 0;
+				rjButton20.FlatStyle = FlatStyle.Flat;
+				rjButton20.Font = new Font("Segoe UI", 9.75F);
+				rjButton20.ForeColor = Color.White;
+				rjButton20.Location = new Point(1632, 512);
+				rjButton20.Name = "rjButton20";
+				rjButton20.Size = new Size(123, 32);
+				rjButton20.TabIndex = 37;
+				rjButton20.Text = "Valentine";
+				rjButton20.TextColor = Color.White;
+				rjButton20.UseVisualStyleBackColor = false;
+				// 
+				// rjButton21
+				// 
+				rjButton21.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton21.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton21.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton21.BorderColor = Color.Black;
+				rjButton21.BorderRadius = 7;
+				rjButton21.BorderSize = 0;
+				rjButton21.Cursor = Cursors.Hand;
+				rjButton21.FlatAppearance.BorderSize = 0;
+				rjButton21.FlatStyle = FlatStyle.Flat;
+				rjButton21.Font = new Font("Segoe UI", 9.75F);
+				rjButton21.ForeColor = Color.White;
+				rjButton21.Location = new Point(1642, 290);
+				rjButton21.Name = "rjButton21";
+				rjButton21.Size = new Size(112, 32);
+				rjButton21.TabIndex = 38;
+				rjButton21.Text = "Headphones";
+				rjButton21.TextColor = Color.White;
+				rjButton21.UseVisualStyleBackColor = false;
+				// 
+				// rjButton22
+				// 
+				rjButton22.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton22.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton22.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton22.BorderColor = Color.Black;
+				rjButton22.BorderRadius = 7;
+				rjButton22.BorderSize = 0;
+				rjButton22.Cursor = Cursors.Hand;
+				rjButton22.FlatAppearance.BorderSize = 0;
+				rjButton22.FlatStyle = FlatStyle.Flat;
+				rjButton22.Font = new Font("Segoe UI", 9.75F);
+				rjButton22.ForeColor = Color.White;
+				rjButton22.Location = new Point(1298, 366);
+				rjButton22.Name = "rjButton22";
+				rjButton22.Size = new Size(138, 32);
+				rjButton22.TabIndex = 39;
+				rjButton22.Text = "Thigh high socks";
+				rjButton22.TextColor = Color.White;
+				rjButton22.UseVisualStyleBackColor = false;
+				// 
+				// rjButton23
+				// 
+				rjButton23.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton23.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton23.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton23.BorderColor = Color.Black;
+				rjButton23.BorderRadius = 7;
+				rjButton23.BorderSize = 0;
+				rjButton23.Cursor = Cursors.Hand;
+				rjButton23.FlatAppearance.BorderSize = 0;
+				rjButton23.FlatStyle = FlatStyle.Flat;
+				rjButton23.Font = new Font("Segoe UI", 9.75F);
+				rjButton23.ForeColor = Color.White;
+				rjButton23.Location = new Point(1442, 366);
+				rjButton23.Name = "rjButton23";
+				rjButton23.Size = new Size(124, 32);
+				rjButton23.TabIndex = 40;
+				rjButton23.Text = "Knee high socks";
+				rjButton23.TextColor = Color.White;
+				rjButton23.UseVisualStyleBackColor = false;
+				// 
+				// rjButton24
+				// 
+				rjButton24.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton24.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton24.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton24.BorderColor = Color.Black;
+				rjButton24.BorderRadius = 7;
+				rjButton24.BorderSize = 0;
+				rjButton24.Cursor = Cursors.Hand;
+				rjButton24.FlatAppearance.BorderSize = 0;
+				rjButton24.FlatStyle = FlatStyle.Flat;
+				rjButton24.Font = new Font("Segoe UI", 9.75F);
+				rjButton24.ForeColor = Color.White;
+				rjButton24.Location = new Point(1298, 328);
+				rjButton24.Name = "rjButton24";
+				rjButton24.Size = new Size(112, 32);
+				rjButton24.TabIndex = 41;
+				rjButton24.Text = "White tights";
+				rjButton24.TextColor = Color.White;
+				rjButton24.UseVisualStyleBackColor = false;
+				// 
+				// rjButton25
+				// 
+				rjButton25.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton25.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton25.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton25.BorderColor = Color.Black;
+				rjButton25.BorderRadius = 7;
+				rjButton25.BorderSize = 0;
+				rjButton25.Cursor = Cursors.Hand;
+				rjButton25.FlatAppearance.BorderSize = 0;
+				rjButton25.FlatStyle = FlatStyle.Flat;
+				rjButton25.Font = new Font("Segoe UI", 9.75F);
+				rjButton25.ForeColor = Color.White;
+				rjButton25.Location = new Point(1416, 328);
+				rjButton25.Name = "rjButton25";
+				rjButton25.Size = new Size(112, 32);
+				rjButton25.TabIndex = 42;
+				rjButton25.Text = "Black thigs";
+				rjButton25.TextColor = Color.White;
+				rjButton25.UseVisualStyleBackColor = false;
+				// 
+				// rjButton26
+				// 
+				rjButton26.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton26.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton26.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton26.BorderColor = Color.Black;
+				rjButton26.BorderRadius = 7;
+				rjButton26.BorderSize = 0;
+				rjButton26.Cursor = Cursors.Hand;
+				rjButton26.FlatAppearance.BorderSize = 0;
+				rjButton26.FlatStyle = FlatStyle.Flat;
+				rjButton26.Font = new Font("Segoe UI", 9.75F);
+				rjButton26.ForeColor = Color.White;
+				rjButton26.Location = new Point(1646, 328);
+				rjButton26.Name = "rjButton26";
+				rjButton26.Size = new Size(108, 32);
+				rjButton26.TabIndex = 43;
+				rjButton26.Text = "Heterochromia";
+				rjButton26.TextColor = Color.White;
+				rjButton26.UseVisualStyleBackColor = false;
+				// 
+				// rjButton27
+				// 
+				rjButton27.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton27.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton27.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton27.BorderColor = Color.Black;
+				rjButton27.BorderRadius = 7;
+				rjButton27.BorderSize = 0;
+				rjButton27.Cursor = Cursors.Hand;
+				rjButton27.FlatAppearance.BorderSize = 0;
+				rjButton27.FlatStyle = FlatStyle.Flat;
+				rjButton27.Font = new Font("Segoe UI", 9.75F);
+				rjButton27.ForeColor = Color.White;
+				rjButton27.Location = new Point(1297, 252);
+				rjButton27.Name = "rjButton27";
+				rjButton27.Size = new Size(105, 32);
+				rjButton27.TabIndex = 44;
+				rjButton27.Text = "Uniform";
+				rjButton27.TextColor = Color.White;
+				rjButton27.UseVisualStyleBackColor = false;
+				// 
+				// rjButton28
+				// 
+				rjButton28.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton28.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton28.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton28.BorderColor = Color.Black;
+				rjButton28.BorderRadius = 7;
+				rjButton28.BorderSize = 0;
+				rjButton28.Cursor = Cursors.Hand;
+				rjButton28.FlatAppearance.BorderSize = 0;
+				rjButton28.FlatStyle = FlatStyle.Flat;
+				rjButton28.Font = new Font("Segoe UI", 9.75F);
+				rjButton28.ForeColor = Color.White;
+				rjButton28.Location = new Point(1641, 252);
+				rjButton28.Name = "rjButton28";
+				rjButton28.Size = new Size(114, 32);
+				rjButton28.TabIndex = 45;
+				rjButton28.Text = "Sailor uniform";
+				rjButton28.TextColor = Color.White;
+				rjButton28.UseVisualStyleBackColor = false;
+				// 
+				// rjButton29
+				// 
+				rjButton29.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton29.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton29.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton29.BorderColor = Color.Black;
+				rjButton29.BorderRadius = 7;
+				rjButton29.BorderSize = 0;
+				rjButton29.Cursor = Cursors.Hand;
+				rjButton29.FlatAppearance.BorderSize = 0;
+				rjButton29.FlatStyle = FlatStyle.Flat;
+				rjButton29.Font = new Font("Segoe UI", 9.75F);
+				rjButton29.ForeColor = Color.White;
+				rjButton29.Location = new Point(1408, 290);
+				rjButton29.Name = "rjButton29";
+				rjButton29.Size = new Size(92, 32);
+				rjButton29.TabIndex = 46;
+				rjButton29.Text = "Hoodie";
+				rjButton29.TextColor = Color.White;
+				rjButton29.UseVisualStyleBackColor = false;
+				// 
+				// rjButton30
+				// 
+				rjButton30.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton30.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton30.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton30.BorderColor = Color.Black;
+				rjButton30.BorderRadius = 7;
+				rjButton30.BorderSize = 0;
+				rjButton30.Cursor = Cursors.Hand;
+				rjButton30.FlatAppearance.BorderSize = 0;
+				rjButton30.FlatStyle = FlatStyle.Flat;
+				rjButton30.Font = new Font("Segoe UI", 9.75F);
+				rjButton30.ForeColor = Color.White;
+				rjButton30.Location = new Point(1297, 290);
+				rjButton30.Name = "rjButton30";
+				rjButton30.Size = new Size(105, 32);
+				rjButton30.TabIndex = 47;
+				rjButton30.Text = "Ribbon";
+				rjButton30.TextColor = Color.White;
+				rjButton30.UseVisualStyleBackColor = false;
+				// 
+				// rjButton31
+				// 
+				rjButton31.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton31.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton31.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton31.BorderColor = Color.Black;
+				rjButton31.BorderRadius = 7;
+				rjButton31.BorderSize = 0;
+				rjButton31.Cursor = Cursors.Hand;
+				rjButton31.FlatAppearance.BorderSize = 0;
+				rjButton31.FlatStyle = FlatStyle.Flat;
+				rjButton31.Font = new Font("Segoe UI", 9.75F);
+				rjButton31.ForeColor = Color.White;
+				rjButton31.Location = new Point(1298, 404);
+				rjButton31.Name = "rjButton31";
+				rjButton31.Size = new Size(105, 32);
+				rjButton31.TabIndex = 48;
+				rjButton31.Text = "White hair";
+				rjButton31.TextColor = Color.White;
+				rjButton31.UseVisualStyleBackColor = false;
+				// 
+				// rjButton32
+				// 
+				rjButton32.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton32.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton32.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton32.BorderColor = Color.Black;
+				rjButton32.BorderRadius = 7;
+				rjButton32.BorderSize = 0;
+				rjButton32.Cursor = Cursors.Hand;
+				rjButton32.FlatAppearance.BorderSize = 0;
+				rjButton32.FlatStyle = FlatStyle.Flat;
+				rjButton32.Font = new Font("Segoe UI", 9.75F);
+				rjButton32.ForeColor = Color.White;
+				rjButton32.Location = new Point(1409, 404);
+				rjButton32.Name = "rjButton32";
+				rjButton32.Size = new Size(105, 32);
+				rjButton32.TabIndex = 49;
+				rjButton32.Text = "Blue hair";
+				rjButton32.TextColor = Color.White;
+				rjButton32.UseVisualStyleBackColor = false;
+				// 
+				// rjButton33
+				// 
+				rjButton33.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton33.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton33.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton33.BorderColor = Color.Black;
+				rjButton33.BorderRadius = 7;
+				rjButton33.BorderSize = 0;
+				rjButton33.Cursor = Cursors.Hand;
+				rjButton33.FlatAppearance.BorderSize = 0;
+				rjButton33.FlatStyle = FlatStyle.Flat;
+				rjButton33.Font = new Font("Segoe UI", 9.75F);
+				rjButton33.ForeColor = Color.White;
+				rjButton33.Location = new Point(1659, 366);
+				rjButton33.Name = "rjButton33";
+				rjButton33.Size = new Size(95, 32);
+				rjButton33.TabIndex = 50;
+				rjButton33.Text = "Long hair";
+				rjButton33.TextColor = Color.White;
+				rjButton33.UseVisualStyleBackColor = false;
+				// 
+				// rjButton34
+				// 
+				rjButton34.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton34.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton34.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton34.BorderColor = Color.Black;
+				rjButton34.BorderRadius = 7;
+				rjButton34.BorderSize = 0;
+				rjButton34.Cursor = Cursors.Hand;
+				rjButton34.FlatAppearance.BorderSize = 0;
+				rjButton34.FlatStyle = FlatStyle.Flat;
+				rjButton34.Font = new Font("Segoe UI", 9.75F);
+				rjButton34.ForeColor = Color.White;
+				rjButton34.Location = new Point(1571, 366);
+				rjButton34.Name = "rjButton34";
+				rjButton34.Size = new Size(82, 32);
+				rjButton34.TabIndex = 51;
+				rjButton34.Text = "Blonde";
+				rjButton34.TextColor = Color.White;
+				rjButton34.UseVisualStyleBackColor = false;
+				// 
+				// rjButton35
+				// 
+				rjButton35.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton35.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton35.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton35.BorderColor = Color.Black;
+				rjButton35.BorderRadius = 7;
+				rjButton35.BorderSize = 0;
+				rjButton35.Cursor = Cursors.Hand;
+				rjButton35.FlatAppearance.BorderSize = 0;
+				rjButton35.FlatStyle = FlatStyle.Flat;
+				rjButton35.Font = new Font("Segoe UI", 9.75F);
+				rjButton35.ForeColor = Color.White;
+				rjButton35.Location = new Point(1520, 404);
+				rjButton35.Name = "rjButton35";
+				rjButton35.Size = new Size(115, 32);
+				rjButton35.TabIndex = 52;
+				rjButton35.Text = "Blue eyes";
+				rjButton35.TextColor = Color.White;
+				rjButton35.UseVisualStyleBackColor = false;
+				// 
+				// rjButton36
+				// 
+				rjButton36.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				rjButton36.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton36.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton36.BorderColor = Color.Black;
+				rjButton36.BorderRadius = 7;
+				rjButton36.BorderSize = 0;
+				rjButton36.Cursor = Cursors.Hand;
+				rjButton36.FlatAppearance.BorderSize = 0;
+				rjButton36.FlatStyle = FlatStyle.Flat;
+				rjButton36.Font = new Font("Segoe UI", 9.75F);
+				rjButton36.ForeColor = Color.White;
+				rjButton36.Location = new Point(1641, 404);
+				rjButton36.Name = "rjButton36";
+				rjButton36.Size = new Size(113, 32);
+				rjButton36.TabIndex = 53;
+				rjButton36.Text = "Purple eyes";
+				rjButton36.TextColor = Color.White;
+				rjButton36.UseVisualStyleBackColor = false;
+				// 
+				// label4
+				// 
+				label4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				label4.AutoSize = true;
+				label4.BackColor = Color.Transparent;
+				label4.Font = new Font("Segoe UI", 18.75F);
+				label4.ForeColor = Color.White;
+				label4.Location = new Point(1296, 211);
+				label4.Name = "label4";
+				label4.Size = new Size(297, 35);
+				label4.TabIndex = 54;
+				label4.Text = "Clothing and Appearance";
+				// 
+				// copyrightLabel
+				// 
+				copyrightLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				copyrightLabel.BackColor = Color.Transparent;
+				copyrightLabel.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				copyrightLabel.ForeColor = Color.White;
+				copyrightLabel.Location = new Point(1299, 855);
+				copyrightLabel.Name = "copyrightLabel";
+				copyrightLabel.Size = new Size(455, 20);
+				copyrightLabel.TabIndex = 56;
+				copyrightLabel.Text = "Waiting...";
+				copyrightLabel.TextAlign = ContentAlignment.MiddleCenter;
+				// 
 				// MainWindow
 				// 
 				AutoScaleDimensions = new SizeF(96F, 96F);
 				AutoScaleMode = AutoScaleMode.Dpi;
-				BackColor = SystemColors.Desktop;
+				BackColor = Color.FromArgb(8, 8, 8);
 				ClientSize = new Size(1767, 924);
+				Controls.Add(copyrightLabel);
+				Controls.Add(label4);
+				Controls.Add(rjButton36);
+				Controls.Add(rjButton35);
+				Controls.Add(rjButton34);
+				Controls.Add(rjButton33);
+				Controls.Add(rjButton32);
+				Controls.Add(rjButton31);
+				Controls.Add(rjButton30);
+				Controls.Add(rjButton29);
+				Controls.Add(rjButton28);
+				Controls.Add(rjButton27);
+				Controls.Add(rjButton26);
+				Controls.Add(rjButton25);
+				Controls.Add(rjButton24);
+				Controls.Add(rjButton23);
+				Controls.Add(rjButton22);
+				Controls.Add(rjButton21);
+				Controls.Add(rjButton20);
+				Controls.Add(rjButton19);
+				Controls.Add(rjButton18);
+				Controls.Add(rjButton17);
+				Controls.Add(rjButton16);
+				Controls.Add(rjButton15);
+				Controls.Add(rjButton14);
+				Controls.Add(rjButton13);
+				Controls.Add(rjButton12);
+				Controls.Add(rjButton11);
+				Controls.Add(rjButton10);
+				Controls.Add(rjButton9);
+				Controls.Add(rjButton8);
 				Controls.Add(categoryLabel);
 				Controls.Add(label6);
 				Controls.Add(animeTitleLabel);
@@ -461,5 +1165,36 @@ namespace NekoImages.Forms
 		  private ToolTip toolTip1;
 		  private Label categoryLabel;
 		  private Label label6;
+		  private RjButton rjButton8;
+		  private RjButton rjButton9;
+		  private RjButton rjButton10;
+		  private RjButton rjButton11;
+		  private RjButton rjButton12;
+		  private RjButton rjButton13;
+		  private RjButton rjButton14;
+		  private RjButton rjButton15;
+		  private RjButton rjButton16;
+		  private RjButton rjButton17;
+		  private RjButton rjButton18;
+		  private RjButton rjButton19;
+		  private RjButton rjButton20;
+		  private RjButton rjButton21;
+		  private RjButton rjButton22;
+		  private RjButton rjButton23;
+		  private RjButton rjButton24;
+		  private RjButton rjButton25;
+		  private RjButton rjButton26;
+		  private RjButton rjButton27;
+		  private RjButton rjButton28;
+		  private RjButton rjButton29;
+		  private RjButton rjButton30;
+		  private RjButton rjButton31;
+		  private RjButton rjButton32;
+		  private RjButton rjButton33;
+		  private RjButton rjButton34;
+		  private RjButton rjButton35;
+		  private RjButton rjButton36;
+		  private Label label4;
+		  private Label copyrightLabel;
 	 }
 }

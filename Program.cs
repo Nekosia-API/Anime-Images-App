@@ -10,9 +10,15 @@ internal static class Program
 	[STAThread]
 	private static void Main()
 	{
-		// To customize application configuration such as set high DPI settings or default font,
-		// see https://aka.ms/applicationconfiguration.
 		ApplicationConfiguration.Initialize();
-		Application.Run(new MainWindow());
+
+		try
+		{
+			Application.Run(new MainWindow());
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show($"Sorry, but something went wrong.\n{ex.Message}", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
 	}
 }
