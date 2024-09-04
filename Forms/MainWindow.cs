@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
@@ -14,7 +13,6 @@ public partial class MainWindow : Form
 	private static Rectangle _previousWebViewBounds;
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
-	private static readonly Dictionary<Label, EventHandler?> LabelClickedHandlers = [];
 
 	public MainWindow()
 	{
@@ -26,12 +24,14 @@ public partial class MainWindow : Form
 	{
 		string iconPath = Path.Combine("assets", "nekosia-icon.ico");
 		if (File.Exists(iconPath)) Icon = new Icon(iconPath);
+
+		Utils.InitializeSession();
 		InitializeWebView();
 	}
 
 	private static string GenerateUrl(string type)
 	{
-		return $"https://api.nekosia.cat/api/v1/images/{type}?session=ip";
+		return $"https://api.nekosia.cat/api/v1/images/{type}?session=id&id={Utils._sessionId}";
 	}
 
 	private async void InitializeWebView()
@@ -127,8 +127,6 @@ public partial class MainWindow : Form
 				}
 
 				copyrightLabel.DoubleClick += Handler0;
-				LabelClickedHandlers[copyrightLabel] = Handler0;
-
 				string? sourceUrlStr = res.Source?.Url?.Replace("http://", "").Replace("https://", "");
 				sourceLinkLabel.Text = sourceUrlStr;
 				toolTip.SetToolTip(sourceLinkLabel, sourceUrlStr);
