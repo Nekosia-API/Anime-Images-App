@@ -104,7 +104,7 @@ public partial class MainWindow : Form
 				double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
 				Color textColor = luminance > 128 ? Color.Black : Color.White;
 
-				for (int i = 1; i <= 38; i++)
+				for (int i = 1; i <= 39; i++)
 				{
 					RjButton btns = (RjButton)Controls.Find("rjButton" + i, true).FirstOrDefault()!;
 					btns.BackgroundColor = color;

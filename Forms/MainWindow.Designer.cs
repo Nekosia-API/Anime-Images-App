@@ -1199,7 +1199,7 @@ namespace AnimeImages.Forms
 				// 
 				// rjButton39
 				// 
-				rjButton39.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				rjButton39.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 				rjButton39.BackColor = Color.FromArgb(102, 82, 220);
 				rjButton39.BackgroundColor = Color.FromArgb(102, 82, 220);
 				rjButton39.BorderColor = Color.Black;
