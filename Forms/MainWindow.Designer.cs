@@ -181,11 +181,12 @@ namespace NekoImages.Forms
 				rjButton4.ForeColor = Color.White;
 				rjButton4.Location = new Point(1296, 109);
 				rjButton4.Name = "rjButton4";
-				rjButton4.Size = new Size(149, 32);
+				rjButton4.Size = new Size(103, 32);
 				rjButton4.TabIndex = 5;
 				rjButton4.Text = "Animal ears";
 				rjButton4.TextColor = Color.White;
 				rjButton4.UseVisualStyleBackColor = false;
+				rjButton4.Click += AnimalEars_Click;
 				// 
 				// label1
 				// 
@@ -207,7 +208,7 @@ namespace NekoImages.Forms
 				label2.BackColor = Color.Transparent;
 				label2.Font = new Font("Segoe UI", 18.75F);
 				label2.ForeColor = Color.White;
-				label2.Location = new Point(1296, 470);
+				label2.Location = new Point(1296, 480);
 				label2.Name = "label2";
 				label2.Size = new Size(166, 35);
 				label2.TabIndex = 7;
@@ -226,13 +227,14 @@ namespace NekoImages.Forms
 				rjButton5.FlatStyle = FlatStyle.Flat;
 				rjButton5.Font = new Font("Segoe UI", 9.75F);
 				rjButton5.ForeColor = Color.White;
-				rjButton5.Location = new Point(1451, 109);
+				rjButton5.Location = new Point(1405, 109);
 				rjButton5.Name = "rjButton5";
-				rjButton5.Size = new Size(149, 32);
+				rjButton5.Size = new Size(57, 32);
 				rjButton5.TabIndex = 8;
 				rjButton5.Text = "Tail";
 				rjButton5.TextColor = Color.White;
 				rjButton5.UseVisualStyleBackColor = false;
+				rjButton5.Click += Tail_Click;
 				// 
 				// rjButton6
 				// 
@@ -247,13 +249,14 @@ namespace NekoImages.Forms
 				rjButton6.FlatStyle = FlatStyle.Flat;
 				rjButton6.Font = new Font("Segoe UI", 9.75F);
 				rjButton6.ForeColor = Color.White;
-				rjButton6.Location = new Point(1506, 290);
+				rjButton6.Location = new Point(1624, 109);
 				rjButton6.Name = "rjButton6";
-				rjButton6.Size = new Size(129, 32);
+				rjButton6.Size = new Size(131, 32);
 				rjButton6.TabIndex = 9;
 				rjButton6.Text = "Tail with ribbon";
 				rjButton6.TextColor = Color.White;
 				rjButton6.UseVisualStyleBackColor = false;
+				rjButton6.Click += TailWithRibbon_Click;
 				// 
 				// rjButton7
 				// 
@@ -268,13 +271,14 @@ namespace NekoImages.Forms
 				rjButton7.FlatStyle = FlatStyle.Flat;
 				rjButton7.Font = new Font("Segoe UI", 9.75F);
 				rjButton7.ForeColor = Color.White;
-				rjButton7.Location = new Point(1606, 109);
+				rjButton7.Location = new Point(1468, 109);
 				rjButton7.Name = "rjButton7";
-				rjButton7.Size = new Size(148, 32);
+				rjButton7.Size = new Size(150, 32);
 				rjButton7.TabIndex = 10;
 				rjButton7.Text = "Tail from under skirt";
 				rjButton7.TextColor = Color.White;
 				rjButton7.UseVisualStyleBackColor = false;
+				rjButton7.Click += TailFromUnderSkirt_Click;
 				// 
 				// label3
 				// 
@@ -449,13 +453,14 @@ namespace NekoImages.Forms
 				rjButton8.FlatStyle = FlatStyle.Flat;
 				rjButton8.Font = new Font("Segoe UI", 9.75F);
 				rjButton8.ForeColor = Color.White;
-				rjButton8.Location = new Point(1299, 512);
+				rjButton8.Location = new Point(1299, 522);
 				rjButton8.Name = "rjButton8";
 				rjButton8.Size = new Size(106, 32);
 				rjButton8.TabIndex = 25;
 				rjButton8.Text = "Cute";
 				rjButton8.TextColor = Color.White;
 				rjButton8.UseVisualStyleBackColor = false;
+				rjButton8.Click += Cute_Click;
 				// 
 				// rjButton9
 				// 
@@ -477,6 +482,7 @@ namespace NekoImages.Forms
 				rjButton9.Text = "Cuteness is justice";
 				rjButton9.TextColor = Color.White;
 				rjButton9.UseVisualStyleBackColor = false;
+				rjButton9.Click += CutenessIsJustice_Click;
 				// 
 				// rjButton10
 				// 
@@ -491,13 +497,14 @@ namespace NekoImages.Forms
 				rjButton10.FlatStyle = FlatStyle.Flat;
 				rjButton10.Font = new Font("Segoe UI", 9.75F);
 				rjButton10.ForeColor = Color.White;
-				rjButton10.Location = new Point(1299, 550);
+				rjButton10.Location = new Point(1299, 560);
 				rjButton10.Name = "rjButton10";
 				rjButton10.Size = new Size(103, 32);
 				rjButton10.TabIndex = 27;
 				rjButton10.Text = "Blue Archive";
 				rjButton10.TextColor = Color.White;
 				rjButton10.UseVisualStyleBackColor = false;
+				rjButton10.Click += BlueArchive_Click;
 				// 
 				// rjButton11
 				// 
@@ -512,13 +519,14 @@ namespace NekoImages.Forms
 				rjButton11.FlatStyle = FlatStyle.Flat;
 				rjButton11.Font = new Font("Segoe UI", 9.75F);
 				rjButton11.ForeColor = Color.White;
-				rjButton11.Location = new Point(1411, 512);
+				rjButton11.Location = new Point(1411, 522);
 				rjButton11.Name = "rjButton11";
 				rjButton11.Size = new Size(96, 32);
 				rjButton11.TabIndex = 28;
 				rjButton11.Text = "Girl";
 				rjButton11.TextColor = Color.White;
 				rjButton11.UseVisualStyleBackColor = false;
+				rjButton11.Click += Girl_Click;
 				// 
 				// rjButton12
 				// 
@@ -533,13 +541,14 @@ namespace NekoImages.Forms
 				rjButton12.FlatStyle = FlatStyle.Flat;
 				rjButton12.Font = new Font("Segoe UI", 9.75F);
 				rjButton12.ForeColor = Color.White;
-				rjButton12.Location = new Point(1534, 328);
+				rjButton12.Location = new Point(1526, 290);
 				rjButton12.Name = "rjButton12";
-				rjButton12.Size = new Size(106, 32);
+				rjButton12.Size = new Size(94, 32);
 				rjButton12.TabIndex = 29;
 				rjButton12.Text = "Young girl";
 				rjButton12.TextColor = Color.White;
 				rjButton12.UseVisualStyleBackColor = false;
+				rjButton12.Click += YoungGirl_Click;
 				// 
 				// rjButton13
 				// 
@@ -561,6 +570,7 @@ namespace NekoImages.Forms
 				rjButton13.Text = "Maid";
 				rjButton13.TextColor = Color.White;
 				rjButton13.UseVisualStyleBackColor = false;
+				rjButton13.Click += Maid_Click;
 				// 
 				// rjButton14
 				// 
@@ -582,6 +592,7 @@ namespace NekoImages.Forms
 				rjButton14.Text = "Maid uniform";
 				rjButton14.TextColor = Color.White;
 				rjButton14.UseVisualStyleBackColor = false;
+				rjButton14.Click += MaidUniform_Click;
 				// 
 				// rjButton15
 				// 
@@ -596,13 +607,14 @@ namespace NekoImages.Forms
 				rjButton15.FlatStyle = FlatStyle.Flat;
 				rjButton15.Font = new Font("Segoe UI", 9.75F);
 				rjButton15.ForeColor = Color.White;
-				rjButton15.Location = new Point(1583, 550);
+				rjButton15.Location = new Point(1583, 560);
 				rjButton15.Name = "rjButton15";
 				rjButton15.Size = new Size(103, 32);
 				rjButton15.TabIndex = 32;
 				rjButton15.Text = "VTuber";
 				rjButton15.TextColor = Color.White;
 				rjButton15.UseVisualStyleBackColor = false;
+				rjButton15.Click += VTuber_Click;
 				// 
 				// rjButton16
 				// 
@@ -617,13 +629,14 @@ namespace NekoImages.Forms
 				rjButton16.FlatStyle = FlatStyle.Flat;
 				rjButton16.Font = new Font("Segoe UI", 9.75F);
 				rjButton16.ForeColor = Color.White;
-				rjButton16.Location = new Point(1513, 512);
+				rjButton16.Location = new Point(1513, 522);
 				rjButton16.Name = "rjButton16";
 				rjButton16.Size = new Size(113, 32);
 				rjButton16.TabIndex = 33;
 				rjButton16.Text = "W sitting";
 				rjButton16.TextColor = Color.White;
 				rjButton16.UseVisualStyleBackColor = false;
+				rjButton16.Click += WSitting_Click;
 				// 
 				// rjButton17
 				// 
@@ -638,13 +651,14 @@ namespace NekoImages.Forms
 				rjButton17.FlatStyle = FlatStyle.Flat;
 				rjButton17.Font = new Font("Segoe UI", 9.75F);
 				rjButton17.ForeColor = Color.White;
-				rjButton17.Location = new Point(1299, 588);
+				rjButton17.Location = new Point(1299, 598);
 				rjButton17.Name = "rjButton17";
 				rjButton17.Size = new Size(113, 32);
 				rjButton17.TabIndex = 34;
 				rjButton17.Text = "Lying down";
 				rjButton17.TextColor = Color.White;
 				rjButton17.UseVisualStyleBackColor = false;
+				rjButton17.Click += LyingDown_Click;
 				// 
 				// rjButton18
 				// 
@@ -659,13 +673,14 @@ namespace NekoImages.Forms
 				rjButton18.FlatStyle = FlatStyle.Flat;
 				rjButton18.Font = new Font("Segoe UI", 9.75F);
 				rjButton18.ForeColor = Color.White;
-				rjButton18.Location = new Point(1408, 550);
+				rjButton18.Location = new Point(1408, 560);
 				rjButton18.Name = "rjButton18";
 				rjButton18.Size = new Size(169, 32);
 				rjButton18.TabIndex = 35;
 				rjButton18.Text = "Hands forming a heart";
 				rjButton18.TextColor = Color.White;
 				rjButton18.UseVisualStyleBackColor = false;
+				rjButton18.Click += HandsFormingAHeart_Click;
 				// 
 				// rjButton19
 				// 
@@ -680,13 +695,14 @@ namespace NekoImages.Forms
 				rjButton19.FlatStyle = FlatStyle.Flat;
 				rjButton19.Font = new Font("Segoe UI", 9.75F);
 				rjButton19.ForeColor = Color.White;
-				rjButton19.Location = new Point(1692, 550);
+				rjButton19.Location = new Point(1692, 560);
 				rjButton19.Name = "rjButton19";
 				rjButton19.Size = new Size(63, 32);
 				rjButton19.TabIndex = 36;
 				rjButton19.Text = "Wink";
 				rjButton19.TextColor = Color.White;
 				rjButton19.UseVisualStyleBackColor = false;
+				rjButton19.Click += Wink_Click;
 				// 
 				// rjButton20
 				// 
@@ -701,13 +717,14 @@ namespace NekoImages.Forms
 				rjButton20.FlatStyle = FlatStyle.Flat;
 				rjButton20.Font = new Font("Segoe UI", 9.75F);
 				rjButton20.ForeColor = Color.White;
-				rjButton20.Location = new Point(1632, 512);
+				rjButton20.Location = new Point(1632, 522);
 				rjButton20.Name = "rjButton20";
 				rjButton20.Size = new Size(123, 32);
 				rjButton20.TabIndex = 37;
 				rjButton20.Text = "Valentine";
 				rjButton20.TextColor = Color.White;
 				rjButton20.UseVisualStyleBackColor = false;
+				rjButton20.Click += Valentine_Click;
 				// 
 				// rjButton21
 				// 
@@ -722,13 +739,14 @@ namespace NekoImages.Forms
 				rjButton21.FlatStyle = FlatStyle.Flat;
 				rjButton21.Font = new Font("Segoe UI", 9.75F);
 				rjButton21.ForeColor = Color.White;
-				rjButton21.Location = new Point(1642, 290);
+				rjButton21.Location = new Point(1626, 290);
 				rjButton21.Name = "rjButton21";
-				rjButton21.Size = new Size(112, 32);
+				rjButton21.Size = new Size(128, 32);
 				rjButton21.TabIndex = 38;
 				rjButton21.Text = "Headphones";
 				rjButton21.TextColor = Color.White;
 				rjButton21.UseVisualStyleBackColor = false;
+				rjButton21.Click += Headphones_Click;
 				// 
 				// rjButton22
 				// 
@@ -743,13 +761,14 @@ namespace NekoImages.Forms
 				rjButton22.FlatStyle = FlatStyle.Flat;
 				rjButton22.Font = new Font("Segoe UI", 9.75F);
 				rjButton22.ForeColor = Color.White;
-				rjButton22.Location = new Point(1298, 366);
+				rjButton22.Location = new Point(1296, 328);
 				rjButton22.Name = "rjButton22";
-				rjButton22.Size = new Size(138, 32);
+				rjButton22.Size = new Size(125, 32);
 				rjButton22.TabIndex = 39;
 				rjButton22.Text = "Thigh high socks";
 				rjButton22.TextColor = Color.White;
 				rjButton22.UseVisualStyleBackColor = false;
+				rjButton22.Click += ThighHighSocks_Click;
 				// 
 				// rjButton23
 				// 
@@ -764,13 +783,14 @@ namespace NekoImages.Forms
 				rjButton23.FlatStyle = FlatStyle.Flat;
 				rjButton23.Font = new Font("Segoe UI", 9.75F);
 				rjButton23.ForeColor = Color.White;
-				rjButton23.Location = new Point(1442, 366);
+				rjButton23.Location = new Point(1427, 328);
 				rjButton23.Name = "rjButton23";
-				rjButton23.Size = new Size(124, 32);
+				rjButton23.Size = new Size(131, 32);
 				rjButton23.TabIndex = 40;
 				rjButton23.Text = "Knee high socks";
 				rjButton23.TextColor = Color.White;
 				rjButton23.UseVisualStyleBackColor = false;
+				rjButton23.Click += KneeHighSocks_Click;
 				// 
 				// rjButton24
 				// 
@@ -785,13 +805,14 @@ namespace NekoImages.Forms
 				rjButton24.FlatStyle = FlatStyle.Flat;
 				rjButton24.Font = new Font("Segoe UI", 9.75F);
 				rjButton24.ForeColor = Color.White;
-				rjButton24.Location = new Point(1298, 328);
+				rjButton24.Location = new Point(1662, 328);
 				rjButton24.Name = "rjButton24";
-				rjButton24.Size = new Size(112, 32);
+				rjButton24.Size = new Size(93, 32);
 				rjButton24.TabIndex = 41;
 				rjButton24.Text = "White tights";
 				rjButton24.TextColor = Color.White;
 				rjButton24.UseVisualStyleBackColor = false;
+				rjButton24.Click += WhiteTights_Click;
 				// 
 				// rjButton25
 				// 
@@ -806,13 +827,14 @@ namespace NekoImages.Forms
 				rjButton25.FlatStyle = FlatStyle.Flat;
 				rjButton25.Font = new Font("Segoe UI", 9.75F);
 				rjButton25.ForeColor = Color.White;
-				rjButton25.Location = new Point(1416, 328);
+				rjButton25.Location = new Point(1564, 328);
 				rjButton25.Name = "rjButton25";
-				rjButton25.Size = new Size(112, 32);
+				rjButton25.Size = new Size(92, 32);
 				rjButton25.TabIndex = 42;
-				rjButton25.Text = "Black thigs";
+				rjButton25.Text = "Black tights";
 				rjButton25.TextColor = Color.White;
 				rjButton25.UseVisualStyleBackColor = false;
+				rjButton25.Click += BlackTights_Click;
 				// 
 				// rjButton26
 				// 
@@ -827,13 +849,14 @@ namespace NekoImages.Forms
 				rjButton26.FlatStyle = FlatStyle.Flat;
 				rjButton26.Font = new Font("Segoe UI", 9.75F);
 				rjButton26.ForeColor = Color.White;
-				rjButton26.Location = new Point(1646, 328);
+				rjButton26.Location = new Point(1606, 404);
 				rjButton26.Name = "rjButton26";
-				rjButton26.Size = new Size(108, 32);
+				rjButton26.Size = new Size(148, 32);
 				rjButton26.TabIndex = 43;
 				rjButton26.Text = "Heterochromia";
 				rjButton26.TextColor = Color.White;
 				rjButton26.UseVisualStyleBackColor = false;
+				rjButton26.Click += Heterochromia_Click;
 				// 
 				// rjButton27
 				// 
@@ -855,6 +878,7 @@ namespace NekoImages.Forms
 				rjButton27.Text = "Uniform";
 				rjButton27.TextColor = Color.White;
 				rjButton27.UseVisualStyleBackColor = false;
+				rjButton27.Click += Uniform_Click;
 				// 
 				// rjButton28
 				// 
@@ -876,6 +900,7 @@ namespace NekoImages.Forms
 				rjButton28.Text = "Sailor uniform";
 				rjButton28.TextColor = Color.White;
 				rjButton28.UseVisualStyleBackColor = false;
+				rjButton28.Click += SailorUniform_Click;
 				// 
 				// rjButton29
 				// 
@@ -890,13 +915,14 @@ namespace NekoImages.Forms
 				rjButton29.FlatStyle = FlatStyle.Flat;
 				rjButton29.Font = new Font("Segoe UI", 9.75F);
 				rjButton29.ForeColor = Color.White;
-				rjButton29.Location = new Point(1408, 290);
+				rjButton29.Location = new Point(1297, 290);
 				rjButton29.Name = "rjButton29";
-				rjButton29.Size = new Size(92, 32);
+				rjButton29.Size = new Size(113, 32);
 				rjButton29.TabIndex = 46;
 				rjButton29.Text = "Hoodie";
 				rjButton29.TextColor = Color.White;
 				rjButton29.UseVisualStyleBackColor = false;
+				rjButton29.Click += Hoodie_Click;
 				// 
 				// rjButton30
 				// 
@@ -911,13 +937,14 @@ namespace NekoImages.Forms
 				rjButton30.FlatStyle = FlatStyle.Flat;
 				rjButton30.Font = new Font("Segoe UI", 9.75F);
 				rjButton30.ForeColor = Color.White;
-				rjButton30.Location = new Point(1297, 290);
+				rjButton30.Location = new Point(1415, 290);
 				rjButton30.Name = "rjButton30";
 				rjButton30.Size = new Size(105, 32);
 				rjButton30.TabIndex = 47;
 				rjButton30.Text = "Ribbon";
 				rjButton30.TextColor = Color.White;
 				rjButton30.UseVisualStyleBackColor = false;
+				rjButton30.Click += Ribbon_Click;
 				// 
 				// rjButton31
 				// 
@@ -932,13 +959,14 @@ namespace NekoImages.Forms
 				rjButton31.FlatStyle = FlatStyle.Flat;
 				rjButton31.Font = new Font("Segoe UI", 9.75F);
 				rjButton31.ForeColor = Color.White;
-				rjButton31.Location = new Point(1298, 404);
+				rjButton31.Location = new Point(1402, 366);
 				rjButton31.Name = "rjButton31";
 				rjButton31.Size = new Size(105, 32);
 				rjButton31.TabIndex = 48;
 				rjButton31.Text = "White hair";
 				rjButton31.TextColor = Color.White;
 				rjButton31.UseVisualStyleBackColor = false;
+				rjButton31.Click += WhiteHair_Click;
 				// 
 				// rjButton32
 				// 
@@ -953,13 +981,14 @@ namespace NekoImages.Forms
 				rjButton32.FlatStyle = FlatStyle.Flat;
 				rjButton32.Font = new Font("Segoe UI", 9.75F);
 				rjButton32.ForeColor = Color.White;
-				rjButton32.Location = new Point(1409, 404);
+				rjButton32.Location = new Point(1632, 366);
 				rjButton32.Name = "rjButton32";
-				rjButton32.Size = new Size(105, 32);
+				rjButton32.Size = new Size(123, 32);
 				rjButton32.TabIndex = 49;
 				rjButton32.Text = "Blue hair";
 				rjButton32.TextColor = Color.White;
 				rjButton32.UseVisualStyleBackColor = false;
+				rjButton32.Click += BlueHair_Click;
 				// 
 				// rjButton33
 				// 
@@ -974,13 +1003,14 @@ namespace NekoImages.Forms
 				rjButton33.FlatStyle = FlatStyle.Flat;
 				rjButton33.Font = new Font("Segoe UI", 9.75F);
 				rjButton33.ForeColor = Color.White;
-				rjButton33.Location = new Point(1659, 366);
+				rjButton33.Location = new Point(1513, 366);
 				rjButton33.Name = "rjButton33";
-				rjButton33.Size = new Size(95, 32);
+				rjButton33.Size = new Size(113, 32);
 				rjButton33.TabIndex = 50;
 				rjButton33.Text = "Long hair";
 				rjButton33.TextColor = Color.White;
 				rjButton33.UseVisualStyleBackColor = false;
+				rjButton33.Click += LongHair_Click;
 				// 
 				// rjButton34
 				// 
@@ -995,13 +1025,14 @@ namespace NekoImages.Forms
 				rjButton34.FlatStyle = FlatStyle.Flat;
 				rjButton34.Font = new Font("Segoe UI", 9.75F);
 				rjButton34.ForeColor = Color.White;
-				rjButton34.Location = new Point(1571, 366);
+				rjButton34.Location = new Point(1297, 366);
 				rjButton34.Name = "rjButton34";
-				rjButton34.Size = new Size(82, 32);
+				rjButton34.Size = new Size(99, 32);
 				rjButton34.TabIndex = 51;
 				rjButton34.Text = "Blonde";
 				rjButton34.TextColor = Color.White;
 				rjButton34.UseVisualStyleBackColor = false;
+				rjButton34.Click += Blonde_Click;
 				// 
 				// rjButton35
 				// 
@@ -1016,13 +1047,14 @@ namespace NekoImages.Forms
 				rjButton35.FlatStyle = FlatStyle.Flat;
 				rjButton35.Font = new Font("Segoe UI", 9.75F);
 				rjButton35.ForeColor = Color.White;
-				rjButton35.Location = new Point(1520, 404);
+				rjButton35.Location = new Point(1297, 404);
 				rjButton35.Name = "rjButton35";
-				rjButton35.Size = new Size(115, 32);
+				rjButton35.Size = new Size(142, 32);
 				rjButton35.TabIndex = 52;
 				rjButton35.Text = "Blue eyes";
 				rjButton35.TextColor = Color.White;
 				rjButton35.UseVisualStyleBackColor = false;
+				rjButton35.Click += BlueEyes_Click;
 				// 
 				// rjButton36
 				// 
@@ -1037,13 +1069,14 @@ namespace NekoImages.Forms
 				rjButton36.FlatStyle = FlatStyle.Flat;
 				rjButton36.Font = new Font("Segoe UI", 9.75F);
 				rjButton36.ForeColor = Color.White;
-				rjButton36.Location = new Point(1641, 404);
+				rjButton36.Location = new Point(1446, 404);
 				rjButton36.Name = "rjButton36";
-				rjButton36.Size = new Size(113, 32);
+				rjButton36.Size = new Size(154, 32);
 				rjButton36.TabIndex = 53;
 				rjButton36.Text = "Purple eyes";
 				rjButton36.TextColor = Color.White;
 				rjButton36.UseVisualStyleBackColor = false;
+				rjButton36.Click += PurpleEyes_Click;
 				// 
 				// label4
 				// 
@@ -1133,7 +1166,7 @@ namespace NekoImages.Forms
 				DoubleBuffered = true;
 				Name = "MainWindow";
 				StartPosition = FormStartPosition.CenterScreen;
-				Text = "Cute Neko Images";
+				Text = "Nekosia API";
 				Load += MainWindow_Load;
 				((System.ComponentModel.ISupportInitialize)webView21).EndInit();
 				ResumeLayout(false);

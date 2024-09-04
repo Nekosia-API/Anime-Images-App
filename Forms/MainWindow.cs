@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
@@ -13,6 +14,7 @@ public partial class MainWindow : Form
 	private static Rectangle _previousWebViewBounds;
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
+	private static readonly Dictionary<Label, EventHandler?> LabelClickedHandlers = [];
 
 	public MainWindow()
 	{
@@ -40,10 +42,9 @@ public partial class MainWindow : Form
 			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, userDataFolder);
 			await webView21.EnsureCoreWebView2Async(webView2Environment);
 
-			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
-				$"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{webView21.CoreWebView2.Environment.BrowserVersionString} Safari/537.36");
+			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoImages/{AppVersion}; +https://nekosia.cat)");
 
-			await FetchImage("catgirl");
+			await FetchImage("catgirl", null);
 		}
 		catch (Exception ex)
 		{
@@ -66,8 +67,15 @@ public partial class MainWindow : Form
 		return Color.FromArgb(r, g, b);
 	}
 
-	private async Task FetchImage(string type)
+	private async Task FetchImage(string type, object? sender)
 	{
+		Button? button = sender as Button;
+		if (sender != null && button != null)
+		{
+			button.Enabled = false;
+			Cursor = Cursors.AppStarting;
+		}
+
 		try
 		{
 			HttpResponseMessage response = await HttpClient.GetAsync(GenerateUrl(type));
@@ -76,7 +84,7 @@ public partial class MainWindow : Form
 			string responseBody = await response.Content.ReadAsStringAsync();
 			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
 
-			if (res?.Image?.Original?.Url != null)
+			if (res?.Image?.Original?.Url != null && res.Id != null)
 			{
 				_currentImageUrl = res.Image.Original.Url;
 				webView21.Source = new Uri(_currentImageUrl);
@@ -84,15 +92,15 @@ public partial class MainWindow : Form
 				ToolTip toolTip = new();
 
 				// Colors
-				Color color = ColorTranslator.FromHtml(res?.Colors?.Main!);
+				Color color = ColorTranslator.FromHtml(res.Colors?.Main!);
 				double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
 				Color textColor = luminance > 128 ? Color.Black : Color.White;
 
 				for (int i = 1; i <= 36; i++)
 				{
-					RjButton button = (RjButton)Controls.Find("rjButton" + i, true).FirstOrDefault()!;
-					button.BackgroundColor = color;
-					button.ForeColor = textColor;
+					RjButton btns = (RjButton)Controls.Find("rjButton" + i, true).FirstOrDefault()!;
+					btns.BackgroundColor = color;
+					btns.ForeColor = textColor;
 				}
 
 				Color labelColor = LightenColor(color, 0.85);
@@ -101,38 +109,48 @@ public partial class MainWindow : Form
 				label4.ForeColor = labelColor;
 
 				// Details
-				animeTitleLabel.Text = res?.Anime?.Title ?? "Unknown";
-				characterNameLabel.Text = res?.Anime?.Character ?? "Unknown";
-				categoryLabel.Text = res?.Category?.ToUpper() ?? "Unknown";
-				string tagsStr = res?.Tags != null ? string.Join(", ", res.Tags) : "No tags";
+				animeTitleLabel.Text = res.Anime?.Title ?? "Unknown";
+				characterNameLabel.Text = res.Anime?.Character ?? "Unknown";
+				categoryLabel.Text = res.Category?.ToUpper() ?? "Unknown";
+				string tagsStr = res.Tags != null ? string.Join(", ", res.Tags) : "No tags";
 				tagsLabel.Text = tagsStr;
 				toolTip.SetToolTip(tagsLabel, tagsStr);
 
 				// Source
-				copyrightLabel.Text = res?.Attribution?.Copyright ?? "Missing data";
+				copyrightLabel.Text = res.Attribution?.Copyright ?? "Missing data";
+				toolTip1.SetToolTip(copyrightLabel, res.Id);
+				RemoveLinkClickedEventHandler(booruLinkLabel);
 
-				string? sourceUrlStr = res?.Source?.Url?.Replace("http://", "").Replace("https://", "");
+				void Handler0(object? _, EventArgs e)
+				{
+					Clipboard.SetText(res.Id);
+				}
+
+				copyrightLabel.DoubleClick += Handler0;
+				LabelClickedHandlers[copyrightLabel] = Handler0;
+
+				string? sourceUrlStr = res.Source?.Url?.Replace("http://", "").Replace("https://", "");
 				sourceLinkLabel.Text = sourceUrlStr;
 				toolTip.SetToolTip(sourceLinkLabel, sourceUrlStr);
 
 				RemoveLinkClickedEventHandler(booruLinkLabel);
 
-				void Handler1(object? sender, LinkLabelLinkClickedEventArgs e)
+				void Handler1(object? _, LinkLabelLinkClickedEventArgs e)
 				{
-					webView21.Source = new Uri(res?.Source?.Url!);
+					webView21.Source = new Uri(res.Source?.Url!);
 				}
 
 				sourceLinkLabel.LinkClicked += Handler1;
 				LinkClickedHandlers[sourceLinkLabel] = Handler1;
 
 				// Booru
-				string booruUrl = $"https://nekosia.cat/booru/tags/{res?.Category}/{res?.Id}";
-				booruLinkLabel.Text = $@"View on Nekosia Booru ({res?.Category}/{res?.Id})";
+				string booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
+				booruLinkLabel.Text = $@"View on Nekosia Booru ({res.Category}/{res.Id})";
 				toolTip.SetToolTip(booruLinkLabel, booruUrl);
 
 				RemoveLinkClickedEventHandler(booruLinkLabel);
 
-				void Handler2(object? sender, LinkLabelLinkClickedEventArgs e)
+				void Handler2(object? _, LinkLabelLinkClickedEventArgs e)
 				{
 					EnterFullScreenMode(new Uri(booruUrl));
 				}
@@ -152,6 +170,12 @@ public partial class MainWindow : Form
 		catch (Exception e)
 		{
 			MessageBox.Show($@"Unexpected error: {e.Message}", @"Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+
+		if (sender != null && button != null)
+		{
+			Cursor = Cursors.Default;
+			button.Enabled = true;
 		}
 	}
 
@@ -206,18 +230,184 @@ public partial class MainWindow : Form
 		_isFullScreenBooru = false;
 	}
 
-	private async void FetchNeko_Click(object sender, EventArgs e)
+	private async void FetchNeko_Click(object? sender, EventArgs e)
 	{
-		await FetchImage("catgirl");
+		await FetchImage("catgirl", sender);
 	}
+
 
 	private async void FetchFoxGirl_Click(object sender, EventArgs e)
 	{
-		await FetchImage("foxgirl");
+		await FetchImage("foxgirl", sender);
 	}
 
 	private async void FetchWolfGirl_Click(object sender, EventArgs e)
 	{
-		await FetchImage("wolf-girl");
+		await FetchImage("wolf-girl", sender);
+	}
+
+	private async void AnimalEars_Click(object sender, EventArgs e)
+	{
+		await FetchImage("wolf-girl", sender);
+	}
+
+	private async void Tail_Click(object sender, EventArgs e)
+	{
+		await FetchImage("tail", sender);
+	}
+
+	private async void TailFromUnderSkirt_Click(object sender, EventArgs e)
+	{
+		await FetchImage("tail-from-under-skirt", sender);
+	}
+
+	private async void TailWithRibbon_Click(object sender, EventArgs e)
+	{
+		await FetchImage("tail-with-ribbon", sender);
+	}
+
+	private async void CutenessIsJustice_Click(object sender, EventArgs e)
+	{
+		await FetchImage("cuteness-is-justice", sender);
+	}
+
+	private async void Uniform_Click(object sender, EventArgs e)
+	{
+		await FetchImage("uniform", sender);
+	}
+
+	private async void Maid_Click(object sender, EventArgs e)
+	{
+		await FetchImage("maid", sender);
+	}
+
+	private async void MaidUniform_Click(object sender, EventArgs e)
+	{
+		await FetchImage("maid-uniform", sender);
+	}
+
+	private async void SailorUniform_Click(object sender, EventArgs e)
+	{
+		await FetchImage("sailor-uniform", sender);
+	}
+
+	private async void Hoodie_Click(object sender, EventArgs e)
+	{
+		await FetchImage("hoodie", sender);
+	}
+
+	private async void Ribbon_Click(object sender, EventArgs e)
+	{
+		await FetchImage("ribbon", sender);
+	}
+
+	private async void YoungGirl_Click(object sender, EventArgs e)
+	{
+		await FetchImage("young-girl", sender);
+	}
+
+	private async void Headphones_Click(object sender, EventArgs e)
+	{
+		await FetchImage("headphones", sender);
+	}
+
+	private async void ThighHighSocks_Click(object sender, EventArgs e)
+	{
+		await FetchImage("thigh-high-socks", sender);
+	}
+
+	private async void KneeHighSocks_Click(object sender, EventArgs e)
+	{
+		await FetchImage("knee-high-socks", sender);
+	}
+
+	private async void Blonde_Click(object sender, EventArgs e)
+	{
+		await FetchImage("blonde", sender);
+	}
+
+	private async void BlackTights_Click(object sender, EventArgs e)
+	{
+		await FetchImage("black-tights", sender);
+	}
+
+	private async void WhiteTights_Click(object sender, EventArgs e)
+	{
+		await FetchImage("white-tights", sender);
+	}
+
+	private async void WhiteHair_Click(object sender, EventArgs e)
+	{
+		await FetchImage("white-hair", sender);
+	}
+
+	private async void LongHair_Click(object sender, EventArgs e)
+	{
+		await FetchImage("long-hair", sender);
+	}
+
+	private async void BlueHair_Click(object sender, EventArgs e)
+	{
+		await FetchImage("blue-hair", sender);
+	}
+
+	private async void BlueEyes_Click(object sender, EventArgs e)
+	{
+		await FetchImage("blue-eyes", sender);
+	}
+
+	private async void PurpleEyes_Click(object sender, EventArgs e)
+	{
+		await FetchImage("purple-eyes", sender);
+	}
+
+	private async void Heterochromia_Click(object sender, EventArgs e)
+	{
+		await FetchImage("heterochromia", sender);
+	}
+
+	private async void Cute_Click(object sender, EventArgs e)
+	{
+		await FetchImage("cute", sender);
+	}
+
+	private async void Girl_Click(object sender, EventArgs e)
+	{
+		await FetchImage("girl", sender);
+	}
+
+	private async void WSitting_Click(object sender, EventArgs e)
+	{
+		await FetchImage("w-sitting", sender);
+	}
+
+	private async void Valentine_Click(object sender, EventArgs e)
+	{
+		await FetchImage("valentine", sender);
+	}
+
+	private async void BlueArchive_Click(object sender, EventArgs e)
+	{
+		await FetchImage("blue-archive", sender);
+	}
+
+	private async void HandsFormingAHeart_Click(object sender, EventArgs e)
+	{
+		await FetchImage("hands-forming-a-heart", sender);
+	}
+
+	private async void VTuber_Click(object sender, EventArgs e)
+	{
+		await FetchImage("vtuber", sender);
+	}
+
+	private async void Wink_Click(object sender, EventArgs e)
+	{
+		await FetchImage("wink", sender);
+	}
+
+	private async void LyingDown_Click(object sender, EventArgs e)
+	{
+		await FetchImage("lying-down", sender);
 	}
 }
