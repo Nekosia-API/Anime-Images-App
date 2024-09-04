@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-
 	<style>
 		body {
 			font-family: Arial, sans-serif;
@@ -13,44 +12,59 @@
 		.image-container {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 20px;
+			gap: 12px;
 			justify-content: center;
-			margin-top: 20px;
 		}
 
 		.image-card {
-			background-color: #0e0e0e;
 			border-radius: 15px;
-			padding: 15px;
-			max-width: 270px;
+			max-width: 340px;
 			text-align: center;
-			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 			transition: background-color 0.3s ease, transform 0.3s ease;
 		}
 
 		.image-card:hover {
 			background-color: #181919;
-			transform: translateY(-5px);
+			transform: translateY(-4px);
 		}
 
 		.image-card img {
-			border-radius: 10px;
 			width: 100%;
 			height: auto;
-			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-			transition: transform 0.3s ease;
+			border-top-left-radius: 15px;
+			border-top-right-radius: 15px;
+			transition: 0.5s;
 		}
 
-		.image-card img:hover {
-			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+		.image-card img.lazy-load {
+			opacity: 0;
+			filter: blur(3px);
+		}
+
+		.image-card img.loaded {
+			opacity: 1;
+			filter: blur(0);
+		}
+
+		.lazy-load:not([src]) {
+			visibility: hidden;
+		}
+
+		.image-card .lazy-load-error {
+			background-color: red;
+			color: #fff;
+			display: flex;
+			text-align: center;
 		}
 
 		.image-footer {
-			margin-top: 7px;
+			margin-top: 9px;
+			margin-bottom: 14px;
 		}
 
 		.image-footer a {
 			color: #00aaff;
+			text-shadow: 0 0 5px #000;
 			text-decoration: none;
 			margin: 0 10px;
 			font-size: 14px;
@@ -65,5 +79,7 @@
 <div class="image-container">
 	<!--IMAGES-->
 </div>
+
+<script src="https://nekosia.cat/js/admin/lazyload.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Web.WebView2.Core;
 using NekoImages.Scripts;
 using Newtonsoft.Json;
@@ -13,6 +14,7 @@ public partial class MainWindow : Form
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
+	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosiaapi_images-preview.html");
 
 	public MainWindow()
 	{
@@ -84,7 +86,7 @@ public partial class MainWindow : Form
 			string responseBody = await response.Content.ReadAsStringAsync();
 			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
 
-			if (res?.Image?.Original?.Url != null && res.Id != null)
+			if (res?.Image?.Original?.Url != null && res is { Id: not null, Colors.Palette: not null })
 			{
 				_currentImageUrl = res.Image.Original.Url;
 				webView21.Source = new Uri(_currentImageUrl);
@@ -157,7 +159,7 @@ public partial class MainWindow : Form
 				LinkClickedHandlers[booruLinkLabel] = Handler2;
 
 				// Save to the database
-				Database.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl);
+				Database.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors!.Main!, res.Colors!.Palette);
 			}
 			else
 			{
@@ -414,7 +416,7 @@ public partial class MainWindow : Form
 
 	private void AllCatchedImages_Click(object sender, EventArgs e)
 	{
-		List<(string Id, string ImageUrl, string BooruUrl, DateTime FetchDate)> imageIds = Database.GetAllImageIds();
+		List<(string Id, string ImageUrl, string BooruUrl, string? MainColor, string[]? ColorPalette, DateTime FetchDate)> imageIds = Database.GetAllImageIds();
 
 		if (imageIds.Count == 0)
 		{
@@ -430,15 +432,24 @@ public partial class MainWindow : Form
 
 		string htmlContent = File.ReadAllText(HtmlFilePath);
 
-		string imageHtml = imageIds.Aggregate("", (current, image) =>
-			current + $"<div class='image-card'><img src='{image.ImageUrl}' alt='Image {image.Id}'><div class='image-footer'>" +
-			$"<a href='{image.ImageUrl}' target='_blank'>View on fullscreen</a> | " +
-			$"<a href='{image.BooruUrl}' target='_blank'>View on Booru</a></div></div>");
+		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = [];
+		sortedImages.AddRange(imageIds.OrderByDescending(image => image.FetchDate)!);
+
+		string imageHtml = sortedImages.Aggregate("", (current, image) =>
+		{
+			string backgroundGradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
+			string formattedDate = image.FetchDate.ToString(CultureInfo.CurrentCulture);
+			return current +
+			       $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {backgroundGradient};'>" +
+			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='Catched at {formattedDate}'>" +
+			       "<div class='image-footer'>" +
+			       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}' target='_blank'>View on Booru</a></div>" +
+			       "</div>";
+		});
 
 		htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
 
-		string tempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosiaapi_images-preview.html");
-		File.WriteAllText(tempHtmlFilePath, htmlContent);
-		webView21.Source = new Uri(tempHtmlFilePath);
+		File.WriteAllText(TempHtmlFilePath, htmlContent);
+		webView21.Source = new Uri(TempHtmlFilePath);
 	}
 }
