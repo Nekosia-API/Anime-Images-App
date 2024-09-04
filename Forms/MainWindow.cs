@@ -1,4 +1,5 @@
 using System.Globalization;
+using AnimeImages.Database;
 using AnimeImages.Scripts;
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
@@ -30,7 +31,8 @@ public partial class MainWindow : Form
 		if (File.Exists(iconPath)) Icon = new Icon(iconPath);
 
 		Sessions.InitializeSession();
-		Database.InitializeDatabase();
+		IdsDatabase.Initialize();
+		HistoryDatabase.Initialize();
 		InitializeWebView();
 	}
 
@@ -163,7 +165,7 @@ public partial class MainWindow : Form
 				LinkClickedHandlers[booruLinkLabel] = Handler2;
 
 				// Save to the database
-				Database.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors!.Main!, res.Colors!.Palette);
+				IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors!.Main!, res.Colors!.Palette);
 			}
 			else
 			{
@@ -420,7 +422,7 @@ public partial class MainWindow : Form
 
 	private void AllCatchedImages_Click(object sender, EventArgs e)
 	{
-		List<(string Id, string ImageUrl, string BooruUrl, string? MainColor, string[]? ColorPalette, DateTime FetchDate)> imageIds = Database.GetAllImageIds();
+		List<(string Id, string ImageUrl, string BooruUrl, string? MainColor, string[]? ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
 
 		if (imageIds.Count == 0)
 		{
@@ -457,13 +459,19 @@ public partial class MainWindow : Form
 		webView21.Source = new Uri(TempHtmlFilePath);
 	}
 
-	private void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
+	private async void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
 	{
 		string currentUrl = webView21.Source.ToString();
 		string title = webView21.CoreWebView2.DocumentTitle;
 		DateTime visitDate = DateTime.Now;
 
-		if (_history.All(h => h.Url != currentUrl)) _history.Add((currentUrl, title, visitDate));
+		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
+
+		if (_history.All(h => h.Url != currentUrl))
+		{
+			_history.Add((currentUrl, title, visitDate));
+			HistoryDatabase.SaveHistory(currentUrl, title, faviconPath); // Zapis do osobnej bazy danych history.db
+		}
 
 		rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
 		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
@@ -486,7 +494,7 @@ public partial class MainWindow : Form
 
 	private void History_Click(object sender, EventArgs e)
 	{
-		History historyForm = new(_history) { Owner = this };
+		History historyForm = new() { Owner = this };
 		historyForm.Show();
 	}
 

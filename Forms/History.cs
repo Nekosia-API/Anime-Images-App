@@ -1,59 +1,87 @@
-using AnimeImages.Properties;
+using System.Globalization;
+using AnimeImages.Database;
 
 namespace AnimeImages.Forms;
 
 public partial class History : Form
 {
-	private readonly List<(string Url, string Title, DateTime Date)> _history;
+	private static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
+	private static Image? _defaultIcon;
 
-	public History(List<(string Url, string Title, DateTime Date)> history)
+	public History()
 	{
 		InitializeComponent();
-		_history = history;
+		_defaultIcon = Image.FromFile(Path.Combine(Application.StartupPath, "assets", "worldwide.png"));
 		LoadHistory();
 	}
 
-	private async void LoadHistory()
+	private void LoadHistory()
 	{
-		foreach ((string? url, string? s, DateTime dateTime) in _history)
+		List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> historyItems = HistoryDatabase.GetHistory();
+		Dictionary<string, int> loadedFavicons = []; // Cache already loaded favicons
+
+		foreach ((string url, string pageTitle, DateTime visitDate, string faviconPath) in historyItems)
 		{
 			ListViewItem listItem = new();
-			listItem.SubItems.Add(dateTime.ToString("g"));
-			listItem.SubItems.Add(s);
+			listItem.SubItems.Add(visitDate.ToString("G", CultureInfo.CurrentCulture));
+			listItem.SubItems.Add(pageTitle);
+
+			if (File.Exists(faviconPath))
+			{
+				if (!loadedFavicons.TryGetValue(faviconPath, out int imageIndex))
+				{
+					Image icon = Image.FromFile(faviconPath);
+					imageList1.Images.Add(icon);
+					imageIndex = imageList1.Images.Count - 1;
+					loadedFavicons[faviconPath] = imageIndex;
+				}
+
+				listItem.ImageIndex = imageIndex;
+			}
+			else
+			{
+				listItem.ImageIndex = loadedFavicons.TryGetValue("default", out int defaultIndex)
+					? defaultIndex
+					: AddDefaultIcon();
+			}
 
 			listItem.Tag = url;
-
-			Image favicon = await GetFaviconAsync(url);
-			imageList1.Images.Add(favicon);
-			listItem.ImageIndex = imageList1.Images.Count - 1;
-
 			listView1.Items.Add(listItem);
 		}
 	}
 
-	private static async Task<Image> GetFaviconAsync(string url)
+	private int AddDefaultIcon()
+	{
+		if (_defaultIcon != null) imageList1.Images.Add(_defaultIcon);
+		int defaultIndex = imageList1.Images.Count - 1;
+		return defaultIndex;
+	}
+
+	public static async Task<string> GetFaviconPathAsync(string url)
 	{
 		try
 		{
 			Uri uri = new(url);
-			if (uri.Host.Contains("pixiv.net")) throw new Exception();
-
 			string faviconUrl = $"{uri.Scheme}://{uri.Host}/favicon.ico";
+
 			using HttpClient client = new();
 			HttpResponseMessage response = await client.GetAsync(faviconUrl);
+
 			if (response.IsSuccessStatusCode)
 			{
-				using Stream stream = await response.Content.ReadAsStreamAsync();
-				return Image.FromStream(stream);
+				string faviconPath = Path.Combine(FaviconPath, $"{uri.Host}.ico");
+				Directory.CreateDirectory(FaviconPath);
+				using FileStream fs = new(faviconPath, FileMode.Create, FileAccess.Write);
+				await response.Content.CopyToAsync(fs);
+				return faviconPath;
 			}
 		}
 		catch
 		{
-			// ignored
+			// Ignored, return default path
 		}
 
-		using MemoryStream ms = new(Resources.worldwide);
-		return Image.FromStream(ms);
+		return Path.Combine(Application.StartupPath, "assets", "worldwide.png");
 	}
 
 	private void History_MouseDoubleClick(object sender, MouseEventArgs e)
@@ -63,8 +91,7 @@ public partial class History : Form
 		ListViewItem selectedItem = listView1.SelectedItems[0];
 		if (selectedItem.Tag != null)
 		{
-			string selectedUrl = selectedItem.Tag.ToString()!;
-
+			string selectedUrl = selectedItem.Tag.ToString()!
 			if (Owner is MainWindow mainWindow)
 				mainWindow.NavigateToUrl(selectedUrl);
 			else

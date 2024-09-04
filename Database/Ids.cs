@@ -1,14 +1,14 @@
 using System.Data;
 using System.Data.SQLite;
 
-namespace AnimeImages.Scripts;
+namespace AnimeImages.Database;
 
-internal static class Database
+internal static class IdsDatabase
 {
 	private static readonly string ConnectionString = $"Data Source={Path.Combine(Program.AppData, "ids.db")};Version=3;";
 	private static SQLiteConnection? _database;
 
-	public static void InitializeDatabase()
+	public static void Initialize()
 	{
 		if (_database != null) return;
 
@@ -48,7 +48,7 @@ internal static class Database
 		if (_database is not { State: ConnectionState.Open }) return result;
 
 		using SQLiteCommand command = new("SELECT Id, ImageUrl, BooruUrl, MainColor, ColorPalette, FetchDate FROM ImageIds", _database);
-		using SQLiteDataReader reader = command.ExecuteReader();
+		using SQLiteDataReader? reader = command.ExecuteReader();
 
 		while (reader.Read())
 		{
