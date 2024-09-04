@@ -1,7 +1,6 @@
 using System.Globalization;
 using AnimeImages.Scripts;
 using Microsoft.Web.WebView2.Core;
-using NekoImages.Scripts;
 using Newtonsoft.Json;
 
 namespace AnimeImages.Forms;
@@ -16,6 +15,8 @@ public partial class MainWindow : Form
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
 	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosiaapi_images-preview.html");
+
+	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
 
 	public MainWindow()
 	{
@@ -44,6 +45,8 @@ public partial class MainWindow : Form
 		{
 			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, Program.AppData);
 			await webView21.EnsureCoreWebView2Async(webView2Environment);
+
+			webView21.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
 
 			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoImages/{Program.AppVersion}; +https://nekosia.cat)");
 
@@ -99,7 +102,7 @@ public partial class MainWindow : Form
 				double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
 				Color textColor = luminance > 128 ? Color.Black : Color.White;
 
-				for (int i = 1; i <= 36; i++)
+				for (int i = 1; i <= 38; i++)
 				{
 					RjButton btns = (RjButton)Controls.Find("rjButton" + i, true).FirstOrDefault()!;
 					btns.BackgroundColor = color;
@@ -146,7 +149,7 @@ public partial class MainWindow : Form
 
 				// Booru
 				string booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-				booruLinkLabel.Text = $@"View on Nekosia Booru ({res.Category}/{res.Id})";
+				booruLinkLabel.Text = $@"View on Nekosia Booru [{res.Id}]";
 				toolTip.SetToolTip(booruLinkLabel, booruUrl);
 
 				RemoveLinkClickedEventHandler(booruLinkLabel);
@@ -452,5 +455,43 @@ public partial class MainWindow : Form
 
 		File.WriteAllText(TempHtmlFilePath, htmlContent);
 		webView21.Source = new Uri(TempHtmlFilePath);
+	}
+
+	private void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
+	{
+		string currentUrl = webView21.Source.ToString();
+		string title = webView21.CoreWebView2.DocumentTitle;
+		DateTime visitDate = DateTime.Now;
+
+		if (_history.All(h => h.Url != currentUrl)) _history.Add((currentUrl, title, visitDate));
+
+		rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
+		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
+	}
+
+	private void WebViewBack_Click(object sender, EventArgs e)
+	{
+		if (webView21.CoreWebView2.CanGoBack) webView21.CoreWebView2.GoBack();
+	}
+
+	private void WebViewForward_Click(object sender, EventArgs e)
+	{
+		if (webView21.CoreWebView2.CanGoForward) webView21.CoreWebView2.GoForward();
+	}
+
+	private void WebViewReloadPage_Click(object sender, EventArgs e)
+	{
+		webView21.CoreWebView2.Reload();
+	}
+
+	private void History_Click(object sender, EventArgs e)
+	{
+		History historyForm = new(_history) { Owner = this };
+		historyForm.Show();
+	}
+
+	public void NavigateToUrl(string url)
+	{
+		webView21.Source = new Uri(url);
 	}
 }

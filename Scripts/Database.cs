@@ -1,8 +1,7 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.SQLite;
-using AnimeImages;
 
-namespace NekoImages.Scripts;
+namespace AnimeImages.Scripts;
 
 internal static class Database
 {

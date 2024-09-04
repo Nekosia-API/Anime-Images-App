@@ -70,4 +70,12 @@
     <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
   </ItemGroup>
 
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>
