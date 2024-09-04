@@ -83,6 +83,7 @@ namespace NekoImages.Forms
 				rjButton36 = new RjButton();
 				label4 = new Label();
 				copyrightLabel = new Label();
+				rjButton37 = new RjButton();
 				((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 				SuspendLayout();
 				// 
@@ -1104,12 +1105,35 @@ namespace NekoImages.Forms
 				copyrightLabel.Text = "Waiting...";
 				copyrightLabel.TextAlign = ContentAlignment.MiddleCenter;
 				// 
+				// rjButton37
+				// 
+				rjButton37.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+				rjButton37.BackColor = Color.FromArgb(102, 82, 220);
+				rjButton37.BackgroundColor = Color.FromArgb(102, 82, 220);
+				rjButton37.BorderColor = Color.Black;
+				rjButton37.BorderRadius = 5;
+				rjButton37.BorderSize = 0;
+				rjButton37.Cursor = Cursors.Hand;
+				rjButton37.FlatAppearance.BorderSize = 0;
+				rjButton37.FlatStyle = FlatStyle.Flat;
+				rjButton37.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+				rjButton37.ForeColor = Color.White;
+				rjButton37.Location = new Point(1632, 703);
+				rjButton37.Name = "rjButton37";
+				rjButton37.Size = new Size(121, 25);
+				rjButton37.TabIndex = 57;
+				rjButton37.Text = "All catched images";
+				rjButton37.TextColor = Color.White;
+				rjButton37.UseVisualStyleBackColor = false;
+				rjButton37.Click += AllCatchedImages_Click;
+				// 
 				// MainWindow
 				// 
 				AutoScaleDimensions = new SizeF(96F, 96F);
 				AutoScaleMode = AutoScaleMode.Dpi;
 				BackColor = Color.FromArgb(8, 8, 8);
 				ClientSize = new Size(1767, 924);
+				Controls.Add(rjButton37);
 				Controls.Add(copyrightLabel);
 				Controls.Add(label4);
 				Controls.Add(rjButton36);
@@ -1229,5 +1253,6 @@ namespace NekoImages.Forms
 		  private RjButton rjButton36;
 		  private Label label4;
 		  private Label copyrightLabel;
+		  private RjButton rjButton37;
 	 }
 }

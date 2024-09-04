@@ -12,6 +12,7 @@ public partial class MainWindow : Form
 	private static Rectangle _previousWebViewBounds;
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
+	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
 
 	public MainWindow()
 	{
@@ -156,7 +157,7 @@ public partial class MainWindow : Form
 				LinkClickedHandlers[booruLinkLabel] = Handler2;
 
 				// Save to the database
-				Database.SaveImageIdToDatabase(res.Id);
+				Database.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl);
 			}
 			else
 			{
@@ -409,5 +410,35 @@ public partial class MainWindow : Form
 	private async void LyingDown_Click(object sender, EventArgs e)
 	{
 		await FetchImage("lying-down", sender);
+	}
+
+	private void AllCatchedImages_Click(object sender, EventArgs e)
+	{
+		List<(string Id, string ImageUrl, string BooruUrl, DateTime FetchDate)> imageIds = Database.GetAllImageIds();
+
+		if (imageIds.Count == 0)
+		{
+			MessageBox.Show(@"No images found in the database.", @"Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return;
+		}
+
+		if (!File.Exists(HtmlFilePath))
+		{
+			MessageBox.Show(@"The file image-list.html was not found.", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			return;
+		}
+
+		string htmlContent = File.ReadAllText(HtmlFilePath);
+
+		string imageHtml = imageIds.Aggregate("", (current, image) =>
+			current + $"<div class='image-card'><img src='{image.ImageUrl}' alt='Image {image.Id}'><div class='image-footer'>" +
+			$"<a href='{image.ImageUrl}' target='_blank'>View on fullscreen</a> | " +
+			$"<a href='{image.BooruUrl}' target='_blank'>View on Booru</a></div></div>");
+
+		htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
+
+		string tempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosiaapi_images-preview.html");
+		File.WriteAllText(tempHtmlFilePath, htmlContent);
+		webView21.Source = new Uri(tempHtmlFilePath);
 	}
 }
