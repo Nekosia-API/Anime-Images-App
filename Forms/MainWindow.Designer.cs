@@ -1,4 +1,4 @@
-namespace NekoImages.Forms
+namespace AnimeImages.Forms
 {
     partial class MainWindow
     {

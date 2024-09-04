@@ -1,6 +1,6 @@
 ﻿using Microsoft.Win32;
 
-namespace NekoImages.Scripts;
+namespace AnimeImages.Scripts;
 
 internal static class Sessions
 {

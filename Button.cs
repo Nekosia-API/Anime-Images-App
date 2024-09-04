@@ -1,7 +1,7 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Drawing.Drawing2D;
 
-namespace NekoImages;
+namespace AnimeImages;
 
 public class RjButton : Button
 {

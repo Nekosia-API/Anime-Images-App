@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace NekoImages;
+namespace AnimeImages;
 
 public class NekosiaResponse
 {

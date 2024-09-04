@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace NekoImages.Scripts;
+namespace AnimeImages.Scripts;
 
 internal static class Utils
 {

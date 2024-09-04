@@ -1,7 +1,7 @@
 using System.Reflection;
-using NekoImages.Forms;
+using AnimeImages.Forms;
 
-namespace NekoImages;
+namespace AnimeImages;
 
 internal static class Program
 {

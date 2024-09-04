@@ -1,9 +1,10 @@
 using System.Globalization;
+using AnimeImages.Scripts;
 using Microsoft.Web.WebView2.Core;
 using NekoImages.Scripts;
 using Newtonsoft.Json;
 
-namespace NekoImages.Forms;
+namespace AnimeImages.Forms;
 
 public partial class MainWindow : Form
 {
