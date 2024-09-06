@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Net;
 using System.Reflection;
 using AnimeImages.Forms;
 
@@ -5,9 +7,22 @@ namespace AnimeImages;
 
 internal static class Program
 {
-	public static readonly string? AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
-	public static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "NekosiaAPI");
-	public static readonly Image? GlobeImage = Image.FromFile(Path.Combine(Application.StartupPath, "assets", "worldwide.png"));
+	private static readonly string? AppFileVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
+	public static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nekosia API");
+	public static readonly string WorldwideIcon = Path.Combine(Application.StartupPath, "assets", "worldwide.png");
+	public static readonly Image? WorldwideImage = Image.FromFile(WorldwideIcon);
+
+	// HttpClient
+	private static readonly Lazy<HttpClient> WebClient = new(() =>
+	{
+		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls13;
+
+		HttpClient client = new();
+		client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; AnimeImages/{AppFileVersion}; +https://nekosia.cat)");
+		return client;
+	});
+
+	public static HttpClient NekoHttpClient => WebClient.Value;
 
 	/// <summary>
 	///    The main entry point for the application.

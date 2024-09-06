@@ -50,7 +50,7 @@ public partial class History : Form
 
 	private int AddDefaultIcon()
 	{
-		if (Program.GlobeImage != null) imageList1.Images.Add(Program.GlobeImage);
+		if (Program.WorldwideImage != null) imageList1.Images.Add(Program.WorldwideImage);
 		int defaultIndex = imageList1.Images.Count - 1;
 		return defaultIndex;
 	}
@@ -60,9 +60,7 @@ public partial class History : Form
 		try
 		{
 			Uri uri = new(url);
-
-			using HttpClient client = new();
-			HttpResponseMessage response = await client.GetAsync($"{uri.Scheme}://{uri.Host}/favicon.ico");
+			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync($"{uri.Scheme}://{uri.Host}/favicon.ico");
 
 			if (response.IsSuccessStatusCode)
 			{
@@ -78,7 +76,7 @@ public partial class History : Form
 			// Ignored, return default path
 		}
 
-		return Path.Combine(Application.StartupPath, "assets", "worldwide.png");
+		return Program.WorldwideIcon;
 	}
 
 	private void History_DoubleClick(object sender, EventArgs e)

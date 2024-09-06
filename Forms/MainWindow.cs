@@ -8,7 +8,6 @@ namespace AnimeImages.Forms;
 
 public partial class MainWindow : Form
 {
-	private static readonly HttpClient HttpClient = new();
 	private static bool _isFullScreenBooru;
 	private static Button? _exitFullScreenButton;
 	private static Rectangle _previousWebViewBounds;
@@ -50,8 +49,6 @@ public partial class MainWindow : Form
 
 			webView21.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
 
-			HttpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoImages/{Program.AppVersion}; +https://nekosia.cat)");
-
 			await FetchImage("catgirl", null);
 		}
 		catch (Exception ex)
@@ -86,7 +83,7 @@ public partial class MainWindow : Form
 
 		try
 		{
-			HttpResponseMessage response = await HttpClient.GetAsync(GenerateUrl(type));
+			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync(GenerateUrl(type));
 			response.EnsureSuccessStatusCode();
 
 			string responseBody = await response.Content.ReadAsStringAsync();
