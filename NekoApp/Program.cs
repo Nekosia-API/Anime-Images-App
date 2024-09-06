@@ -32,6 +32,7 @@ internal static class Program
 	{
 		if (!Directory.Exists(AppData)) Directory.CreateDirectory(AppData);
 
+		Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 		ApplicationConfiguration.Initialize();
 
 		try
