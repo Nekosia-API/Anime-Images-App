@@ -31,9 +31,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove=".editorconfig" />
     <None Remove=".gitignore" />
-    <None Remove="Neko Images.sln.DotSettings" />
+    <None Remove="Nekosia API App.sln.DotSettings" />
   </ItemGroup>
 
   <ItemGroup>
@@ -62,24 +61,21 @@
     </Compile>
   </ItemGroup>
 
-
-  <ItemGroup>
-    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
-  </ItemGroup>
-
-
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2739.15" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.118" />
   </ItemGroup>
 
-
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
   </ItemGroup>
 
 </Project>
