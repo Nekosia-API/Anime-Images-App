@@ -1,4 +1,5 @@
 .idea
 .vs
-bin
-obj
+NekoApp/bin
+NekoApp/obj
+WinAppPackaging
