@@ -26,9 +26,6 @@ public partial class MainWindow : Form
 
 	private void MainWindow_Load(object? sender, EventArgs e)
 	{
-		string iconPath = Path.Combine("assets", "nekosia-icon.ico");
-		if (File.Exists(iconPath)) Icon = new Icon(iconPath);
-
 		Sessions.InitializeSession();
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
