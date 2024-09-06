@@ -66,7 +66,7 @@ public class RjButton : Button
 		set => ForeColor = value;
 	}
 
-	private GraphicsPath GetFigurePath(Rectangle rect, int radius)
+	private static GraphicsPath GetFigurePath(Rectangle rect, int radius)
 	{
 		GraphicsPath path = new();
 		float curveSize = radius * 2F;
