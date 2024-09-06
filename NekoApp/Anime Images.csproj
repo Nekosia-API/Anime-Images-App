@@ -21,6 +21,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>AnimeImages.Program</StartupObject>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
