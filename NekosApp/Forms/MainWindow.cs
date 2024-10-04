@@ -30,6 +30,7 @@ public partial class MainWindow : Form
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
 		InitializeWebView();
+		Text += $@" v{Program.AppFileVersion}";
 	}
 
 	private static string GenerateUrl(string type)
