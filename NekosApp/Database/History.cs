@@ -17,11 +17,11 @@ internal static class HistoryDatabase
 		_historyDatabase.Open();
 
 		using SQLiteCommand command = new(@"CREATE TABLE IF NOT EXISTS History (
-                                                Id INTEGER PRIMARY KEY AUTOINCREMENT, 
-                                                Url TEXT NOT NULL, 
-                                                Title TEXT, 
-                                                VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP,
-                                                FaviconPath TEXT)",
+                                            Id INTEGER PRIMARY KEY AUTOINCREMENT, 
+                                            Url TEXT NOT NULL, 
+                                            Title TEXT, 
+                                            VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                            FaviconPath TEXT)",
 			_historyDatabase);
 		command.ExecuteNonQuery();
 	}
