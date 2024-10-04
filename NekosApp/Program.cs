@@ -25,7 +25,7 @@ internal static class Program
 	public static HttpClient NekoHttpClient => WebClient.Value;
 
 	/// <summary>
-	///    The main entry point for the application.
+	///     The main entry point for the application.
 	/// </summary>
 	[STAThread]
 	private static void Main()
