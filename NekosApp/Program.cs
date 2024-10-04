@@ -7,7 +7,7 @@ namespace AnimeImages;
 
 internal static class Program
 {
-	private static readonly string? AppFileVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
+	public static readonly string? AppFileVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
 	public static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nekosia API");
 	public static readonly string WorldwideIcon = Path.Combine(Application.StartupPath, "assets", "worldwide.png");
 	public static readonly Image? WorldwideImage = Image.FromFile(WorldwideIcon);

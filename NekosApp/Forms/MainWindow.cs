@@ -41,9 +41,8 @@ public partial class MainWindow : Form
 	{
 		try
 		{
-			CoreWebView2Environment? webView2Environment = await CoreWebView2Environment.CreateAsync(null, Program.AppData);
-			await webView21.EnsureCoreWebView2Async(webView2Environment);
-
+			await webView21.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, Program.AppData, new CoreWebView2EnvironmentOptions()));
+			webView21.CoreWebView2.Settings.UserAgent += $" AnimeImages/{Program.AppFileVersion}";
 			webView21.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
 
 			await FetchImage("catgirl", null);
