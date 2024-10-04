@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Anime Images", "NekoApp\Anime Images.csproj", "{FE2E2968-F285-427A-98B8-248D570AD63B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Anime Images", "NekosApp\Anime Images.csproj", "{FE2E2968-F285-427A-98B8-248D570AD63B}"
 EndProject
 Project("{C7167F0D-BC9F-4E6E-AFE1-012C56B48DB5}") = "WindowsAppPackaging", "WindowsAppPackaging\WindowsAppPackaging.wapproj", "{FDA1A216-9824-492A-85E1-9CBAA198F581}"
 EndProject

@@ -18,7 +18,7 @@
     <Title>Random Anime Images</Title>
     <Product>Random Anime Images</Product>
     <ApplicationIcon>Assets\cat-icon.ico</ApplicationIcon>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
     <StartupObject>AnimeImages.Program</StartupObject>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -36,6 +36,7 @@
 
   <ItemGroup>
     <None Remove=".gitignore" />
+    <None Remove="app.manifest" />
     <None Remove="Nekosia API App.sln.DotSettings" />
   </ItemGroup>
 
@@ -79,7 +80,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EditorConfigFiles Remove="D:\Projects\www\nekosia\Neko-Images\.editorconfig" />
+    <EditorConfigFiles Remove=".editorconfig" />
   </ItemGroup>
 
 </Project>
