@@ -22,6 +22,7 @@
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
     <StartupObject>AnimeImages.Program</StartupObject>
     <PlatformTarget>AnyCPU</PlatformTarget>
+    <Version>1.0.1.0</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
