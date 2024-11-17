@@ -27,14 +27,23 @@ public partial class Settings : Form
 	private async void DeleteFavicons_Click(object sender, EventArgs e)
 	{
 		if (_webView.CoreWebView2 == null) return;
-		long freedSpace = await ClearBrowsingDataAndCalculateFreedSpaceAsync(CoreWebView2BrowsingDataKinds.Cookies, History.FaviconPath);
+		string ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
+		long initialSize = GetTotalSize(History.FaviconPath, ebWebViewPath);
+		await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
+		DeleteIfExists(History.FaviconPath);
+		long finalSize = GetTotalSize(History.FaviconPath, ebWebViewPath);
+		long freedSpace = initialSize - finalSize;
 		UpdateLabel(freedSpace > 0 ? $"Favicon data cleared successfully. Freed space: {FormatSize(freedSpace)}." : "Favicon data cleared successfully. No space freed.");
 	}
 
 	private async void Clear_History(object sender, EventArgs e)
 	{
 		if (_webView.CoreWebView2 == null) return;
-		long freedSpace = await ClearBrowsingDataAndCalculateFreedSpaceAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory, HistoryDatabase.DatabasePath);
+		string ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
+		long initialSize = GetTotalSize(HistoryDatabase.DatabasePath, ebWebViewPath);
+		await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory);
+		long finalSize = GetTotalSize(HistoryDatabase.DatabasePath, ebWebViewPath);
+		long freedSpace = initialSize - finalSize;
 		UpdateLabel(freedSpace > 0 ? $"Browser history cleared successfully. Freed space: {FormatSize(freedSpace)}." : "Browser history cleared successfully. No space freed.");
 	}
 
@@ -174,5 +183,29 @@ public partial class Settings : Form
 	private void CompressedImages_CheckedChanged(object sender, EventArgs e)
 	{
 		SaveConfigSetting("CompressedImages", checkBox1.Checked.ToString());
+	}
+
+	private static long GetTotalSize(params string[] paths)
+	{
+		return paths.Sum(GetDirectoryOrFileSize);
+	}
+
+	private static void DeleteIfExists(string path)
+	{
+		try
+		{
+			if (Directory.Exists(path))
+			{
+				Directory.Delete(path, true);
+			}
+			else if (File.Exists(path))
+			{
+				File.Delete(path);
+			}
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error deleting path: {ex.Message}");
+		}
 	}
 }
