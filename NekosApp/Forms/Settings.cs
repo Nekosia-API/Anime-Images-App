@@ -90,13 +90,12 @@ public partial class Settings : Form
 
 	private static Dictionary<string, string> LoadConfigSettings()
 	{
-		if (!File.Exists(Program.Config))
-			return SetDefaultSettings();
-
-		return File.ReadAllLines(Program.Config)
-			.Select(line => line.Split('=', 2))
-			.Where(parts => parts.Length == 2)
-			.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
+		return File.Exists(Program.Config)
+			? File.ReadAllLines(Program.Config)
+				.Select(line => line.Split('=', 2))
+				.Where(parts => parts.Length == 2)
+				.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim())
+			: SetDefaultSettings();
 	}
 
 	public static Dictionary<string, string> SetDefaultSettings()
@@ -114,7 +113,6 @@ public partial class Settings : Form
 	private void ApplyConfigSettings()
 	{
 		comboBox1.SelectedIndex = _configSettings.TryGetValue("SessionType", out string? sessionValue) && int.TryParse(sessionValue, out int sessionIndex) ? sessionIndex : 1;
-
 		checkBox1.Checked = _configSettings.TryGetValue("CompressedImages", out string? compressedValue) && bool.TryParse(compressedValue, out bool isCompressed) && isCompressed;
 	}
 
