@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 
 namespace AnimeImages.Scripts;
 
@@ -8,7 +8,7 @@ internal static class Sessions
 	private const string SessionIdValueName = "SessionId";
 	public static string? _sessionId;
 
-	public static void InitializeSession()
+	public static void Initialize()
 	{
 		_sessionId ??= Registry.GetValue(SessionKeyPath, SessionIdValueName, null) as string ?? GenerateNewSessionId();
 	}

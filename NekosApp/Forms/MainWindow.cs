@@ -23,7 +23,7 @@ public partial class MainWindow : Form
 
 	private void MainWindow_Load(object? sender, EventArgs e)
 	{
-		Sessions.InitializeSession();
+		Sessions.Initialize();
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
 		Settings.SetDefaultSettings();
