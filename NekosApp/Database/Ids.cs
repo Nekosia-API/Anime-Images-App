@@ -41,9 +41,9 @@ internal static class IdsDatabase
 		command.ExecuteNonQuery();
 	}
 
-	public static List<(string Id, string ImageUrl, string BooruUrl, string? MainColor, string[]? ColorPalette, DateTime FetchDate)> GetAllImageIds()
+	public static List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> GetAllImageIds()
 	{
-		List<(string Id, string ImageUrl, string BooruUrl, string? MainColor, string[]? ColorPalette, DateTime FetchDate)> result = [];
+		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> result = [];
 
 		if (_database is not { State: ConnectionState.Open }) return result;
 
@@ -60,7 +60,7 @@ internal static class IdsDatabase
 			string[]? colorPalette = paletteString?.Split(',');
 			DateTime fetchDate = reader.GetDateTime(5);
 
-			result.Add((id, imageUrl, booruUrl, mainColor, colorPalette, fetchDate));
+			result.Add((id, imageUrl, booruUrl, mainColor, colorPalette, fetchDate)!);
 		}
 
 		return result;

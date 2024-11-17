@@ -23,6 +23,7 @@
     <StartupObject>AnimeImages.Program</StartupObject>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Version>1.0.1.0</Version>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

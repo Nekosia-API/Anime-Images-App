@@ -1,4 +1,4 @@
-﻿namespace AnimeImages.Forms
+namespace AnimeImages.Forms
 {
     partial class MainWindow
     {
@@ -107,7 +107,7 @@
 			// 
 			// rjButton1
 			// 
-			rjButton1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton1.Anchor = AnchorStyles.Right;
 			rjButton1.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton1.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton1.BorderColor = Color.Black;
@@ -122,14 +122,15 @@
 			rjButton1.Name = "rjButton1";
 			rjButton1.Size = new Size(149, 32);
 			rjButton1.TabIndex = 2;
+			rjButton1.Tag = "catgirl";
 			rjButton1.Text = "Fetch catgirl";
 			rjButton1.TextColor = Color.White;
 			rjButton1.UseVisualStyleBackColor = false;
-			rjButton1.Click += FetchNeko_Click;
+			rjButton1.Click += FetchImageButton_Click;
 			// 
 			// rjButton2
 			// 
-			rjButton2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton2.Anchor = AnchorStyles.Right;
 			rjButton2.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton2.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton2.BorderColor = Color.Black;
@@ -144,14 +145,15 @@
 			rjButton2.Name = "rjButton2";
 			rjButton2.Size = new Size(149, 32);
 			rjButton2.TabIndex = 3;
+			rjButton2.Tag = "foxgirl";
 			rjButton2.Text = "Fetch foxgirl";
 			rjButton2.TextColor = Color.White;
 			rjButton2.UseVisualStyleBackColor = false;
-			rjButton2.Click += FetchFoxGirl_Click;
+			rjButton2.Click += FetchImageButton_Click;
 			// 
 			// rjButton3
 			// 
-			rjButton3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton3.Anchor = AnchorStyles.Right;
 			rjButton3.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton3.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton3.BorderColor = Color.Black;
@@ -166,14 +168,15 @@
 			rjButton3.Name = "rjButton3";
 			rjButton3.Size = new Size(149, 32);
 			rjButton3.TabIndex = 4;
+			rjButton3.Tag = "wolf-girl";
 			rjButton3.Text = "Fetch wolf girl";
 			rjButton3.TextColor = Color.White;
 			rjButton3.UseVisualStyleBackColor = false;
-			rjButton3.Click += FetchWolfGirl_Click;
+			rjButton3.Click += FetchImageButton_Click;
 			// 
 			// rjButton4
 			// 
-			rjButton4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton4.Anchor = AnchorStyles.Right;
 			rjButton4.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton4.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton4.BorderColor = Color.Black;
@@ -188,14 +191,15 @@
 			rjButton4.Name = "rjButton4";
 			rjButton4.Size = new Size(103, 32);
 			rjButton4.TabIndex = 5;
+			rjButton4.Tag = "animal-ears";
 			rjButton4.Text = "Animal ears";
 			rjButton4.TextColor = Color.White;
 			rjButton4.UseVisualStyleBackColor = false;
-			rjButton4.Click += AnimalEars_Click;
+			rjButton4.Click += FetchImageButton_Click;
 			// 
 			// label1
 			// 
-			label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			label1.Anchor = AnchorStyles.Right;
 			label1.AutoSize = true;
 			label1.BackColor = Color.Transparent;
 			label1.Font = new Font("Segoe UI", 18.75F);
@@ -208,7 +212,7 @@
 			// 
 			// label2
 			// 
-			label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			label2.Anchor = AnchorStyles.Right;
 			label2.AutoSize = true;
 			label2.BackColor = Color.Transparent;
 			label2.Font = new Font("Segoe UI", 18.75F);
@@ -221,7 +225,7 @@
 			// 
 			// rjButton5
 			// 
-			rjButton5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton5.Anchor = AnchorStyles.Right;
 			rjButton5.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton5.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton5.BorderColor = Color.Black;
@@ -236,14 +240,15 @@
 			rjButton5.Name = "rjButton5";
 			rjButton5.Size = new Size(57, 32);
 			rjButton5.TabIndex = 8;
+			rjButton5.Tag = "tail";
 			rjButton5.Text = "Tail";
 			rjButton5.TextColor = Color.White;
 			rjButton5.UseVisualStyleBackColor = false;
-			rjButton5.Click += Tail_Click;
+			rjButton5.Click += FetchImageButton_Click;
 			// 
 			// rjButton6
 			// 
-			rjButton6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton6.Anchor = AnchorStyles.Right;
 			rjButton6.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton6.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton6.BorderColor = Color.Black;
@@ -258,14 +263,15 @@
 			rjButton6.Name = "rjButton6";
 			rjButton6.Size = new Size(131, 32);
 			rjButton6.TabIndex = 9;
+			rjButton6.Tag = "tail-with-ribbon";
 			rjButton6.Text = "Tail with ribbon";
 			rjButton6.TextColor = Color.White;
 			rjButton6.UseVisualStyleBackColor = false;
-			rjButton6.Click += TailWithRibbon_Click;
+			rjButton6.Click += FetchImageButton_Click;
 			// 
 			// rjButton7
 			// 
-			rjButton7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton7.Anchor = AnchorStyles.Right;
 			rjButton7.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton7.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton7.BorderColor = Color.Black;
@@ -280,10 +286,11 @@
 			rjButton7.Name = "rjButton7";
 			rjButton7.Size = new Size(150, 32);
 			rjButton7.TabIndex = 10;
+			rjButton7.Tag = "tail-from-under-skirt";
 			rjButton7.Text = "Tail from under skirt";
 			rjButton7.TextColor = Color.White;
 			rjButton7.UseVisualStyleBackColor = false;
-			rjButton7.Click += TailFromUnderSkirt_Click;
+			rjButton7.Click += FetchImageButton_Click;
 			// 
 			// label3
 			// 
@@ -447,7 +454,7 @@
 			// 
 			// rjButton8
 			// 
-			rjButton8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton8.Anchor = AnchorStyles.Right;
 			rjButton8.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton8.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton8.BorderColor = Color.Black;
@@ -462,14 +469,15 @@
 			rjButton8.Name = "rjButton8";
 			rjButton8.Size = new Size(106, 32);
 			rjButton8.TabIndex = 25;
+			rjButton8.Tag = "cute";
 			rjButton8.Text = "Cute";
 			rjButton8.TextColor = Color.White;
 			rjButton8.UseVisualStyleBackColor = false;
-			rjButton8.Click += Cute_Click;
+			rjButton8.Click += FetchImageButton_Click;
 			// 
 			// rjButton9
 			// 
-			rjButton9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton9.Anchor = AnchorStyles.Right;
 			rjButton9.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton9.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton9.BorderColor = Color.Black;
@@ -484,14 +492,15 @@
 			rjButton9.Name = "rjButton9";
 			rjButton9.Size = new Size(458, 32);
 			rjButton9.TabIndex = 26;
+			rjButton9.Tag = "cuteness-is-justice";
 			rjButton9.Text = "Cuteness is justice";
 			rjButton9.TextColor = Color.White;
 			rjButton9.UseVisualStyleBackColor = false;
-			rjButton9.Click += CutenessIsJustice_Click;
+			rjButton9.Click += FetchImageButton_Click;
 			// 
 			// rjButton10
 			// 
-			rjButton10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton10.Anchor = AnchorStyles.Right;
 			rjButton10.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton10.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton10.BorderColor = Color.Black;
@@ -506,14 +515,15 @@
 			rjButton10.Name = "rjButton10";
 			rjButton10.Size = new Size(103, 32);
 			rjButton10.TabIndex = 27;
+			rjButton10.Tag = "blue-archive";
 			rjButton10.Text = "Blue Archive";
 			rjButton10.TextColor = Color.White;
 			rjButton10.UseVisualStyleBackColor = false;
-			rjButton10.Click += BlueArchive_Click;
+			rjButton10.Click += FetchImageButton_Click;
 			// 
 			// rjButton11
 			// 
-			rjButton11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton11.Anchor = AnchorStyles.Right;
 			rjButton11.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton11.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton11.BorderColor = Color.Black;
@@ -528,14 +538,15 @@
 			rjButton11.Name = "rjButton11";
 			rjButton11.Size = new Size(96, 32);
 			rjButton11.TabIndex = 28;
+			rjButton11.Tag = "girl";
 			rjButton11.Text = "Girl";
 			rjButton11.TextColor = Color.White;
 			rjButton11.UseVisualStyleBackColor = false;
-			rjButton11.Click += Girl_Click;
+			rjButton11.Click += FetchImageButton_Click;
 			// 
 			// rjButton12
 			// 
-			rjButton12.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton12.Anchor = AnchorStyles.Right;
 			rjButton12.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton12.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton12.BorderColor = Color.Black;
@@ -550,14 +561,15 @@
 			rjButton12.Name = "rjButton12";
 			rjButton12.Size = new Size(94, 32);
 			rjButton12.TabIndex = 29;
+			rjButton12.Tag = "young-girl";
 			rjButton12.Text = "Young girl";
 			rjButton12.TextColor = Color.White;
 			rjButton12.UseVisualStyleBackColor = false;
-			rjButton12.Click += YoungGirl_Click;
+			rjButton12.Click += FetchImageButton_Click;
 			// 
 			// rjButton13
 			// 
-			rjButton13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton13.Anchor = AnchorStyles.Right;
 			rjButton13.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton13.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton13.BorderColor = Color.Black;
@@ -572,14 +584,15 @@
 			rjButton13.Name = "rjButton13";
 			rjButton13.Size = new Size(93, 32);
 			rjButton13.TabIndex = 30;
+			rjButton13.Tag = "maid";
 			rjButton13.Text = "Maid";
 			rjButton13.TextColor = Color.White;
 			rjButton13.UseVisualStyleBackColor = false;
-			rjButton13.Click += Maid_Click;
+			rjButton13.Click += FetchImageButton_Click;
 			// 
 			// rjButton14
 			// 
-			rjButton14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton14.Anchor = AnchorStyles.Right;
 			rjButton14.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton14.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton14.BorderColor = Color.Black;
@@ -594,14 +607,15 @@
 			rjButton14.Name = "rjButton14";
 			rjButton14.Size = new Size(129, 32);
 			rjButton14.TabIndex = 31;
+			rjButton14.Tag = "maid-uniform";
 			rjButton14.Text = "Maid uniform";
 			rjButton14.TextColor = Color.White;
 			rjButton14.UseVisualStyleBackColor = false;
-			rjButton14.Click += MaidUniform_Click;
+			rjButton14.Click += FetchImageButton_Click;
 			// 
 			// rjButton15
 			// 
-			rjButton15.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton15.Anchor = AnchorStyles.Right;
 			rjButton15.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton15.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton15.BorderColor = Color.Black;
@@ -616,14 +630,15 @@
 			rjButton15.Name = "rjButton15";
 			rjButton15.Size = new Size(103, 32);
 			rjButton15.TabIndex = 32;
+			rjButton15.Tag = "vtuber";
 			rjButton15.Text = "VTuber";
 			rjButton15.TextColor = Color.White;
 			rjButton15.UseVisualStyleBackColor = false;
-			rjButton15.Click += VTuber_Click;
+			rjButton15.Click += FetchImageButton_Click;
 			// 
 			// rjButton16
 			// 
-			rjButton16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton16.Anchor = AnchorStyles.Right;
 			rjButton16.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton16.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton16.BorderColor = Color.Black;
@@ -638,14 +653,15 @@
 			rjButton16.Name = "rjButton16";
 			rjButton16.Size = new Size(113, 32);
 			rjButton16.TabIndex = 33;
+			rjButton16.Tag = "w-sitting";
 			rjButton16.Text = "W sitting";
 			rjButton16.TextColor = Color.White;
 			rjButton16.UseVisualStyleBackColor = false;
-			rjButton16.Click += WSitting_Click;
+			rjButton16.Click += FetchImageButton_Click;
 			// 
 			// rjButton17
 			// 
-			rjButton17.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton17.Anchor = AnchorStyles.Right;
 			rjButton17.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton17.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton17.BorderColor = Color.Black;
@@ -660,14 +676,15 @@
 			rjButton17.Name = "rjButton17";
 			rjButton17.Size = new Size(113, 32);
 			rjButton17.TabIndex = 34;
+			rjButton17.Tag = "lying-down";
 			rjButton17.Text = "Lying down";
 			rjButton17.TextColor = Color.White;
 			rjButton17.UseVisualStyleBackColor = false;
-			rjButton17.Click += LyingDown_Click;
+			rjButton17.Click += FetchImageButton_Click;
 			// 
 			// rjButton18
 			// 
-			rjButton18.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton18.Anchor = AnchorStyles.Right;
 			rjButton18.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton18.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton18.BorderColor = Color.Black;
@@ -682,14 +699,15 @@
 			rjButton18.Name = "rjButton18";
 			rjButton18.Size = new Size(169, 32);
 			rjButton18.TabIndex = 35;
+			rjButton18.Tag = "hands-forming-a-heart";
 			rjButton18.Text = "Hands forming a heart";
 			rjButton18.TextColor = Color.White;
 			rjButton18.UseVisualStyleBackColor = false;
-			rjButton18.Click += HandsFormingAHeart_Click;
+			rjButton18.Click += FetchImageButton_Click;
 			// 
 			// rjButton19
 			// 
-			rjButton19.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton19.Anchor = AnchorStyles.Right;
 			rjButton19.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton19.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton19.BorderColor = Color.FromArgb(9, 9, 9);
@@ -704,14 +722,15 @@
 			rjButton19.Name = "rjButton19";
 			rjButton19.Size = new Size(63, 32);
 			rjButton19.TabIndex = 36;
+			rjButton19.Tag = "wink";
 			rjButton19.Text = "Wink";
 			rjButton19.TextColor = Color.White;
 			rjButton19.UseVisualStyleBackColor = false;
-			rjButton19.Click += Wink_Click;
+			rjButton19.Click += FetchImageButton_Click;
 			// 
 			// rjButton20
 			// 
-			rjButton20.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton20.Anchor = AnchorStyles.Right;
 			rjButton20.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton20.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton20.BorderColor = Color.Black;
@@ -726,14 +745,15 @@
 			rjButton20.Name = "rjButton20";
 			rjButton20.Size = new Size(123, 32);
 			rjButton20.TabIndex = 37;
+			rjButton20.Tag = "valentine";
 			rjButton20.Text = "Valentine";
 			rjButton20.TextColor = Color.White;
 			rjButton20.UseVisualStyleBackColor = false;
-			rjButton20.Click += Valentine_Click;
+			rjButton20.Click += FetchImageButton_Click;
 			// 
 			// rjButton21
 			// 
-			rjButton21.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton21.Anchor = AnchorStyles.Right;
 			rjButton21.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton21.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton21.BorderColor = Color.Black;
@@ -748,14 +768,15 @@
 			rjButton21.Name = "rjButton21";
 			rjButton21.Size = new Size(128, 32);
 			rjButton21.TabIndex = 38;
+			rjButton21.Tag = "headphones";
 			rjButton21.Text = "Headphones";
 			rjButton21.TextColor = Color.White;
 			rjButton21.UseVisualStyleBackColor = false;
-			rjButton21.Click += Headphones_Click;
+			rjButton21.Click += FetchImageButton_Click;
 			// 
 			// rjButton22
 			// 
-			rjButton22.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton22.Anchor = AnchorStyles.Right;
 			rjButton22.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton22.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton22.BorderColor = Color.Black;
@@ -770,14 +791,15 @@
 			rjButton22.Name = "rjButton22";
 			rjButton22.Size = new Size(125, 32);
 			rjButton22.TabIndex = 39;
+			rjButton22.Tag = "thigh-high-socks";
 			rjButton22.Text = "Thigh high socks";
 			rjButton22.TextColor = Color.White;
 			rjButton22.UseVisualStyleBackColor = false;
-			rjButton22.Click += ThighHighSocks_Click;
+			rjButton22.Click += FetchImageButton_Click;
 			// 
 			// rjButton23
 			// 
-			rjButton23.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton23.Anchor = AnchorStyles.Right;
 			rjButton23.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton23.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton23.BorderColor = Color.Black;
@@ -792,14 +814,15 @@
 			rjButton23.Name = "rjButton23";
 			rjButton23.Size = new Size(131, 32);
 			rjButton23.TabIndex = 40;
+			rjButton23.Tag = "knee-high-socks";
 			rjButton23.Text = "Knee high socks";
 			rjButton23.TextColor = Color.White;
 			rjButton23.UseVisualStyleBackColor = false;
-			rjButton23.Click += KneeHighSocks_Click;
+			rjButton23.Click += FetchImageButton_Click;
 			// 
 			// rjButton24
 			// 
-			rjButton24.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton24.Anchor = AnchorStyles.Right;
 			rjButton24.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton24.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton24.BorderColor = Color.Black;
@@ -814,14 +837,15 @@
 			rjButton24.Name = "rjButton24";
 			rjButton24.Size = new Size(93, 32);
 			rjButton24.TabIndex = 41;
+			rjButton24.Tag = "white-tights";
 			rjButton24.Text = "White tights";
 			rjButton24.TextColor = Color.White;
 			rjButton24.UseVisualStyleBackColor = false;
-			rjButton24.Click += WhiteTights_Click;
+			rjButton24.Click += FetchImageButton_Click;
 			// 
 			// rjButton25
 			// 
-			rjButton25.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton25.Anchor = AnchorStyles.Right;
 			rjButton25.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton25.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton25.BorderColor = Color.Black;
@@ -836,14 +860,15 @@
 			rjButton25.Name = "rjButton25";
 			rjButton25.Size = new Size(92, 32);
 			rjButton25.TabIndex = 42;
+			rjButton25.Tag = "black-tights";
 			rjButton25.Text = "Black tights";
 			rjButton25.TextColor = Color.White;
 			rjButton25.UseVisualStyleBackColor = false;
-			rjButton25.Click += BlackTights_Click;
+			rjButton25.Click += FetchImageButton_Click;
 			// 
 			// rjButton26
 			// 
-			rjButton26.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton26.Anchor = AnchorStyles.Right;
 			rjButton26.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton26.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton26.BorderColor = Color.Black;
@@ -858,14 +883,15 @@
 			rjButton26.Name = "rjButton26";
 			rjButton26.Size = new Size(148, 32);
 			rjButton26.TabIndex = 43;
+			rjButton26.Tag = "heterochromia";
 			rjButton26.Text = "Heterochromia";
 			rjButton26.TextColor = Color.White;
 			rjButton26.UseVisualStyleBackColor = false;
-			rjButton26.Click += Heterochromia_Click;
+			rjButton26.Click += FetchImageButton_Click;
 			// 
 			// rjButton27
 			// 
-			rjButton27.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton27.Anchor = AnchorStyles.Right;
 			rjButton27.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton27.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton27.BorderColor = Color.Black;
@@ -880,14 +906,15 @@
 			rjButton27.Name = "rjButton27";
 			rjButton27.Size = new Size(105, 32);
 			rjButton27.TabIndex = 44;
+			rjButton27.Tag = "uniform";
 			rjButton27.Text = "Uniform";
 			rjButton27.TextColor = Color.White;
 			rjButton27.UseVisualStyleBackColor = false;
-			rjButton27.Click += Uniform_Click;
+			rjButton27.Click += FetchImageButton_Click;
 			// 
 			// rjButton28
 			// 
-			rjButton28.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton28.Anchor = AnchorStyles.Right;
 			rjButton28.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton28.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton28.BorderColor = Color.Black;
@@ -902,14 +929,15 @@
 			rjButton28.Name = "rjButton28";
 			rjButton28.Size = new Size(114, 32);
 			rjButton28.TabIndex = 45;
+			rjButton28.Tag = "sailor-uniform";
 			rjButton28.Text = "Sailor uniform";
 			rjButton28.TextColor = Color.White;
 			rjButton28.UseVisualStyleBackColor = false;
-			rjButton28.Click += SailorUniform_Click;
+			rjButton28.Click += FetchImageButton_Click;
 			// 
 			// rjButton29
 			// 
-			rjButton29.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton29.Anchor = AnchorStyles.Right;
 			rjButton29.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton29.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton29.BorderColor = Color.Black;
@@ -924,14 +952,15 @@
 			rjButton29.Name = "rjButton29";
 			rjButton29.Size = new Size(113, 32);
 			rjButton29.TabIndex = 46;
+			rjButton29.Tag = "hoodie";
 			rjButton29.Text = "Hoodie";
 			rjButton29.TextColor = Color.White;
 			rjButton29.UseVisualStyleBackColor = false;
-			rjButton29.Click += Hoodie_Click;
+			rjButton29.Click += FetchImageButton_Click;
 			// 
 			// rjButton30
 			// 
-			rjButton30.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton30.Anchor = AnchorStyles.Right;
 			rjButton30.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton30.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton30.BorderColor = Color.Black;
@@ -946,14 +975,15 @@
 			rjButton30.Name = "rjButton30";
 			rjButton30.Size = new Size(105, 32);
 			rjButton30.TabIndex = 47;
+			rjButton30.Tag = "ribbon";
 			rjButton30.Text = "Ribbon";
 			rjButton30.TextColor = Color.White;
 			rjButton30.UseVisualStyleBackColor = false;
-			rjButton30.Click += Ribbon_Click;
+			rjButton30.Click += FetchImageButton_Click;
 			// 
 			// rjButton31
 			// 
-			rjButton31.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton31.Anchor = AnchorStyles.Right;
 			rjButton31.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton31.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton31.BorderColor = Color.Black;
@@ -968,14 +998,15 @@
 			rjButton31.Name = "rjButton31";
 			rjButton31.Size = new Size(105, 32);
 			rjButton31.TabIndex = 48;
+			rjButton31.Tag = "white-hair";
 			rjButton31.Text = "White hair";
 			rjButton31.TextColor = Color.White;
 			rjButton31.UseVisualStyleBackColor = false;
-			rjButton31.Click += WhiteHair_Click;
+			rjButton31.Click += FetchImageButton_Click;
 			// 
 			// rjButton32
 			// 
-			rjButton32.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton32.Anchor = AnchorStyles.Right;
 			rjButton32.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton32.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton32.BorderColor = Color.Black;
@@ -990,14 +1021,15 @@
 			rjButton32.Name = "rjButton32";
 			rjButton32.Size = new Size(123, 32);
 			rjButton32.TabIndex = 49;
+			rjButton32.Tag = "blue-hair";
 			rjButton32.Text = "Blue hair";
 			rjButton32.TextColor = Color.White;
 			rjButton32.UseVisualStyleBackColor = false;
-			rjButton32.Click += BlueHair_Click;
+			rjButton32.Click += FetchImageButton_Click;
 			// 
 			// rjButton33
 			// 
-			rjButton33.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton33.Anchor = AnchorStyles.Right;
 			rjButton33.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton33.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton33.BorderColor = Color.Black;
@@ -1012,14 +1044,15 @@
 			rjButton33.Name = "rjButton33";
 			rjButton33.Size = new Size(113, 32);
 			rjButton33.TabIndex = 50;
+			rjButton33.Tag = "long-hair";
 			rjButton33.Text = "Long hair";
 			rjButton33.TextColor = Color.White;
 			rjButton33.UseVisualStyleBackColor = false;
-			rjButton33.Click += LongHair_Click;
+			rjButton33.Click += FetchImageButton_Click;
 			// 
 			// rjButton34
 			// 
-			rjButton34.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton34.Anchor = AnchorStyles.Right;
 			rjButton34.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton34.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton34.BorderColor = Color.Black;
@@ -1034,14 +1067,15 @@
 			rjButton34.Name = "rjButton34";
 			rjButton34.Size = new Size(99, 32);
 			rjButton34.TabIndex = 51;
+			rjButton34.Tag = "blonde";
 			rjButton34.Text = "Blonde";
 			rjButton34.TextColor = Color.White;
 			rjButton34.UseVisualStyleBackColor = false;
-			rjButton34.Click += Blonde_Click;
+			rjButton34.Click += FetchImageButton_Click;
 			// 
 			// rjButton35
 			// 
-			rjButton35.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton35.Anchor = AnchorStyles.Right;
 			rjButton35.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton35.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton35.BorderColor = Color.Black;
@@ -1056,14 +1090,15 @@
 			rjButton35.Name = "rjButton35";
 			rjButton35.Size = new Size(142, 32);
 			rjButton35.TabIndex = 52;
+			rjButton35.Tag = "blue-eyes";
 			rjButton35.Text = "Blue eyes";
 			rjButton35.TextColor = Color.White;
 			rjButton35.UseVisualStyleBackColor = false;
-			rjButton35.Click += BlueEyes_Click;
+			rjButton35.Click += FetchImageButton_Click;
 			// 
 			// rjButton36
 			// 
-			rjButton36.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton36.Anchor = AnchorStyles.Right;
 			rjButton36.BackColor = Color.FromArgb(102, 82, 220);
 			rjButton36.BackgroundColor = Color.FromArgb(102, 82, 220);
 			rjButton36.BorderColor = Color.Black;
@@ -1078,14 +1113,15 @@
 			rjButton36.Name = "rjButton36";
 			rjButton36.Size = new Size(154, 32);
 			rjButton36.TabIndex = 53;
+			rjButton36.Tag = "purple-eyes";
 			rjButton36.Text = "Purple eyes";
 			rjButton36.TextColor = Color.White;
 			rjButton36.UseVisualStyleBackColor = false;
-			rjButton36.Click += PurpleEyes_Click;
+			rjButton36.Click += FetchImageButton_Click;
 			// 
 			// label4
 			// 
-			label4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			label4.Anchor = AnchorStyles.Right;
 			label4.AutoSize = true;
 			label4.BackColor = Color.Transparent;
 			label4.Font = new Font("Segoe UI", 18.75F);
@@ -1210,9 +1246,9 @@
 			rjButton39.FlatStyle = FlatStyle.Flat;
 			rjButton39.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			rjButton39.ForeColor = Color.White;
-			rjButton39.Location = new Point(1427, 12);
+			rjButton39.Location = new Point(1454, 12);
 			rjButton39.Name = "rjButton39";
-			rjButton39.Size = new Size(157, 25);
+			rjButton39.Size = new Size(130, 25);
 			rjButton39.TabIndex = 61;
 			rjButton39.Text = "History";
 			rjButton39.TextColor = Color.White;
@@ -1354,5 +1390,5 @@
 		  private RjButton rjButton41;
 		  private RjButton rjButton38;
 		  private RjButton rjButton39;
-	 }
+	}
 }
