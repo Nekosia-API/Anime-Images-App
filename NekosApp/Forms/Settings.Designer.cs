@@ -57,7 +57,7 @@
 			comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
 			comboBox1.ForeColor = Color.White;
 			comboBox1.FormattingEnabled = true;
-			comboBox1.Items.AddRange(new object[] { "by ID (default)", "by IP" });
+			comboBox1.Items.AddRange(new object[] { "Without", "by ID (default)", "by IP address" });
 			comboBox1.Location = new Point(473, 9);
 			comboBox1.Name = "comboBox1";
 			comboBox1.Size = new Size(174, 23);

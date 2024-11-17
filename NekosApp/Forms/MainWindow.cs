@@ -32,7 +32,20 @@ public partial class MainWindow : Form
 
 	private static string GenerateUrl(string? type)
 	{
-		return $"https://api.nekosia.cat/api/v1/images/{type}?session=id&id={Sessions._sessionId}";
+		(int sessionType, bool compressedImages) = Settings.ReadConfigSettings();
+
+		string? queryParameters = sessionType switch
+		{
+			1 => $"session=id&id={Sessions._sessionId}",
+			2 => "session=ip",
+			_ => null
+		};
+
+		string baseUrl = $"https://api.nekosia.cat/api/v1/images/{type}";
+		if (!string.IsNullOrEmpty(queryParameters)) baseUrl += $"?{queryParameters}";
+		if (compressedImages) baseUrl += (queryParameters == null ? "?" : "&") + "compressed=true";
+
+		return baseUrl;
 	}
 
 	private async void InitializeWebView()

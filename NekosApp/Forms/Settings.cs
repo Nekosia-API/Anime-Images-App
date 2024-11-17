@@ -7,12 +7,13 @@ namespace AnimeImages.Forms;
 public partial class Settings : Form
 {
 	private readonly WebView2 _webView;
+	private Dictionary<string, string> _configSettings = null!;
 
 	public Settings(WebView2 webView)
 	{
 		_webView = webView;
 		InitializeComponent();
-		comboBox1.SelectedIndex = 0;
+		LoadAndApplyConfigSettings();
 	}
 
 	private async void ClearBrowserCache_Click(object sender, EventArgs e)
@@ -59,22 +60,97 @@ public partial class Settings : Form
 
 	private static bool DeletePathIfExists(string path)
 	{
-		if (File.Exists(path))
+		try
 		{
-			File.Delete(path);
-			return true;
+			if (File.Exists(path))
+			{
+				File.Delete(path);
+				return true;
+			}
+
+			if (Directory.Exists(path))
+			{
+				Directory.Delete(path, true);
+				return true;
+			}
+		}
+		catch (IOException)
+		{
+			return false;
+		}
+		catch (UnauthorizedAccessException)
+		{
+			return false;
 		}
 
-		if (!Directory.Exists(path)) return false;
-		Directory.Delete(path, true);
-		return true;
+		return false;
 	}
 
 	private void SessionType_SelectedIndexChanged(object sender, EventArgs e)
 	{
+		SaveConfigSetting("SessionType", comboBox1.SelectedIndex.ToString());
 	}
 
 	private void CompressedImages_CheckedChanged(object sender, EventArgs e)
 	{
+		SaveConfigSetting("CompressedImages", checkBox1.Checked.ToString());
+	}
+
+	private void LoadAndApplyConfigSettings()
+	{
+		_configSettings = LoadConfigSettings();
+		ApplyConfigSettings();
+	}
+
+	private static Dictionary<string, string> LoadConfigSettings()
+	{
+		return File.Exists(Program.Config)
+			? File.ReadAllLines(Program.Config)
+				.Select(line => line.Split('=', 2))
+				.Where(parts => parts.Length == 2)
+				.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim())
+			: new Dictionary<string, string>();
+	}
+
+	private void ApplyConfigSettings()
+	{
+		comboBox1.SelectedIndex = _configSettings.TryGetValue("SessionType", out string? sessionValue) && int.TryParse(sessionValue, out int sessionIndex)
+			? sessionIndex
+			: 1;
+		checkBox1.Checked = _configSettings.TryGetValue("CompressedImages", out string? compressedValue) && bool.TryParse(compressedValue, out bool isCompressed) && isCompressed;
+	}
+
+	private void SaveConfigSetting(string key, string value)
+	{
+		_configSettings[key] = value;
+		try
+		{
+			File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
+		}
+		catch (IOException ex)
+		{
+			UpdateLabel($"Error saving settings: {ex.Message}");
+		}
+		catch (UnauthorizedAccessException ex)
+		{
+			UpdateLabel($"Error saving settings: {ex.Message}");
+		}
+	}
+
+	public static (int SessionType, bool CompressedImages) ReadConfigSettings()
+	{
+		Dictionary<string, string> settings = File.Exists(Program.Config)
+			? File.ReadAllLines(Program.Config)
+				.Select(line => line.Split('=', 2))
+				.Where(parts => parts.Length == 2)
+				.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim())
+			: new Dictionary<string, string>();
+
+		int sessionType = settings.TryGetValue("SessionType", out string? sessionValue) && int.TryParse(sessionValue, out int sessionIndex)
+			? sessionIndex
+			: 0;
+
+		bool compressedImages = settings.TryGetValue("CompressedImages", out string? compressedValue) && bool.TryParse(compressedValue, out bool isCompressed) && isCompressed;
+		return (sessionType, compressedImages);
 	}
 }
