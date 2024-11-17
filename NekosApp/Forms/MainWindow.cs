@@ -88,15 +88,13 @@ public partial class MainWindow : Form
 
 				ToolTip toolTip = new();
 				Color color = ColorTranslator.FromHtml(res.Colors?.Main!);
-				double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
-				Color textColor = luminance > 128 ? Color.Black : Color.White;
+				Color textColor = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B > 128 ? Color.Black : Color.White;
 
-				foreach (int i in Enumerable.Range(1, 39))
-					if (Controls.Find($"rjButton{i}", true).FirstOrDefault() is RjButton btns)
-					{
-						btns.BackgroundColor = color;
-						btns.ForeColor = textColor;
-					}
+				foreach (RjButton btn in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
+				{
+					btn.BackgroundColor = color;
+					btn.ForeColor = textColor;
+				}
 
 				Color labelColor = LightenColor(color, 0.85);
 				label1.ForeColor = labelColor;
@@ -114,42 +112,25 @@ public partial class MainWindow : Form
 				toolTip1.SetToolTip(copyrightLabel, res.Id);
 				RemoveLinkClickedEventHandler(booruLinkLabel);
 
-				void Handler0(object? _, EventArgs e)
-				{
-					Clipboard.SetText(res.Id);
-				}
-
-				copyrightLabel.DoubleClick += Handler0;
+				copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
 
 				string? sourceUrlStr = res.Source?.Url?.Replace("http://", "").Replace("https://", "");
 				sourceLinkLabel.Text = sourceUrlStr;
 				toolTip.SetToolTip(sourceLinkLabel, sourceUrlStr);
 
-				RemoveLinkClickedEventHandler(booruLinkLabel);
-
-				void Handler1(object? _, LinkLabelLinkClickedEventArgs e)
-				{
-					webView21.Source = new Uri(res.Source?.Url!);
-				}
-
-				sourceLinkLabel.LinkClicked += Handler1;
-				LinkClickedHandlers[sourceLinkLabel] = Handler1;
+				RemoveLinkClickedEventHandler(sourceLinkLabel);
+				sourceLinkLabel.LinkClicked += (_, _) => webView21.Source = new Uri(res.Source?.Url!);
+				LinkClickedHandlers[sourceLinkLabel] = (_, _) => webView21.Source = new Uri(res.Source?.Url!);
 
 				string booruUrl = $@"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
 				booruLinkLabel.Text = $@"View on Nekosia Booru [{res.Id}]";
 				toolTip.SetToolTip(booruLinkLabel, booruUrl);
 
 				RemoveLinkClickedEventHandler(booruLinkLabel);
+				booruLinkLabel.LinkClicked += (_, _) => webView21.Source = new Uri(booruUrl);
+				LinkClickedHandlers[booruLinkLabel] = (_, _) => webView21.Source = new Uri(booruUrl);
 
-				void Handler2(object? _, LinkLabelLinkClickedEventArgs e)
-				{
-					webView21.Source = new Uri(booruUrl);
-				}
-
-				booruLinkLabel.LinkClicked += Handler2;
-				LinkClickedHandlers[booruLinkLabel] = Handler2;
-
-				IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors!.Main!, res.Colors.Palette);
+				IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors?.Main!, res.Colors?.Palette!);
 			}
 			else
 			{
@@ -177,7 +158,11 @@ public partial class MainWindow : Form
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
 	{
 		string? tag = (sender as Button)?.Tag?.ToString();
-		if (string.IsNullOrEmpty(tag)) MessageBox.Show(@"Missing tag, please report this issue.", @"Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		if (string.IsNullOrEmpty(tag))
+		{
+			MessageBox.Show(@"Missing tag, please report this issue.", @"Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			return;
+		}
 
 		await FetchImage(tag, sender);
 	}

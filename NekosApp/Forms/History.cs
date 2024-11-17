@@ -16,43 +16,44 @@ public partial class History : Form
 	private void LoadHistory()
 	{
 		List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> historyItems = HistoryDatabase.GetHistory();
-		Dictionary<string, int> loadedFavicons = []; // Cache already loaded favicons
+		Dictionary<string, int> loadedFavicons = [];
 
-		foreach ((string url, string pageTitle, DateTime visitDate, string faviconPath) in historyItems)
+		foreach (var (url, pageTitle, visitDate, faviconPath) in historyItems)
 		{
-			ListViewItem listItem = new();
-			listItem.SubItems.Add(visitDate.ToString("G", CultureInfo.CurrentCulture));
-			listItem.SubItems.Add(pageTitle);
-
-			if (File.Exists(faviconPath))
+			ListViewItem listItem = new()
 			{
-				if (!loadedFavicons.TryGetValue(faviconPath, out int imageIndex))
-				{
-					Image icon = Image.FromFile(faviconPath);
-					imageList1.Images.Add(icon);
-					imageIndex = imageList1.Images.Count - 1;
-					loadedFavicons[faviconPath] = imageIndex;
-				}
-
-				listItem.ImageIndex = imageIndex;
-			}
-			else
-			{
-				listItem.ImageIndex = loadedFavicons.TryGetValue("default", out int defaultIndex)
-					? defaultIndex
-					: AddDefaultIcon();
-			}
-
-			listItem.Tag = url;
+				SubItems = { visitDate.ToString("G", CultureInfo.CurrentCulture), pageTitle },
+				Tag = url,
+				ImageIndex = GetImageIndex(faviconPath, loadedFavicons)
+			};
 			listView1.Items.Add(listItem);
 		}
+	}
+
+	private int GetImageIndex(string faviconPath, Dictionary<string, int> loadedFavicons)
+	{
+		if (File.Exists(faviconPath))
+		{
+			if (loadedFavicons.TryGetValue(faviconPath, out int imageIndex)) return imageIndex;
+			Image icon = Image.FromFile(faviconPath);
+			imageList1.Images.Add(icon);
+			imageIndex = imageList1.Images.Count - 1;
+			loadedFavicons[faviconPath] = imageIndex;
+
+			return imageIndex;
+		}
+
+		if (loadedFavicons.TryGetValue("default", out int defaultIndex)) return defaultIndex;
+		defaultIndex = AddDefaultIcon();
+		loadedFavicons["default"] = defaultIndex;
+
+		return defaultIndex;
 	}
 
 	private int AddDefaultIcon()
 	{
 		if (Program.WorldwideImage != null) imageList1.Images.Add(Program.WorldwideImage);
-		int defaultIndex = imageList1.Images.Count - 1;
-		return defaultIndex;
+		return imageList1.Images.Count - 1;
 	}
 
 	public static async Task<string> GetFaviconPathAsync(string url)
@@ -66,7 +67,7 @@ public partial class History : Form
 			{
 				string faviconPath = Path.Combine(FaviconPath, $"{uri.Host}.ico");
 				Directory.CreateDirectory(FaviconPath);
-				using FileStream fs = new(faviconPath, FileMode.Create, FileAccess.Write);
+				await using FileStream fs = new(faviconPath, FileMode.Create, FileAccess.Write);
 				await response.Content.CopyToAsync(fs);
 				return faviconPath;
 			}
@@ -84,17 +85,9 @@ public partial class History : Form
 		if (listView1.SelectedItems.Count <= 0) return;
 
 		ListViewItem selectedItem = listView1.SelectedItems[0];
-		if (selectedItem.Tag != null)
-		{
-			string selectedUrl = selectedItem.Tag.ToString()!;
-			if (Owner is MainWindow mainWindow)
-				mainWindow.NavigateToUrl(selectedUrl);
-			else
-				MessageBox.Show(@"Main window reference is missing.", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-		}
+		if (selectedItem.Tag is string selectedUrl && Owner is MainWindow mainWindow)
+			mainWindow.NavigateToUrl(selectedUrl);
 		else
-		{
-			MessageBox.Show(@"No URL found for the selected item.", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-		}
+			MessageBox.Show(selectedItem.Tag == null ? @"No URL found for the selected item." : @"Main window reference is missing.", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 	}
 }
