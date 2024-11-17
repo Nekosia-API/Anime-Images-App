@@ -26,6 +26,8 @@ public partial class MainWindow : Form
 		Sessions.InitializeSession();
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
+		Settings.SetDefaultSettings();
+
 		InitializeWebView();
 		Text += $@" v{Program.AppFileVersion}";
 	}

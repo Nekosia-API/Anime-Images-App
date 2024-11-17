@@ -28,6 +28,7 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Settings));
 			checkBox1 = new CheckBox();
 			comboBox1 = new ComboBox();
 			label1 = new Label();
@@ -43,7 +44,7 @@
 			checkBox1.AutoSize = true;
 			checkBox1.BackColor = Color.Transparent;
 			checkBox1.ForeColor = Color.White;
-			checkBox1.Location = new Point(12, 89);
+			checkBox1.Location = new Point(12, 99);
 			checkBox1.Name = "checkBox1";
 			checkBox1.Size = new Size(548, 19);
 			checkBox1.TabIndex = 0;
@@ -80,11 +81,11 @@
 			label2.AutoSize = true;
 			label2.BackColor = Color.Transparent;
 			label2.ForeColor = Color.White;
-			label2.Location = new Point(12, 38);
+			label2.Location = new Point(12, 39);
 			label2.Name = "label2";
-			label2.Size = new Size(503, 30);
+			label2.Size = new Size(502, 45);
 			label2.TabIndex = 3;
-			label2.Text = "id - The application will generate a unique identifier for the computer to recognize the session.\r\nip - Sessions will be based on the user's IP address.";
+			label2.Text = resources.GetString("label2.Text");
 			// 
 			// rjButton1
 			// 
@@ -171,6 +172,7 @@
 			Controls.Add(checkBox1);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
 			Name = "Settings";
+			ShowIcon = false;
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Settings";
 			ResumeLayout(false);

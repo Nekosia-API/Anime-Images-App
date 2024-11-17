@@ -117,4 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Without - Complete privacy, without any sessions. In this case, you may encounter duplicates.
+ID - The application will generate a unique identifier for the device to recognize the session.
+IP - Sessions will be based on the user's IP address.</value>
+  </data>
 </root>
