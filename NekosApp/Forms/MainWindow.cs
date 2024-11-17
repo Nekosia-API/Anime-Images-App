@@ -11,7 +11,7 @@ public partial class MainWindow : Form
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
-	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
+	public static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
 
@@ -230,6 +230,11 @@ public partial class MainWindow : Form
 	private void WebViewReloadPage_Click(object sender, EventArgs e)
 	{
 		webView21.CoreWebView2.Reload();
+	}
+
+	private void Settings_Click(object sender, EventArgs e)
+	{
+		new Settings(webView21).ShowDialog();
 	}
 
 	private void History_Click(object sender, EventArgs e)

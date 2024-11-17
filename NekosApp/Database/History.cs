@@ -6,7 +6,8 @@ namespace AnimeImages.Database;
 
 internal static class HistoryDatabase
 {
-	private static readonly string HistoryConnectionString = $"Data Source={Path.Combine(Program.AppData, "history.db")};Version=3;";
+	public static readonly string DatabasePath = Path.Combine(Program.AppData, "history.db");
+	private static readonly string HistoryConnectionString = $"Data Source={DatabasePath};Version=3;";
 	private static SQLiteConnection? _historyDatabase;
 
 	public static void Initialize()

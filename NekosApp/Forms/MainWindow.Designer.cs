@@ -88,6 +88,7 @@ namespace AnimeImages.Forms
 			rjButton41 = new RjButton();
 			rjButton38 = new RjButton();
 			rjButton39 = new RjButton();
+			rjButton42 = new RjButton();
 			((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 			SuspendLayout();
 			// 
@@ -1158,11 +1159,11 @@ namespace AnimeImages.Forms
 			rjButton37.FlatStyle = FlatStyle.Flat;
 			rjButton37.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			rjButton37.ForeColor = Color.White;
-			rjButton37.Location = new Point(1590, 12);
+			rjButton37.Location = new Point(1609, 12);
 			rjButton37.Name = "rjButton37";
-			rjButton37.Size = new Size(165, 25);
+			rjButton37.Size = new Size(146, 25);
 			rjButton37.TabIndex = 57;
-			rjButton37.Text = "All catched images";
+			rjButton37.Text = "Catched pictures";
 			rjButton37.TextColor = Color.White;
 			rjButton37.UseVisualStyleBackColor = false;
 			rjButton37.Click += AllCatchedImages_Click;
@@ -1246,14 +1247,36 @@ namespace AnimeImages.Forms
 			rjButton39.FlatStyle = FlatStyle.Flat;
 			rjButton39.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			rjButton39.ForeColor = Color.White;
-			rjButton39.Location = new Point(1454, 12);
+			rjButton39.Location = new Point(1506, 12);
 			rjButton39.Name = "rjButton39";
-			rjButton39.Size = new Size(130, 25);
+			rjButton39.Size = new Size(100, 25);
 			rjButton39.TabIndex = 61;
 			rjButton39.Text = "History";
 			rjButton39.TextColor = Color.White;
 			rjButton39.UseVisualStyleBackColor = false;
 			rjButton39.Click += History_Click;
+			// 
+			// rjButton42
+			// 
+			rjButton42.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+			rjButton42.BackColor = Color.FromArgb(102, 82, 220);
+			rjButton42.BackgroundColor = Color.FromArgb(102, 82, 220);
+			rjButton42.BorderColor = Color.Black;
+			rjButton42.BorderRadius = 5;
+			rjButton42.BorderSize = 0;
+			rjButton42.Cursor = Cursors.Hand;
+			rjButton42.FlatAppearance.BorderSize = 0;
+			rjButton42.FlatStyle = FlatStyle.Flat;
+			rjButton42.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			rjButton42.ForeColor = Color.White;
+			rjButton42.Location = new Point(1400, 12);
+			rjButton42.Name = "rjButton42";
+			rjButton42.Size = new Size(100, 25);
+			rjButton42.TabIndex = 62;
+			rjButton42.Text = "Settings";
+			rjButton42.TextColor = Color.White;
+			rjButton42.UseVisualStyleBackColor = false;
+			rjButton42.Click += Settings_Click;
 			// 
 			// MainWindow
 			// 
@@ -1261,6 +1284,7 @@ namespace AnimeImages.Forms
 			AutoScaleMode = AutoScaleMode.Dpi;
 			BackColor = Color.FromArgb(8, 8, 8);
 			ClientSize = new Size(1767, 924);
+			Controls.Add(rjButton42);
 			Controls.Add(rjButton39);
 			Controls.Add(rjButton38);
 			Controls.Add(rjButton41);
@@ -1390,5 +1414,6 @@ namespace AnimeImages.Forms
 		  private RjButton rjButton41;
 		  private RjButton rjButton38;
 		  private RjButton rjButton39;
+		private RjButton rjButton42;
 	}
 }

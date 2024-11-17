@@ -5,7 +5,7 @@ namespace AnimeImages.Forms;
 
 public partial class History : Form
 {
-	private static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
+	public static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
 
 	public History()
 	{
