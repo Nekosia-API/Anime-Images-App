@@ -44,7 +44,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-  
+
   <ItemGroup>
     <None Update="assets\nekosia-icon.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
