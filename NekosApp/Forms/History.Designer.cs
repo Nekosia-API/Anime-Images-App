@@ -45,9 +45,9 @@ namespace AnimeImages.Forms
 			// 
 			// listView1
 			// 
+			resources.ApplyResources(listView1, "listView1");
 			listView1.BackColor = Color.FromArgb(9, 9, 9);
 			listView1.Columns.AddRange(new ColumnHeader[] { favicon, date, title });
-			resources.ApplyResources(listView1, "listView1");
 			listView1.ForeColor = Color.White;
 			listView1.FullRowSelect = true;
 			listView1.Name = "listView1";
