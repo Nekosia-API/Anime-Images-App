@@ -65,16 +65,12 @@ public partial class Settings : Form
 	{
 		try
 		{
-			if (File.Exists(path))
-			{
-				return new FileInfo(path).Length;
-			}
-			else if (Directory.Exists(path))
-			{
+			if (File.Exists(path)) return new FileInfo(path).Length;
+
+			if (Directory.Exists(path))
 				return Directory.GetFiles(path, "*", SearchOption.AllDirectories)
 					.Select(file => new FileInfo(file).Length)
 					.Sum();
-			}
 		}
 		catch (Exception ex)
 		{
@@ -112,12 +108,10 @@ public partial class Settings : Form
 		try
 		{
 			if (File.Exists(Program.Config))
-			{
 				return File.ReadAllLines(Program.Config)
 					.Select(line => line.Split('=', 2))
 					.Where(parts => parts.Length == 2)
 					.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
-			}
 		}
 		catch (Exception ex)
 		{
@@ -195,13 +189,8 @@ public partial class Settings : Form
 		try
 		{
 			if (Directory.Exists(path))
-			{
 				Directory.Delete(path, true);
-			}
-			else if (File.Exists(path))
-			{
-				File.Delete(path);
-			}
+			else if (File.Exists(path)) File.Delete(path);
 		}
 		catch (Exception ex)
 		{
