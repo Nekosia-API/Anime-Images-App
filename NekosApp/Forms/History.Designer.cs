@@ -29,6 +29,7 @@ namespace AnimeImages.Forms
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(History));
 			imageList1 = new ImageList(components);
 			listView1 = new ListView();
 			favicon = new ColumnHeader();
@@ -39,51 +40,42 @@ namespace AnimeImages.Forms
 			// imageList1
 			// 
 			imageList1.ColorDepth = ColorDepth.Depth32Bit;
-			imageList1.ImageSize = new Size(16, 16);
+			resources.ApplyResources(imageList1, "imageList1");
 			imageList1.TransparentColor = Color.Transparent;
 			// 
 			// listView1
 			// 
-			listView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+			resources.ApplyResources(listView1, "listView1");
 			listView1.BackColor = Color.FromArgb(9, 9, 9);
 			listView1.Columns.AddRange(new ColumnHeader[] { favicon, date, title });
 			listView1.ForeColor = Color.White;
 			listView1.FullRowSelect = true;
-			listView1.Location = new Point(0, 0);
 			listView1.Name = "listView1";
-			listView1.Size = new Size(676, 566);
 			listView1.SmallImageList = imageList1;
-			listView1.TabIndex = 0;
 			listView1.UseCompatibleStateImageBehavior = false;
 			listView1.View = View.Details;
 			listView1.DoubleClick += History_DoubleClick;
 			// 
 			// favicon
 			// 
-			favicon.Text = "";
-			favicon.Width = 28;
+			resources.ApplyResources(favicon, "favicon");
 			// 
 			// date
 			// 
-			date.Text = "Date";
-			date.Width = 125;
+			resources.ApplyResources(date, "date");
 			// 
 			// title
 			// 
-			title.Text = "Title";
-			title.Width = 500;
+			resources.ApplyResources(title, "title");
 			// 
 			// History
 			// 
-			AutoScaleDimensions = new SizeF(96F, 96F);
+			resources.ApplyResources(this, "$this");
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new Size(676, 566);
 			Controls.Add(listView1);
 			DoubleBuffered = true;
 			Name = "History";
 			ShowIcon = false;
-			StartPosition = FormStartPosition.CenterScreen;
-			Text = "History";
 			ResumeLayout(false);
 		}
 

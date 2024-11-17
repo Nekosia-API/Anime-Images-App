@@ -1,5 +1,6 @@
 using System.Globalization;
 using AnimeImages.Database;
+using AnimeImages.Properties;
 using AnimeImages.Scripts;
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
@@ -61,7 +62,7 @@ public partial class MainWindow : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show($@"Failed to initialize WebView2: {ex.Message}", @"Initialization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_InitializeWebView_Failed_to_initialize_WebView2___0_, ex.Message), Resources.MainWindow_InitializeWebView_Initialization_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
@@ -138,7 +139,7 @@ public partial class MainWindow : Form
 				LinkClickedHandlers[sourceLinkLabel] = (_, _) => webView21.Source = new Uri(res.Source?.Url!);
 
 				string booruUrl = $@"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-				booruLinkLabel.Text = $@"View on Nekosia Booru [{res.Id}]";
+				booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
 				toolTip.SetToolTip(booruLinkLabel, booruUrl);
 
 				RemoveLinkClickedEventHandler(booruLinkLabel);
@@ -149,16 +150,16 @@ public partial class MainWindow : Form
 			}
 			else
 			{
-				MessageBox.Show(@"No image data received from the API.", @"Image Fetch Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show(Resources.MainWindow_FetchImage_No_image_data_received_from_the_API_, Resources.MainWindow_FetchImage_Image_Fetch_Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			}
 		}
 		catch (HttpRequestException e)
 		{
-			MessageBox.Show($@"Error fetching image: {e.Message}", @"Network Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image___0_, e.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		catch (Exception e)
 		{
-			MessageBox.Show($@"Unexpected error: {e.Message}", @"Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error___0_, e.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
 		{
@@ -175,7 +176,7 @@ public partial class MainWindow : Form
 		string? tag = (sender as Button)?.Tag?.ToString();
 		if (string.IsNullOrEmpty(tag))
 		{
-			MessageBox.Show(@"Missing tag, please report this issue.", @"Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show(Resources.MainWindow_FetchImageButton_Click_Missing_tag__please_report_this_issue_, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			return;
 		}
 
@@ -188,13 +189,13 @@ public partial class MainWindow : Form
 
 		if (imageIds.Count == 0)
 		{
-			MessageBox.Show(@"No images found in the database.", @"Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(Resources.MainWindow_AllCatchedImages_Click_No_images_found_in_the_database_, Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return;
 		}
 
 		if (!File.Exists(HtmlFilePath))
 		{
-			MessageBox.Show(@"The file image-list.html was not found.", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(Resources.MainWindow_AllCatchedImages_Click_The_file_image_list_html_was_not_found_, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			return;
 		}
 
@@ -207,7 +208,7 @@ public partial class MainWindow : Form
 			string formattedDate = image.FetchDate.ToString(CultureInfo.CurrentCulture);
 			return current +
 			       $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {backgroundGradient};'>" +
-			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='Catched at {formattedDate}'>" +
+			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{formattedDate}'>" +
 			       "<div class='image-footer'>" +
 			       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div>" +
 			       "</div>";

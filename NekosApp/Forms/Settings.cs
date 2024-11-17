@@ -1,4 +1,5 @@
 using AnimeImages.Database;
+using AnimeImages.Properties;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
@@ -7,53 +8,73 @@ namespace AnimeImages.Forms;
 public partial class Settings : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
+	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
 	private readonly WebView2 _webView;
-	private Dictionary<string, string> _configSettings = [];
+	private Dictionary<string, string> _configSettings = null!;
 
 	public Settings(WebView2 webView)
 	{
 		_webView = webView;
+		if (_webView.CoreWebView2 == null) MessageBox.Show(Resources.Settings_Settings_The_WebView2_service_has_not_been_initialized_, @"WebView2", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
 		InitializeComponent();
 		LoadAndApplyConfigSettings();
 	}
 
 	private async void ClearBrowserCache_Click(object sender, EventArgs e)
 	{
-		if (_webView.CoreWebView2 == null) return;
-		string ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
-		long freedSpace = await ClearBrowsingDataAndCalculateFreedSpaceAsync(CoreWebView2BrowsingDataKinds.AllProfile, ebWebViewPath);
-		UpdateLabel(freedSpace > 0 ? $"Browser cache cleared successfully. Freed space: {FormatSize(freedSpace)}." : "Browser cache cleared successfully. No space freed.");
+		long initialSize = GetDirectoryOrFileSize(_ebWebViewPath);
+		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllProfile);
+		long finalSize = GetDirectoryOrFileSize(_ebWebViewPath);
+		long freedSpace = initialSize - finalSize;
+
+		UpdateLabel(freedSpace > 0
+			? string.Format(Resources.Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
+			: Resources.Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__No_space_freed_);
 	}
 
 	private async void DeleteFavicons_Click(object sender, EventArgs e)
 	{
-		if (_webView.CoreWebView2 == null) return;
-		string ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
-		long initialSize = GetTotalSize(History.FaviconPath, ebWebViewPath);
-		await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
-		DeleteIfExists(History.FaviconPath);
-		long finalSize = GetTotalSize(History.FaviconPath, ebWebViewPath);
+		long initialSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
+		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
+
+		await DeleteIfExistsAsync(History.FaviconPath);
+		long finalSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
 		long freedSpace = initialSize - finalSize;
-		UpdateLabel(freedSpace > 0 ? $"Favicon data cleared successfully. Freed space: {FormatSize(freedSpace)}." : "Favicon data cleared successfully. No space freed.");
+
+		UpdateLabel(freedSpace > 0
+			? string.Format(Resources.Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
+			: Resources.Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__No_space_freed_);
 	}
 
 	private async void Clear_History(object sender, EventArgs e)
 	{
-		if (_webView.CoreWebView2 == null) return;
-		string ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
-		long initialSize = GetTotalSize(HistoryDatabase.DatabasePath, ebWebViewPath);
-		await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory);
-		long finalSize = GetTotalSize(HistoryDatabase.DatabasePath, ebWebViewPath);
+		HistoryDatabase.Disconnect();
+
+		long initialSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
+		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory);
+
+		await DeleteIfExistsAsync(HistoryDatabase.DatabasePath);
+		long finalSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
 		long freedSpace = initialSize - finalSize;
-		UpdateLabel(freedSpace > 0 ? $"Browser history cleared successfully. Freed space: {FormatSize(freedSpace)}." : "Browser history cleared successfully. No space freed.");
+
+		HistoryDatabase.Initialize();
+
+		UpdateLabel(freedSpace > 0
+			? string.Format(Resources.Settings_Clear_History_Browser_history_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
+			: Resources.Settings_Clear_History_Browser_history_cleared_successfully__No_space_freed_);
 	}
 
-	private async Task<long> ClearBrowsingDataAndCalculateFreedSpaceAsync(CoreWebView2BrowsingDataKinds dataKinds, string path)
+	private async Task ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds type)
 	{
-		long initialSize = GetDirectoryOrFileSize(path);
-		await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(dataKinds);
-		long finalSize = GetDirectoryOrFileSize(path);
-		return initialSize - finalSize;
+		try
+		{
+			await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
+		}
+		catch (Exception ex)
+		{
+			UpdateLabel(ex.Message);
+		}
 	}
 
 	private void UpdateLabel(string message)
@@ -64,12 +85,18 @@ public partial class Settings : Form
 
 	private static long GetDirectoryOrFileSize(string path)
 	{
-		if (File.Exists(path)) return new FileInfo(path).Length;
-
-		if (Directory.Exists(path))
-			return Directory.GetFiles(path, "*", SearchOption.AllDirectories)
-				.Select(file => new FileInfo(file).Length)
-				.Sum();
+		try
+		{
+			if (File.Exists(path)) return new FileInfo(path).Length;
+			if (Directory.Exists(path))
+				return Directory.GetFiles(path, "*", SearchOption.AllDirectories)
+					.Select(file => new FileInfo(file).Length)
+					.Sum();
+		}
+		catch
+		{
+			// . . .
+		}
 
 		return 0;
 	}
@@ -115,7 +142,6 @@ public partial class Settings : Form
 			{ "CompressedImages", "False" }
 		};
 
-
 		File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
 		return defaultSettings;
 	}
@@ -129,14 +155,7 @@ public partial class Settings : Form
 	private void SaveConfigSetting(string key, string value)
 	{
 		_configSettings[key] = value;
-		try
-		{
-			File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-		}
-		catch (Exception ex)
-		{
-			UpdateLabel($"Error saving settings: {ex.Message}");
-		}
+		File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
 	}
 
 	public static (int SessionType, bool CompressedImages) ReadConfigSettings()
@@ -163,10 +182,25 @@ public partial class Settings : Form
 		return paths.Sum(GetDirectoryOrFileSize);
 	}
 
-	private static void DeleteIfExists(string path)
+	private static async Task DeleteIfExistsAsync(string path)
 	{
 		if (Directory.Exists(path))
-			Directory.Delete(path, true);
-		else if (File.Exists(path)) File.Delete(path);
+			try
+			{
+				await Task.Run(() => Directory.Delete(path, true));
+			}
+			catch
+			{
+				// . . .
+			}
+		else if (File.Exists(path))
+			try
+			{
+				await Task.Run(() => File.Delete(path));
+			}
+			catch
+			{
+				// . . .
+			}
 	}
 }

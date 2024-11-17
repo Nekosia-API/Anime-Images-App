@@ -17,12 +17,14 @@ internal static class HistoryDatabase
 		_historyDatabase = new SQLiteConnection(HistoryConnectionString);
 		_historyDatabase.Open();
 
-		using SQLiteCommand command = new(@"CREATE TABLE IF NOT EXISTS History (
-                                            Id INTEGER PRIMARY KEY AUTOINCREMENT, 
-                                            Url TEXT NOT NULL, 
-                                            Title TEXT, 
-                                            VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP,
-                                            FaviconPath TEXT)",
+		using SQLiteCommand command = new("""
+		                                  CREATE TABLE IF NOT EXISTS History (
+		                                  Id INTEGER PRIMARY KEY AUTOINCREMENT, 
+		                                  Url TEXT NOT NULL, 
+		                                  Title TEXT, 
+		                                  VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+		                                  FaviconPath TEXT)
+		                                  """,
 			_historyDatabase);
 		command.ExecuteNonQuery();
 	}
@@ -60,5 +62,13 @@ internal static class HistoryDatabase
 		}
 
 		return history;
+	}
+
+	public static void Disconnect()
+	{
+		if (_historyDatabase is not { State: ConnectionState.Open }) return;
+		_historyDatabase.Close();
+		_historyDatabase.Dispose();
+		_historyDatabase = null;
 	}
 }

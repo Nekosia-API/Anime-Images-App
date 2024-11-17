@@ -117,4 +117,90 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Program_Main_Exception" xml:space="preserve">
+      <value>Sorry, something went wrong. Please take a screenshot and report it to contact@nekosia.cat. Thank you!
+
+{0}</value>
+  </data>
+  <data name="Utils_HexToRgba_ArgumentException" xml:space="preserve">
+      <value>Invalid hex format. Expected format is: #RRGGBB</value>
+  </data>
+  <data name="MainWindow_InitializeWebView_Failed_to_initialize_WebView2___0_" xml:space="preserve">
+      <value>Failed to initialize WebView2: {0}</value>
+  </data>
+  <data name="MainWindow_InitializeWebView_Initialization_Error" xml:space="preserve">
+      <value>Initialization Error</value>
+  </data>
+  <data name="MainWindow_FetchImage_Image_Fetch_Error" xml:space="preserve">
+      <value>Image Fetch Error</value>
+  </data>
+  <data name="MainWindow_FetchImage_Network_Error" xml:space="preserve">
+      <value>Network Error</value>
+  </data>
+  <data name="MainWindow_FetchImage_Unexpected_Error" xml:space="preserve">
+      <value>Unexpected Error</value>
+  </data>
+  <data name="MainWindow_FetchImage_No_image_data_received_from_the_API_" xml:space="preserve">
+      <value>No image data received from the API.</value>
+  </data>
+  <data name="MainWindow_FetchImage_Error_fetching_image___0_" xml:space="preserve">
+      <value>Error fetching image: {0}</value>
+  </data>
+  <data name="MainWindow_FetchImage_Unexpected_error___0_" xml:space="preserve">
+      <value>Unexpected error: {0}</value>
+  </data>
+  <data name="MainWindow_FetchImageButton_Click_Failed" xml:space="preserve">
+      <value>Failed</value>
+  </data>
+  <data name="MainWindow_AllCatchedImages_Click_Information" xml:space="preserve">
+      <value>Information</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+      <value>Failed</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+      <value>Information</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+      <value>Error</value>
+  </data>
+  <data name="MainWindow_AllCatchedImages_Click_No_images_found_in_the_database_" xml:space="preserve">
+      <value>No images found in the database.</value>
+  </data>
+  <data name="MainWindow_FetchImageButton_Click_Missing_tag__please_report_this_issue_" xml:space="preserve">
+      <value>Missing tag, please report this issue.</value>
+  </data>
+  <data name="MainWindow_AllCatchedImages_Click_The_file_image_list_html_was_not_found_" xml:space="preserve">
+      <value>The file image-list.html was not found.</value>
+  </data>
+  <data name="MainWindow_FetchImage_View_on_Nekosia_Booru___0__" xml:space="preserve">
+      <value>View on Nekosia Booru [{0}]</value>
+  </data>
+  <data name="History_History_DoubleClick_No_URL_found_for_the_selected_item_" xml:space="preserve">
+      <value>No URL found for the selected item.</value>
+  </data>
+  <data name="History_History_DoubleClick_Main_window_reference_is_missing_" xml:space="preserve">
+      <value>Main window reference is missing.</value>
+  </data>
+  <data name="Settings_Settings_The_WebView2_service_has_not_been_initialized_" xml:space="preserve">
+      <value>The WebView2 service has not been initialized.</value>
+  </data>
+  <data name="Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__Freed_space___0__" xml:space="preserve">
+      <value>Browser cache cleared successfully. Freed space: {0}.</value>
+  </data>
+  <data name="Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__No_space_freed_" xml:space="preserve">
+      <value>Browser cache cleared successfully. No space freed.</value>
+  </data>
+  <data name="Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__Freed_space___0__" xml:space="preserve">
+      <value>Favicon data cleared successfully. Freed space: {0}.</value>
+  </data>
+  <data name="Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__No_space_freed_" xml:space="preserve">
+      <value>Favicon data cleared successfully. No space freed.</value>
+  </data>
+  <data name="Settings_Clear_History_Browser_history_cleared_successfully__Freed_space___0__" xml:space="preserve">
+      <value>Browser history cleared successfully. Freed space: {0}.</value>
+  </data>
+  <data name="Settings_Clear_History_Browser_history_cleared_successfully__No_space_freed_" xml:space="preserve">
+      <value>Browser history cleared successfully. No space freed.</value>
+  </data>
 </root>

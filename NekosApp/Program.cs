@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Reflection;
 using AnimeImages.Forms;
+using AnimeImages.Properties;
 
 namespace AnimeImages;
 
@@ -25,9 +26,6 @@ internal static class Program
 
 	public static HttpClient NekoHttpClient => WebClient.Value;
 
-	/// <summary>
-	///     The main entry point for the application.
-	/// </summary>
 	[STAThread]
 	private static void Main()
 	{
@@ -42,7 +40,7 @@ internal static class Program
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show($"Sorry, but something went wrong.\n{ex.Message}", @"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.Program_Main_Exception, ex), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 }
