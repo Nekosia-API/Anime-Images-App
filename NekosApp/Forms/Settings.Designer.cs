@@ -50,20 +50,20 @@
 			// 
 			// comboBox1
 			// 
-			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.BackColor = SystemColors.MenuText;
 			comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
 			comboBox1.ForeColor = Color.White;
 			comboBox1.FormattingEnabled = true;
 			comboBox1.Items.AddRange(new object[] { resources.GetString("comboBox1.Items"), resources.GetString("comboBox1.Items1"), resources.GetString("comboBox1.Items2") });
+			resources.ApplyResources(comboBox1, "comboBox1");
 			comboBox1.Name = "comboBox1";
 			comboBox1.SelectedIndexChanged += SessionType_SelectedIndexChanged;
 			// 
 			// label1
 			// 
-			resources.ApplyResources(label1, "label1");
 			label1.BackColor = Color.Transparent;
 			label1.ForeColor = Color.White;
+			resources.ApplyResources(label1, "label1");
 			label1.Name = "label1";
 			// 
 			// label2
@@ -75,7 +75,6 @@
 			// 
 			// rjButton1
 			// 
-			resources.ApplyResources(rjButton1, "rjButton1");
 			rjButton1.BackColor = Color.MediumSlateBlue;
 			rjButton1.BackgroundColor = Color.MediumSlateBlue;
 			rjButton1.BorderColor = Color.PaleVioletRed;
@@ -83,6 +82,7 @@
 			rjButton1.BorderSize = 0;
 			rjButton1.Cursor = Cursors.Hand;
 			rjButton1.FlatAppearance.BorderSize = 0;
+			resources.ApplyResources(rjButton1, "rjButton1");
 			rjButton1.ForeColor = Color.White;
 			rjButton1.Name = "rjButton1";
 			rjButton1.TextColor = Color.White;
@@ -91,14 +91,13 @@
 			// 
 			// label3
 			// 
-			resources.ApplyResources(label3, "label3");
 			label3.BackColor = Color.Transparent;
 			label3.ForeColor = Color.White;
+			resources.ApplyResources(label3, "label3");
 			label3.Name = "label3";
 			// 
 			// rjButton2
 			// 
-			resources.ApplyResources(rjButton2, "rjButton2");
 			rjButton2.BackColor = Color.MediumSlateBlue;
 			rjButton2.BackgroundColor = Color.MediumSlateBlue;
 			rjButton2.BorderColor = Color.PaleVioletRed;
@@ -106,6 +105,7 @@
 			rjButton2.BorderSize = 0;
 			rjButton2.Cursor = Cursors.Hand;
 			rjButton2.FlatAppearance.BorderSize = 0;
+			resources.ApplyResources(rjButton2, "rjButton2");
 			rjButton2.ForeColor = Color.White;
 			rjButton2.Name = "rjButton2";
 			rjButton2.TextColor = Color.White;
@@ -114,7 +114,6 @@
 			// 
 			// rjButton3
 			// 
-			resources.ApplyResources(rjButton3, "rjButton3");
 			rjButton3.BackColor = Color.MediumSlateBlue;
 			rjButton3.BackgroundColor = Color.MediumSlateBlue;
 			rjButton3.BorderColor = Color.PaleVioletRed;
@@ -122,6 +121,7 @@
 			rjButton3.BorderSize = 0;
 			rjButton3.Cursor = Cursors.Hand;
 			rjButton3.FlatAppearance.BorderSize = 0;
+			resources.ApplyResources(rjButton3, "rjButton3");
 			rjButton3.ForeColor = Color.White;
 			rjButton3.Name = "rjButton3";
 			rjButton3.TextColor = Color.White;
