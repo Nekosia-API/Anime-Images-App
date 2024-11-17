@@ -6,8 +6,9 @@ namespace AnimeImages.Forms;
 
 public partial class Settings : Form
 {
+	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
 	private readonly WebView2 _webView;
-	private Dictionary<string, string> _configSettings = new();
+	private Dictionary<string, string> _configSettings = [];
 
 	public Settings(WebView2 webView)
 	{
@@ -63,19 +64,12 @@ public partial class Settings : Form
 
 	private static long GetDirectoryOrFileSize(string path)
 	{
-		try
-		{
-			if (File.Exists(path)) return new FileInfo(path).Length;
+		if (File.Exists(path)) return new FileInfo(path).Length;
 
-			if (Directory.Exists(path))
-				return Directory.GetFiles(path, "*", SearchOption.AllDirectories)
-					.Select(file => new FileInfo(file).Length)
-					.Sum();
-		}
-		catch (Exception ex)
-		{
-			Console.WriteLine($"Error calculating size: {ex.Message}");
-		}
+		if (Directory.Exists(path))
+			return Directory.GetFiles(path, "*", SearchOption.AllDirectories)
+				.Select(file => new FileInfo(file).Length)
+				.Sum();
 
 		return 0;
 	}
@@ -85,16 +79,15 @@ public partial class Settings : Form
 		if (bytes < 8)
 			return $"{bytes * 8} bits";
 
-		string[] sizes = { "bytes", "KB", "MB", "GB", "TB" };
 		double len = bytes;
 		int order = 0;
-		while (len >= 1024 && order < sizes.Length - 1)
+		while (len >= 1024 && order < Sizes.Length - 1)
 		{
 			order++;
-			len = len / 1024;
+			len /= 1024;
 		}
 
-		return $"{len:0.##} {sizes[order]}";
+		return $"{len:0.##} {Sizes[order]}";
 	}
 
 	private void LoadAndApplyConfigSettings()
@@ -105,18 +98,11 @@ public partial class Settings : Form
 
 	private static Dictionary<string, string> LoadConfigSettings()
 	{
-		try
-		{
-			if (File.Exists(Program.Config))
-				return File.ReadAllLines(Program.Config)
-					.Select(line => line.Split('=', 2))
-					.Where(parts => parts.Length == 2)
-					.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
-		}
-		catch (Exception ex)
-		{
-			Console.WriteLine($"Error loading config settings: {ex.Message}");
-		}
+		if (File.Exists(Program.Config))
+			return File.ReadAllLines(Program.Config)
+				.Select(line => line.Split('=', 2))
+				.Where(parts => parts.Length == 2)
+				.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
 
 		return SetDefaultSettings();
 	}
@@ -129,15 +115,8 @@ public partial class Settings : Form
 			{ "CompressedImages", "False" }
 		};
 
-		try
-		{
-			File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-		}
-		catch (Exception ex)
-		{
-			Console.WriteLine($"Error writing default settings: {ex.Message}");
-		}
 
+		File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
 		return defaultSettings;
 	}
 
@@ -186,15 +165,8 @@ public partial class Settings : Form
 
 	private static void DeleteIfExists(string path)
 	{
-		try
-		{
-			if (Directory.Exists(path))
-				Directory.Delete(path, true);
-			else if (File.Exists(path)) File.Delete(path);
-		}
-		catch (Exception ex)
-		{
-			Console.WriteLine($"Error deleting path: {ex.Message}");
-		}
+		if (Directory.Exists(path))
+			Directory.Delete(path, true);
+		else if (File.Exists(path)) File.Delete(path);
 	}
 }
