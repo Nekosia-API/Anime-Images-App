@@ -53,7 +53,7 @@ public partial class History : Form
 
 	private int AddDefaultIcon()
 	{
-		if (Program.WorldwideImage != null) imageList1.Images.Add(Program.WorldwideImage);
+		imageList1.Images.Add(Program.WorldwideImage);
 		return imageList1.Images.Count - 1;
 	}
 
