@@ -7,16 +7,16 @@ using Newtonsoft.Json;
 
 namespace AnimeImages.Forms;
 
-public partial class MainWindow : Form
+internal partial class MainWindow : Form
 {
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
-	public static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
+	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
 
-	public MainWindow()
+	internal MainWindow()
 	{
 		InitializeComponent();
 		WindowState = FormWindowState.Maximized;
@@ -261,7 +261,7 @@ public partial class MainWindow : Form
 		historyForm.Show();
 	}
 
-	public void NavigateToUrl(string url)
+	internal void NavigateToUrl(string url)
 	{
 		webView21.Source = new Uri(url);
 	}

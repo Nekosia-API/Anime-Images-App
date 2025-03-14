@@ -8,7 +8,7 @@ internal static class IdsDatabase
 	private static readonly string ConnectionString = $"Data Source={Path.Combine(Program.AppData, "ids.db")};Version=3;";
 	private static SQLiteConnection? _database;
 
-	public static void Initialize()
+	internal static void Initialize()
 	{
 		if (_database != null) return;
 
@@ -26,7 +26,7 @@ internal static class IdsDatabase
 		command.ExecuteNonQuery();
 	}
 
-	public static void SaveImageIdToDatabase(string imageId, string imageUrl, string booruUrl, string mainColor, string[] colorPalette)
+	internal static void SaveImageIdToDatabase(string imageId, string imageUrl, string booruUrl, string mainColor, string[] colorPalette)
 	{
 		if (_database is not { State: ConnectionState.Open }) return;
 
@@ -41,7 +41,7 @@ internal static class IdsDatabase
 		command.ExecuteNonQuery();
 	}
 
-	public static List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> GetAllImageIds()
+	internal static List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> GetAllImageIds()
 	{
 		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> result = [];
 

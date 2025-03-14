@@ -5,14 +5,14 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace AnimeImages.Forms;
 
-public partial class Settings : Form
+internal partial class Settings : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
 	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
 	private readonly WebView2 _webView;
 	private Dictionary<string, string> _configSettings = null!;
 
-	public Settings(WebView2 webView)
+	internal Settings(WebView2 webView)
 	{
 		_webView = webView;
 		if (_webView.CoreWebView2 == null) MessageBox.Show(Resources.Settings_Settings_The_WebView2_service_has_not_been_initialized_, @"WebView2", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -134,7 +134,7 @@ public partial class Settings : Form
 		return SetDefaultSettings();
 	}
 
-	public static Dictionary<string, string> SetDefaultSettings()
+	internal static Dictionary<string, string> SetDefaultSettings()
 	{
 		Dictionary<string, string> defaultSettings = new()
 		{
@@ -158,7 +158,7 @@ public partial class Settings : Form
 		File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
 	}
 
-	public static (int SessionType, bool CompressedImages) ReadConfigSettings()
+	internal static (int SessionType, bool CompressedImages) ReadConfigSettings()
 	{
 		Dictionary<string, string> settings = LoadConfigSettings();
 

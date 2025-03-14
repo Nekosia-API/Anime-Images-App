@@ -6,11 +6,11 @@ namespace AnimeImages.Database;
 
 internal static class HistoryDatabase
 {
-	public static readonly string DatabasePath = Path.Combine(Program.AppData, "history.db");
+	internal static readonly string DatabasePath = Path.Combine(Program.AppData, "history.db");
 	private static readonly string HistoryConnectionString = $"Data Source={DatabasePath};Version=3;";
 	private static SQLiteConnection? _historyDatabase;
 
-	public static void Initialize()
+	internal static void Initialize()
 	{
 		if (_historyDatabase != null) return;
 
@@ -29,7 +29,7 @@ internal static class HistoryDatabase
 		command.ExecuteNonQuery();
 	}
 
-	public static void SaveHistory(string url, string title, string faviconPath)
+	internal static void SaveHistory(string url, string title, string faviconPath)
 	{
 		if (_historyDatabase is not { State: ConnectionState.Open }) return;
 
@@ -43,7 +43,7 @@ internal static class HistoryDatabase
 		command.ExecuteNonQuery();
 	}
 
-	public static List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> GetHistory()
+	internal static List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> GetHistory()
 	{
 		List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> history = [];
 
@@ -64,7 +64,7 @@ internal static class HistoryDatabase
 		return history;
 	}
 
-	public static void Disconnect()
+	internal static void Disconnect()
 	{
 		if (_historyDatabase is not { State: ConnectionState.Open }) return;
 		_historyDatabase.Close();

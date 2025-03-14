@@ -3,13 +3,13 @@ using System.Drawing.Drawing2D;
 
 namespace AnimeImages;
 
-public class RjButton : Button
+internal sealed class RjButton : Button
 {
 	private Color _borderColor = Color.PaleVioletRed;
 	private int _borderRadius;
 	private int _borderSize;
 
-	public RjButton()
+	internal RjButton()
 	{
 		FlatStyle = FlatStyle.Flat;
 		FlatAppearance.BorderSize = 0;
@@ -20,7 +20,7 @@ public class RjButton : Button
 	}
 
 	[Category("RJ Code Advance")]
-	public int BorderSize
+	internal int BorderSize
 	{
 		get => _borderSize;
 		set
@@ -31,7 +31,7 @@ public class RjButton : Button
 	}
 
 	[Category("RJ Code Advance")]
-	public int BorderRadius
+	internal int BorderRadius
 	{
 		get => _borderRadius;
 		set
@@ -42,7 +42,7 @@ public class RjButton : Button
 	}
 
 	[Category("RJ Code Advance")]
-	public Color BorderColor
+	internal Color BorderColor
 	{
 		get => _borderColor;
 		set
@@ -53,14 +53,14 @@ public class RjButton : Button
 	}
 
 	[Category("RJ Code Advance")]
-	public Color BackgroundColor
+	internal Color BackgroundColor
 	{
 		get => BackColor;
 		set => BackColor = value;
 	}
 
 	[Category("RJ Code Advance")]
-	public Color TextColor
+	internal Color TextColor
 	{
 		get => ForeColor;
 		set => ForeColor = value;

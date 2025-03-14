@@ -2,76 +2,76 @@ using Newtonsoft.Json;
 
 namespace AnimeImages;
 
-public class NekosiaResponse
+internal class NekosiaResponse
 {
-	[JsonProperty("success")] public bool Success { get; set; }
-	[JsonProperty("status")] public int Status { get; set; }
-	[JsonProperty("key")] public string? Key { get; set; }
-	[JsonProperty("count")] public int Count { get; set; }
-	[JsonProperty("id")] public string? Id { get; set; }
-	[JsonProperty("colors")] public Colors? Colors { get; set; }
-	[JsonProperty("image")] public ImageUrls? Image { get; set; }
-	[JsonProperty("metadata")] public Metadata? Metadata { get; set; }
-	[JsonProperty("category")] public string? Category { get; set; }
-	[JsonProperty("tags")] public string[]? Tags { get; set; }
-	[JsonProperty("rating")] public string? Rating { get; set; }
-	[JsonProperty("anime")] public Anime? Anime { get; set; }
-	[JsonProperty("source")] public Source? Source { get; set; }
-	[JsonProperty("attribution")] public Attribution? Attribution { get; set; }
+	[JsonProperty("success")] internal bool Success { get; set; }
+	[JsonProperty("status")] internal int Status { get; set; }
+	[JsonProperty("key")] internal string? Key { get; set; }
+	[JsonProperty("count")] internal int Count { get; set; }
+	[JsonProperty("id")] internal string? Id { get; set; }
+	[JsonProperty("colors")] internal Colors? Colors { get; set; }
+	[JsonProperty("image")] internal ImageUrls? Image { get; set; }
+	[JsonProperty("metadata")] internal Metadata? Metadata { get; set; }
+	[JsonProperty("category")] internal string? Category { get; set; }
+	[JsonProperty("tags")] internal string[]? Tags { get; set; }
+	[JsonProperty("rating")] internal string? Rating { get; set; }
+	[JsonProperty("anime")] internal Anime? Anime { get; set; }
+	[JsonProperty("source")] internal Source? Source { get; set; }
+	[JsonProperty("attribution")] internal Attribution? Attribution { get; set; }
 }
 
-public class Colors
+internal class Colors
 {
-	[JsonProperty("main")] public string? Main { get; set; }
-	[JsonProperty("palette")] public string[]? Palette { get; set; }
+	[JsonProperty("main")] internal string? Main { get; set; }
+	[JsonProperty("palette")] internal string[]? Palette { get; set; }
 }
 
-public class ImageUrls
+internal class ImageUrls
 {
-	[JsonProperty("original")] public ImageDetail? Original { get; set; }
-	[JsonProperty("compressed")] public ImageDetail? Compressed { get; set; }
+	[JsonProperty("original")] internal ImageDetail? Original { get; set; }
+	[JsonProperty("compressed")] internal ImageDetail? Compressed { get; set; }
 }
 
-public class ImageDetail
+internal class ImageDetail
 {
-	[JsonProperty("url")] public string? Url { get; set; }
-	[JsonProperty("extension")] public string? Extension { get; set; }
+	[JsonProperty("url")] internal string? Url { get; set; }
+	[JsonProperty("extension")] internal string? Extension { get; set; }
 }
 
-public class Metadata
+internal class Metadata
 {
-	[JsonProperty("original")] public ImageMetadata? Original { get; set; }
-	[JsonProperty("compressed")] public ImageMetadata? Compressed { get; set; }
+	[JsonProperty("original")] internal ImageMetadata? Original { get; set; }
+	[JsonProperty("compressed")] internal ImageMetadata? Compressed { get; set; }
 }
 
-public class ImageMetadata
+internal class ImageMetadata
 {
-	[JsonProperty("width")] public int Width { get; set; }
-	[JsonProperty("height")] public int Height { get; set; }
-	[JsonProperty("size")] public int Size { get; set; }
-	[JsonProperty("extension")] public string? Extension { get; set; }
+	[JsonProperty("width")] internal int Width { get; set; }
+	[JsonProperty("height")] internal int Height { get; set; }
+	[JsonProperty("size")] internal int Size { get; set; }
+	[JsonProperty("extension")] internal string? Extension { get; set; }
 }
 
-public class Anime
+internal class Anime
 {
-	[JsonProperty("title")] public string? Title { get; set; }
-	[JsonProperty("character")] public string? Character { get; set; }
+	[JsonProperty("title")] internal string? Title { get; set; }
+	[JsonProperty("character")] internal string? Character { get; set; }
 }
 
-public class Source
+internal class Source
 {
-	[JsonProperty("url")] public string? Url { get; set; }
-	[JsonProperty("direct")] public string? Direct { get; set; }
+	[JsonProperty("url")] internal string? Url { get; set; }
+	[JsonProperty("direct")] internal string? Direct { get; set; }
 }
 
-public class Attribution
+internal class Attribution
 {
-	[JsonProperty("artist")] public Artist? Artist { get; set; }
-	[JsonProperty("copyright")] public string? Copyright { get; set; }
+	[JsonProperty("artist")] internal Artist? Artist { get; set; }
+	[JsonProperty("copyright")] internal string? Copyright { get; set; }
 }
 
-public class Artist
+internal class Artist
 {
-	[JsonProperty("username")] public string? Username { get; set; }
-	[JsonProperty("profile")] public string? Profile { get; set; }
+	[JsonProperty("username")] internal string? Username { get; set; }
+	[JsonProperty("profile")] internal string? Profile { get; set; }
 }

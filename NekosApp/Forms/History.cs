@@ -4,11 +4,11 @@ using AnimeImages.Properties;
 
 namespace AnimeImages.Forms;
 
-public partial class History : Form
+internal partial class History : Form
 {
-	public static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
+	internal static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
 
-	public History()
+	internal History()
 	{
 		InitializeComponent();
 		LoadHistory();
@@ -57,7 +57,7 @@ public partial class History : Form
 		return imageList1.Images.Count - 1;
 	}
 
-	public static async Task<string> GetFaviconPathAsync(string url)
+	internal static async Task<string> GetFaviconPathAsync(string url)
 	{
 		try
 		{

@@ -8,11 +8,11 @@ namespace AnimeImages;
 
 internal static class Program
 {
-	public static readonly string AppFileVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion!;
-	public static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nekosia API");
-	public static readonly string Config = Path.Combine(AppData, "config.ini");
-	public static readonly string WorldwideIcon = Path.Combine(Application.StartupPath, "assets", "worldwide.png");
-	public static readonly Image WorldwideImage = Image.FromFile(WorldwideIcon);
+	internal static readonly string AppFileVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion!;
+	internal static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nekosia API");
+	internal static readonly string Config = Path.Combine(AppData, "config.ini");
+	internal static readonly string WorldwideIcon = Path.Combine(Application.StartupPath, "assets", "worldwide.png");
+	internal static readonly Image WorldwideImage = Image.FromFile(WorldwideIcon);
 
 	// HttpClient
 	private static readonly Lazy<HttpClient> WebClient = new(() =>
@@ -24,7 +24,7 @@ internal static class Program
 		return client;
 	});
 
-	public static HttpClient NekoHttpClient => WebClient.Value;
+	internal static HttpClient NekoHttpClient => WebClient.Value;
 
 	[STAThread]
 	private static void Main()
