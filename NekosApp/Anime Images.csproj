@@ -12,18 +12,19 @@
     <RepositoryUrl>https://github.com/Nekosia-API/Neko-Images</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://nekosia.cat</PackageProjectUrl>
-    <Copyright>Copyright 2024 © by Nekosia. All Rights Reserved.</Copyright>
-    <Description>Random anime images</Description>
+    <Copyright>Copyright 2025 © by Nekosia. All Rights Reserved.</Copyright>
+    <Description></Description>
     <Company>Nekosia</Company>
     <Authors>Nekosia API</Authors>
-    <Title>Random Anime Images</Title>
-    <Product>Random Anime Images</Product>
+    <Title>$(AssemblyName)</Title>
+    <Product>Nekosia API App</Product>
     <ApplicationIcon>Assets\cat-icon.ico</ApplicationIcon>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
     <StartupObject>AnimeImages.Program</StartupObject>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <Version>1.1.0.0</Version>
+    <Version>1.1.1.0</Version>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <PackageId>Random Anime Images</PackageId>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
