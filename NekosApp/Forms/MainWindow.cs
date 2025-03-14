@@ -183,19 +183,19 @@ internal partial class MainWindow : Form
 		await FetchImage(tag, sender);
 	}
 
-	private void AllCatchedImages_Click(object sender, EventArgs e)
+	private void AllRetrievedImages_Click(object sender, EventArgs e)
 	{
 		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
 
 		if (imageIds.Count == 0)
 		{
-			MessageBox.Show(Resources.MainWindow_AllCatchedImages_Click_No_images_found_in_the_database_, Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(Resources.MainWindow_AllRetrievedImages_Click_No_images_found_in_the_database_, Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return;
 		}
 
 		if (!File.Exists(HtmlFilePath))
 		{
-			MessageBox.Show(Resources.MainWindow_AllCatchedImages_Click_The_file_image_list_html_was_not_found_, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(Resources.MainWindow_AllRetrievedImages_Click_The_file_image_list_html_was_not_found_, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			return;
 		}
 

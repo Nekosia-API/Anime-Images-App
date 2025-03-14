@@ -906,7 +906,7 @@ namespace AnimeImages.Forms
 			rjButton37.TextColor = Color.White;
 			toolTip1.SetToolTip(rjButton37, resources.GetString("rjButton37.ToolTip"));
 			rjButton37.UseVisualStyleBackColor = false;
-			rjButton37.Click += AllCatchedImages_Click;
+			rjButton37.Click += AllRetrievedImages_Click;
 			// 
 			// rjButton40
 			// 

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -832,7 +832,7 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="rjButton37.Text" xml:space="preserve">
-    <value>Catched pictures</value>
+    <value>Image history</value>
   </data>
   <data name="&gt;&gt;rjButton21.Parent" xml:space="preserve">
     <value>$this</value>

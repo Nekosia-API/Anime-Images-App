@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -152,7 +152,7 @@
   <data name="MainWindow_FetchImageButton_Click_Failed" xml:space="preserve">
       <value>Failed</value>
   </data>
-  <data name="MainWindow_AllCatchedImages_Click_Information" xml:space="preserve">
+  <data name="MainWindow_AllRetrievedImages_Click_Information" xml:space="preserve">
       <value>Information</value>
   </data>
   <data name="Failed" xml:space="preserve">
@@ -164,13 +164,13 @@
   <data name="Error" xml:space="preserve">
       <value>Error</value>
   </data>
-  <data name="MainWindow_AllCatchedImages_Click_No_images_found_in_the_database_" xml:space="preserve">
+  <data name="MainWindow_AllRetrievedImages_Click_No_images_found_in_the_database_" xml:space="preserve">
       <value>No images found in the database.</value>
   </data>
   <data name="MainWindow_FetchImageButton_Click_Missing_tag__please_report_this_issue_" xml:space="preserve">
       <value>Missing tag, please report this issue.</value>
   </data>
-  <data name="MainWindow_AllCatchedImages_Click_The_file_image_list_html_was_not_found_" xml:space="preserve">
+  <data name="MainWindow_AllRetrievedImages_Click_The_file_image_list_html_was_not_found_" xml:space="preserve">
       <value>The file image-list.html was not found.</value>
   </data>
   <data name="MainWindow_FetchImage_View_on_Nekosia_Booru___0__" xml:space="preserve">
