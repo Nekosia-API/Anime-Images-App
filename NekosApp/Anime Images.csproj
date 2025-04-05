@@ -22,7 +22,7 @@
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
     <StartupObject>AnimeImages.Program</StartupObject>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <Version>1.1.1.0</Version>
+    <Version>1.1.2.0</Version>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <PackageId>Random Anime Images</PackageId>
   </PropertyGroup>
