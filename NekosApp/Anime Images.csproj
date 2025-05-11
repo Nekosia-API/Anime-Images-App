@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NeutralLanguage>en</NeutralLanguage>
     <PackageProjectUrl>https://nekosia.cat</PackageProjectUrl>
-    <Copyright>© 2025 Nekosia. All rights reserved.</Copyright>
+    <Copyright>© 2024-2025 Nekosia. All rights reserved.</Copyright>
     <Company>Nekosia API</Company>
     <Authors>Nekosia</Authors>
     <Title>$(AssemblyName)</Title>
@@ -23,6 +23,10 @@
     <RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+  </ItemGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DebugType>none</DebugType>
   </PropertyGroup>
@@ -30,13 +34,6 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <DebugType>none</DebugType>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Remove=".gitignore" />
-    <None Remove="app.manifest" />
-    <None Remove="Nekosia API App.sln.DotSettings" />
-    <EditorConfigFiles Remove=".editorconfig" />
-  </ItemGroup>
 
   <ItemGroup>
     <Content Include="assets\cat-icon.ico">
