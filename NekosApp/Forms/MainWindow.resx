@@ -451,7 +451,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 732</value>
+    <value>1300, 737</value>
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>47, 17</value>
@@ -484,7 +484,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 754</value>
+    <value>1300, 758</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>67, 17</value>
@@ -550,7 +550,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 798</value>
+    <value>1300, 800</value>
   </data>
   <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
     <value>51, 17</value>
@@ -583,7 +583,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="label8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 820</value>
+    <value>1300, 821</value>
   </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 17</value>
@@ -613,7 +613,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="sourceLinkLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1379, 798</value>
+    <value>1379, 800</value>
   </data>
   <data name="sourceLinkLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>374, 20</value>
@@ -643,7 +643,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="booruLinkLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1379, 820</value>
+    <value>1379, 821</value>
   </data>
   <data name="booruLinkLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>374, 20</value>
@@ -703,7 +703,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="characterNameLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1379, 754</value>
+    <value>1379, 758</value>
   </data>
   <data name="characterNameLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>374, 20</value>
@@ -733,7 +733,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="animeTitleLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1378, 732</value>
+    <value>1378, 737</value>
   </data>
   <data name="animeTitleLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>374, 20</value>
@@ -766,7 +766,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="categoryLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1379, 776</value>
+    <value>1379, 779</value>
   </data>
   <data name="categoryLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>374, 20</value>
@@ -799,7 +799,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 776</value>
+    <value>1300, 779</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
     <value>64, 17</value>
@@ -1888,7 +1888,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="rjButton40.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1300, 700</value>
+    <value>1300, 702</value>
   </data>
   <data name="rjButton40.Size" type="System.Drawing.Size, System.Drawing">
     <value>138, 25</value>
@@ -1921,7 +1921,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="rjButton41.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1617, 700</value>
+    <value>1617, 702</value>
   </data>
   <data name="rjButton41.Size" type="System.Drawing.Size, System.Drawing">
     <value>138, 25</value>
@@ -1954,7 +1954,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="rjButton38.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1466, 700</value>
+    <value>1466, 702</value>
   </data>
   <data name="rjButton38.Size" type="System.Drawing.Size, System.Drawing">
     <value>122, 25</value>
