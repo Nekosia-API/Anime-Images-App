@@ -86,18 +86,19 @@ public sealed class RjButton : Button
 	protected override void OnPaint(PaintEventArgs e)
 	{
 		base.OnPaint(e);
-		if (DesignMode) return;
+		if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
 		Rectangle rectSurface = ClientRectangle;
 		Rectangle rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
 		int smoothSize = _borderSize > 0 ? _borderSize : 2;
+		int adjustedRadius = Math.Max(0, _borderRadius - _borderSize);
 
 		e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		if (_borderRadius > 2)
 		{
 			using GraphicsPath pathSurface = GetFigurePath(rectSurface, _borderRadius);
-			using GraphicsPath pathBorder = GetFigurePath(rectBorder, _borderRadius - _borderSize);
+			using GraphicsPath pathBorder = GetFigurePath(rectBorder, adjustedRadius);
 			using Pen penSurface = new(Parent?.BackColor ?? Color.Transparent, smoothSize);
 			using Pen penBorder = new(_borderColor, _borderSize);
 
@@ -120,12 +121,13 @@ public sealed class RjButton : Button
 	protected override void OnHandleCreated(EventArgs e)
 	{
 		base.OnHandleCreated(e);
-		if (Parent != null) Parent.BackColorChanged += (_, _) => Invalidate();
+		if (Parent != null)
+			Parent.BackColorChanged += (_, _) => Invalidate();
 	}
 
 	private void Button_Resize(object? sender, EventArgs e)
 	{
-		if (_borderRadius > Height) _borderRadius = Height;
+		_borderRadius = Math.Min(_borderRadius, Height);
 	}
 }
 

@@ -125,7 +125,7 @@
   <data name="Utils_HexToRgba_ArgumentException" xml:space="preserve">
       <value>Invalid hex format. Expected format is: #RRGGBB</value>
   </data>
-  <data name="MainWindow_InitializeWebView_Failed_to_initialize_WebView2___0_" xml:space="preserve">
+  <data name="MainWindow_InitializeWebView_Failed_to_initialize_WebView2_" xml:space="preserve">
       <value>Failed to initialize WebView2: {0}</value>
   </data>
   <data name="MainWindow_InitializeWebView_Initialization_Error" xml:space="preserve">
@@ -143,17 +143,11 @@
   <data name="MainWindow_FetchImage_No_image_data_received_from_the_API_" xml:space="preserve">
       <value>No image data received from the API.</value>
   </data>
-  <data name="MainWindow_FetchImage_Error_fetching_image___0_" xml:space="preserve">
+  <data name="MainWindow_FetchImage_Error_fetching_image_" xml:space="preserve">
       <value>Error fetching image: {0}</value>
   </data>
-  <data name="MainWindow_FetchImage_Unexpected_error___0_" xml:space="preserve">
+  <data name="MainWindow_FetchImage_Unexpected_error_" xml:space="preserve">
       <value>Unexpected error: {0}</value>
-  </data>
-  <data name="MainWindow_FetchImageButton_Click_Failed" xml:space="preserve">
-      <value>Failed</value>
-  </data>
-  <data name="MainWindow_AllRetrievedImages_Click_Information" xml:space="preserve">
-      <value>Information</value>
   </data>
   <data name="Failed" xml:space="preserve">
       <value>Failed</value>

@@ -33,57 +33,50 @@ internal partial class MainWindow : Form
 		HistoryDatabase.Initialize();
 		Settings.SetDefaultSettings();
 
-		InitializeWebView();
-		Text += $@" v{Program.AppFileVersion}";
+		_ = InitializeWebView(webView21);
+		_ = FetchImage("catgirl", null);
+
+		Text += $" v{Program.AppFileVersion}";
 	}
 
 	private static string GenerateUrl(string? type)
 	{
-		(int sessionType, bool compressedImages) = Settings.ReadConfigSettings();
-
-		string? queryParameters = sessionType switch
+		var (sessionType, compressedImages) = Settings.ReadConfigSettings();
+		string? query = sessionType switch
 		{
 			1 => $"session=id&id={Sessions._sessionId}",
 			2 => "session=ip",
 			_ => null
 		};
-
-		string baseUrl = $"https://api.nekosia.cat/api/v1/images/{type}";
-		if (!string.IsNullOrEmpty(queryParameters)) baseUrl += $"?{queryParameters}";
-		if (compressedImages) baseUrl += (queryParameters == null ? "?" : "&") + "compressed=true";
-
-		return baseUrl;
+		string url = $"https://api.nekosia.cat/api/v1/images/{type}";
+		if (!string.IsNullOrEmpty(query)) url += $"?{query}";
+		if (compressedImages) url += (query is null ? "?" : "&") + "compressed=true";
+		return url;
 	}
 
-	private async void InitializeWebView()
+	private async Task InitializeWebView(WebView2 webView)
 	{
 		try
 		{
-			await webView21.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, Program.AppData, new CoreWebView2EnvironmentOptions()));
-			webView21.CoreWebView2.Settings.UserAgent += $" AnimeImages/{Program.AppFileVersion}";
+			await webView.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, Program.AppData, new CoreWebView2EnvironmentOptions()));
+			CoreWebView2Settings? settings = webView.CoreWebView2.Settings;
+			settings.UserAgent += $" AnimeImages/{Program.AppFileVersion}";
+			settings.AreDevToolsEnabled = false;
+			settings.IsStatusBarEnabled = false;
+			settings.AreHostObjectsAllowed = false;
+			settings.IsPasswordAutosaveEnabled = false;
 			webView21.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
-			await FetchImage("catgirl", null);
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_InitializeWebView_Failed_to_initialize_WebView2___0_, ex.Message), Resources.MainWindow_InitializeWebView_Initialization_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_InitializeWebView_Failed_to_initialize_WebView2_, ex.Message), Resources.MainWindow_InitializeWebView_Initialization_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
 	private void InitializeFullScreenWebView()
 	{
-		_fullScreenPanel = new Panel
-		{
-			Dock = DockStyle.Fill,
-			BackColor = Color.Black,
-			Visible = false
-		};
-
-		_fullScreenWebView = new WebView2
-		{
-			Dock = DockStyle.Fill
-		};
-
+		_fullScreenPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black, Visible = false };
+		_fullScreenWebView = new WebView2 { Dock = DockStyle.Fill };
 		_closeFullScreenButton = new Button
 		{
 			Text = "╳",
@@ -97,38 +90,43 @@ internal partial class MainWindow : Form
 		};
 		_closeFullScreenButton.FlatAppearance.BorderSize = 0;
 		_closeFullScreenButton.Click += (_, _) => _fullScreenPanel.Visible = false;
-
 		_fullScreenPanel.Controls.Add(_fullScreenWebView);
 		_fullScreenPanel.Controls.Add(_closeFullScreenButton);
 		Controls.Add(_fullScreenPanel);
-
-		_fullScreenPanel.Resize += (_, _) =>
-			_closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
-
+		_fullScreenPanel.Resize += (_, _) => _closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
 		_closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
 		_closeFullScreenButton.BringToFront();
 	}
 
 	private static void RemoveLinkClickedEventHandler(LinkLabel label)
 	{
-		if (!LinkClickedHandlers.TryGetValue(label, out LinkLabelLinkClickedEventHandler? existingHandler)) return;
-		label.LinkClicked -= existingHandler;
+		if (!LinkClickedHandlers.TryGetValue(label, out LinkLabelLinkClickedEventHandler? handler)) return;
+		label.LinkClicked -= handler;
 		LinkClickedHandlers.Remove(label);
 	}
 
-	private static Color LightenColor(Color col, double factor)
+	private static Color LightenColor(Color color, double factor)
 	{
 		return Color.FromArgb(
-			(int)(col.R + (255 - col.R) * factor),
-			(int)(col.G + (255 - col.G) * factor),
-			(int)(col.B + (255 - col.B) * factor));
+			color.A,
+			color.R + (int)((255 - color.R) * factor),
+			color.G + (int)((255 - color.G) * factor),
+			color.B + (int)((255 - color.B) * factor));
+	}
+
+	private static void UpdateLinkHandler(LinkLabel label, Action action)
+	{
+		RemoveLinkClickedEventHandler(label);
+		LinkLabelLinkClickedEventHandler handler = (_, _) => action();
+		label.LinkClicked += handler;
+		LinkClickedHandlers[label] = handler;
 	}
 
 	private async Task FetchImage(string? type, object? sender)
 	{
-		if (sender is Button button)
+		if (sender is Button btn1)
 		{
-			button.Enabled = false;
+			btn1.Enabled = false;
 			Cursor = Cursors.AppStarting;
 		}
 
@@ -136,7 +134,6 @@ internal partial class MainWindow : Form
 		{
 			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync(GenerateUrl(type));
 			response.EnsureSuccessStatusCode();
-
 			string json = await response.Content.ReadAsStringAsync();
 			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 
@@ -149,14 +146,14 @@ internal partial class MainWindow : Form
 			_currentImageUrl = res.Image.Original.Url;
 			webView21.Source = new Uri(_currentImageUrl);
 
-			ToolTip toolTip = new();
+			ToolTip tooltip = new();
 			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
 			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
 
-			foreach (RjButton btn in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
+			foreach (RjButton btnRj in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
 			{
-				btn.BackgroundColor = mainColor;
-				btn.ForeColor = textColor;
+				btnRj.BackgroundColor = mainColor;
+				btnRj.ForeColor = textColor;
 			}
 
 			Color labelColor = LightenColor(mainColor, 0.85);
@@ -166,29 +163,23 @@ internal partial class MainWindow : Form
 			characterNameLabel.Text = res.Anime?.Character ?? "Unknown";
 			categoryLabel.Text = res.Category?.ToUpper() ?? "Unknown";
 
-			string tagsStr = res.Tags is { Length: > 0 } ? string.Join(", ", res.Tags) : "No tags";
-			tagsLabel.Text = tagsStr;
-			toolTip.SetToolTip(tagsLabel, tagsStr);
+			tagsLabel.Text = res.Tags?.Length > 0 ? string.Join(", ", res.Tags) : "No tags";
+			tooltip.SetToolTip(tagsLabel, tagsLabel.Text);
 
 			copyrightLabel.Text = res.Attribution?.Copyright ?? "Missing data";
 			toolTip1.SetToolTip(copyrightLabel, res.Id);
 			copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
 
-			// Source link
-			string? sourceUrl = res.Source?.Url;
-			sourceLinkLabel.Text = sourceUrl?.Replace("http://", "").Replace("https://", "") ?? "N/A";
-			toolTip.SetToolTip(sourceLinkLabel, sourceUrl);
-			UpdateLinkHandler(sourceLinkLabel, () => webView21.Source = new Uri(sourceUrl!));
+			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", tooltip, () => webView21.Source = new Uri(res.Source!.Url!));
 
-			// Booru link
 			string booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
 			booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
-			toolTip.SetToolTip(booruLinkLabel, booruUrl);
+			tooltip.SetToolTip(booruLinkLabel, booruUrl);
 
 			UpdateLinkHandler(booruLinkLabel, async void () =>
 			{
 				if (_fullScreenWebView.CoreWebView2 == null)
-					await _fullScreenWebView.EnsureCoreWebView2Async();
+					await InitializeWebView(_fullScreenWebView);
 
 				_fullScreenWebView.Source = new Uri(booruUrl);
 				_fullScreenPanel.BringToFront();
@@ -199,29 +190,28 @@ internal partial class MainWindow : Form
 		}
 		catch (HttpRequestException ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image___0_, ex.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image_, ex.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error___0_, ex.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error_, ex.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
 		{
-			if (sender is Button btn)
+			if (sender is Button btn2)
 			{
 				Cursor = Cursors.Default;
-				btn.Enabled = true;
+				btn2.Enabled = true;
 			}
 		}
 	}
 
-	private static void UpdateLinkHandler(LinkLabel label, Action action)
+	private static void SetLinkWithTooltip(LinkLabel label, string? url, string fallback, ToolTip tooltip, Action onClick)
 	{
-		RemoveLinkClickedEventHandler(label);
-		label.LinkClicked += (_, _) => action();
-		LinkClickedHandlers[label] = (_, _) => action();
+		label.Text = string.IsNullOrEmpty(url) ? fallback : url.Replace("http://", "").Replace("https://", "");
+		tooltip.SetToolTip(label, url);
+		UpdateLinkHandler(label, onClick);
 	}
-
 
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
 	{
@@ -238,7 +228,6 @@ internal partial class MainWindow : Form
 	private void AllRetrievedImages_Click(object sender, EventArgs e)
 	{
 		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
-
 		if (imageIds.Count == 0)
 		{
 			MessageBox.Show(Resources.MainWindow_AllRetrievedImages_Click_No_images_found_in_the_database_, Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -252,19 +241,16 @@ internal partial class MainWindow : Form
 		}
 
 		string htmlContent = File.ReadAllText(HtmlFilePath);
-		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = [];
-		sortedImages.AddRange(imageIds.OrderByDescending(image => image.FetchDate));
-		string imageHtml = sortedImages.Aggregate(string.Empty, (current, image) =>
+		IOrderedEnumerable<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = imageIds.OrderByDescending(image => image.FetchDate);
+		string imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
 		{
-			string backgroundGradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
-			string formattedDate = image.FetchDate.ToString(CultureInfo.CurrentCulture);
-			return current +
-			       $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {backgroundGradient};'>" +
-			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{formattedDate}'>" +
+			string gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
+			string date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
+			return $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {gradient};'>" +
+			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
 			       "<div class='image-footer'>" +
-			       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div>" +
-			       "</div>";
-		});
+			       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div></div>";
+		}));
 
 		htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
 		File.WriteAllText(TempHtmlFilePath, htmlContent);
@@ -277,22 +263,21 @@ internal partial class MainWindow : Form
 		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
 
 		string currentUrl = webView21.Source.ToString();
-		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
 		if (_history.Any(h => h.Url == currentUrl)) return;
-
 		string? title = webView21.CoreWebView2.DocumentTitle;
+		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
 		_history.Add((currentUrl, title, DateTime.Now));
 		HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
 	}
 
 	private void WebViewBack_Click(object sender, EventArgs e)
 	{
-		if (webView21.CoreWebView2.CanGoBack) webView21.CoreWebView2.GoBack();
+		webView21.CoreWebView2.GoBack();
 	}
 
 	private void WebViewForward_Click(object sender, EventArgs e)
 	{
-		if (webView21.CoreWebView2.CanGoForward) webView21.CoreWebView2.GoForward();
+		webView21.CoreWebView2.GoForward();
 	}
 
 	private void WebViewReloadPage_Click(object sender, EventArgs e)
