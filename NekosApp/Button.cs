@@ -3,13 +3,15 @@ using System.Drawing.Drawing2D;
 
 namespace AnimeImages;
 
-internal sealed class RjButton : Button
+[DesignerCategory("Code")]
+[ToolboxItem(true)]
+public sealed class RjButton : Button
 {
 	private Color _borderColor = Color.PaleVioletRed;
 	private int _borderRadius;
 	private int _borderSize;
 
-	internal RjButton()
+	public RjButton()
 	{
 		FlatStyle = FlatStyle.Flat;
 		FlatAppearance.BorderSize = 0;
@@ -19,8 +21,8 @@ internal sealed class RjButton : Button
 		Resize += Button_Resize;
 	}
 
-	[Category("RJ Code Advance")]
-	internal int BorderSize
+	[Category("RJ Button")]
+	public int BorderSize
 	{
 		get => _borderSize;
 		set
@@ -30,8 +32,8 @@ internal sealed class RjButton : Button
 		}
 	}
 
-	[Category("RJ Code Advance")]
-	internal int BorderRadius
+	[Category("RJ Button")]
+	public int BorderRadius
 	{
 		get => _borderRadius;
 		set
@@ -41,8 +43,8 @@ internal sealed class RjButton : Button
 		}
 	}
 
-	[Category("RJ Code Advance")]
-	internal Color BorderColor
+	[Category("RJ Button")]
+	public Color BorderColor
 	{
 		get => _borderColor;
 		set
@@ -52,15 +54,15 @@ internal sealed class RjButton : Button
 		}
 	}
 
-	[Category("RJ Code Advance")]
-	internal Color BackgroundColor
+	[Category("RJ Button")]
+	public Color BackgroundColor
 	{
 		get => BackColor;
 		set => BackColor = value;
 	}
 
-	[Category("RJ Code Advance")]
-	internal Color TextColor
+	[Category("RJ Button")]
+	public Color TextColor
 	{
 		get => ForeColor;
 		set => ForeColor = value;
@@ -69,7 +71,7 @@ internal sealed class RjButton : Button
 	private static GraphicsPath GetFigurePath(Rectangle rect, int radius)
 	{
 		GraphicsPath path = new();
-		float curveSize = radius * 2F;
+		float curveSize = radius * 2f;
 
 		path.StartFigure();
 		path.AddArc(rect.X, rect.Y, curveSize, curveSize, 180, 90);
@@ -77,31 +79,32 @@ internal sealed class RjButton : Button
 		path.AddArc(rect.Right - curveSize, rect.Bottom - curveSize, curveSize, curveSize, 0, 90);
 		path.AddArc(rect.X, rect.Bottom - curveSize, curveSize, curveSize, 90, 90);
 		path.CloseFigure();
+
 		return path;
 	}
 
-	protected override void OnPaint(PaintEventArgs pevent)
+	protected override void OnPaint(PaintEventArgs e)
 	{
-		base.OnPaint(pevent);
+		base.OnPaint(e);
+		if (DesignMode) return;
 
 		Rectangle rectSurface = ClientRectangle;
 		Rectangle rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
-		int smoothSize = 2;
-		if (_borderSize > 0)
-			smoothSize = _borderSize;
+		int smoothSize = _borderSize > 0 ? _borderSize : 2;
+
+		e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		if (_borderRadius > 2)
 		{
 			using GraphicsPath pathSurface = GetFigurePath(rectSurface, _borderRadius);
 			using GraphicsPath pathBorder = GetFigurePath(rectBorder, _borderRadius - _borderSize);
-			using Pen penSurface = new(Parent!.BackColor, smoothSize);
+			using Pen penSurface = new(Parent?.BackColor ?? Color.Transparent, smoothSize);
 			using Pen penBorder = new(_borderColor, _borderSize);
-			pevent.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-			Region = new Region(pathSurface);
-			pevent.Graphics.DrawPath(penSurface, pathSurface);
 
+			Region = new Region(pathSurface);
+			e.Graphics.DrawPath(penSurface, pathSurface);
 			if (_borderSize >= 1)
-				pevent.Graphics.DrawPath(penBorder, pathBorder);
+				e.Graphics.DrawPath(penBorder, pathBorder);
 		}
 		else
 		{
@@ -110,19 +113,14 @@ internal sealed class RjButton : Button
 
 			using Pen penBorder = new(_borderColor, _borderSize);
 			penBorder.Alignment = PenAlignment.Inset;
-			pevent.Graphics.DrawRectangle(penBorder, 0, 0, Width - 1, Height - 1);
+			e.Graphics.DrawRectangle(penBorder, 0, 0, Width - 1, Height - 1);
 		}
 	}
 
 	protected override void OnHandleCreated(EventArgs e)
 	{
 		base.OnHandleCreated(e);
-		Parent!.BackColorChanged += Container_BackColorChanged;
-	}
-
-	private void Container_BackColorChanged(object? sender, EventArgs e)
-	{
-		Invalidate();
+		if (Parent != null) Parent.BackColorChanged += (_, _) => Invalidate();
 	}
 
 	private void Button_Resize(object? sender, EventArgs e)

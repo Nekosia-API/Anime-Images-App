@@ -1000,6 +1000,7 @@ namespace AnimeImages.Forms
 			Controls.Add(webView21);
 			DoubleBuffered = true;
 			Name = "MainWindow";
+			WindowState = FormWindowState.Maximized;
 			Load += MainWindow_Load;
 			((System.ComponentModel.ISupportInitialize)webView21).EndInit();
 			ResumeLayout(false);
