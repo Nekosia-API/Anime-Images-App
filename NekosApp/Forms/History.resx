@@ -148,7 +148,7 @@
     <value>Title</value>
   </data>
   <data name="title.Width" type="System.Int32, mscorlib">
-    <value>520</value>
+    <value>506</value>
   </data>
   <data name="listView1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
