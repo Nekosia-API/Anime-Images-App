@@ -3,6 +3,7 @@ using AnimeImages.Database;
 using AnimeImages.Properties;
 using AnimeImages.Scripts;
 using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
 using Newtonsoft.Json;
 
 namespace AnimeImages.Forms;
@@ -15,11 +16,14 @@ internal partial class MainWindow : Form
 	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
+	private Button _closeFullScreenButton = null!;
+	private Panel _fullScreenPanel = null!;
+	private WebView2 _fullScreenWebView = null!;
 
 	internal MainWindow()
 	{
 		InitializeComponent();
-		WindowState = FormWindowState.Maximized;
+		InitializeFullScreenWebView();
 	}
 
 	private void MainWindow_Load(object? sender, EventArgs e)
@@ -66,6 +70,45 @@ internal partial class MainWindow : Form
 		}
 	}
 
+	private void InitializeFullScreenWebView()
+	{
+		_fullScreenPanel = new Panel
+		{
+			Dock = DockStyle.Fill,
+			BackColor = Color.Black,
+			Visible = false
+		};
+
+		_fullScreenWebView = new WebView2
+		{
+			Dock = DockStyle.Fill
+		};
+
+		_closeFullScreenButton = new Button
+		{
+			Text = "╳",
+			ForeColor = Color.Black,
+			BackColor = Color.White,
+			FlatStyle = FlatStyle.Flat,
+			Size = new Size(32, 32),
+			Font = new Font("Segoe UI", 8F),
+			TabStop = false,
+			Cursor = Cursors.Hand
+		};
+		_closeFullScreenButton.FlatAppearance.BorderSize = 0;
+		_closeFullScreenButton.Click += (_, _) => _fullScreenPanel.Visible = false;
+
+		_fullScreenPanel.Controls.Add(_fullScreenWebView);
+		_fullScreenPanel.Controls.Add(_closeFullScreenButton);
+		Controls.Add(_fullScreenPanel);
+
+		_fullScreenPanel.Resize += (_, _) =>
+			_closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
+
+		_closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
+		_closeFullScreenButton.BringToFront();
+	}
+
 	private static void RemoveLinkClickedEventHandler(LinkLabel label)
 	{
 		if (!LinkClickedHandlers.TryGetValue(label, out LinkLabelLinkClickedEventHandler? existingHandler)) return;
@@ -94,72 +137,73 @@ internal partial class MainWindow : Form
 			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync(GenerateUrl(type));
 			response.EnsureSuccessStatusCode();
 
-			string responseBody = await response.Content.ReadAsStringAsync();
-			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(responseBody);
+			string json = await response.Content.ReadAsStringAsync();
+			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 
-			if (res?.Image?.Original?.Url != null && res is { Id: not null, Colors.Palette: not null })
-			{
-				_currentImageUrl = res.Image.Original.Url;
-				webView21.Source = new Uri(_currentImageUrl);
-
-				ToolTip toolTip = new();
-				Color color = ColorTranslator.FromHtml(res.Colors?.Main!);
-				Color textColor = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B > 128 ? Color.Black : Color.White;
-
-				foreach (RjButton btn in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
-				{
-					btn.BackgroundColor = color;
-					btn.ForeColor = textColor;
-				}
-
-				Color labelColor = LightenColor(color, 0.85);
-				label1.ForeColor = labelColor;
-				label2.ForeColor = labelColor;
-				label4.ForeColor = labelColor;
-
-				animeTitleLabel.Text = res.Anime?.Title ?? "Unknown";
-				characterNameLabel.Text = res.Anime?.Character ?? "Unknown";
-				categoryLabel.Text = res.Category?.ToUpper() ?? "Unknown";
-				string tagsStr = res.Tags != null ? string.Join(", ", res.Tags) : "No tags";
-				tagsLabel.Text = tagsStr;
-				toolTip.SetToolTip(tagsLabel, tagsStr);
-
-				copyrightLabel.Text = res.Attribution?.Copyright ?? "Missing data";
-				toolTip1.SetToolTip(copyrightLabel, res.Id);
-				RemoveLinkClickedEventHandler(booruLinkLabel);
-
-				copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
-
-				string? sourceUrlStr = res.Source?.Url?.Replace("http://", "").Replace("https://", "");
-				sourceLinkLabel.Text = sourceUrlStr;
-				toolTip.SetToolTip(sourceLinkLabel, sourceUrlStr);
-
-				RemoveLinkClickedEventHandler(sourceLinkLabel);
-				sourceLinkLabel.LinkClicked += (_, _) => webView21.Source = new Uri(res.Source?.Url!);
-				LinkClickedHandlers[sourceLinkLabel] = (_, _) => webView21.Source = new Uri(res.Source?.Url!);
-
-				string booruUrl = $@"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-				booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
-				toolTip.SetToolTip(booruLinkLabel, booruUrl);
-
-				RemoveLinkClickedEventHandler(booruLinkLabel);
-				booruLinkLabel.LinkClicked += (_, _) => webView21.Source = new Uri(booruUrl);
-				LinkClickedHandlers[booruLinkLabel] = (_, _) => webView21.Source = new Uri(booruUrl);
-
-				IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors?.Main!, res.Colors?.Palette!);
-			}
-			else
+			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null)
 			{
 				MessageBox.Show(Resources.MainWindow_FetchImage_No_image_data_received_from_the_API_, Resources.MainWindow_FetchImage_Image_Fetch_Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
 			}
+
+			_currentImageUrl = res.Image.Original.Url;
+			webView21.Source = new Uri(_currentImageUrl);
+
+			ToolTip toolTip = new();
+			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
+			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
+
+			foreach (RjButton btn in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
+			{
+				btn.BackgroundColor = mainColor;
+				btn.ForeColor = textColor;
+			}
+
+			Color labelColor = LightenColor(mainColor, 0.85);
+			label1.ForeColor = label2.ForeColor = label4.ForeColor = labelColor;
+
+			animeTitleLabel.Text = res.Anime?.Title ?? "Unknown";
+			characterNameLabel.Text = res.Anime?.Character ?? "Unknown";
+			categoryLabel.Text = res.Category?.ToUpper() ?? "Unknown";
+
+			string tagsStr = res.Tags is { Length: > 0 } ? string.Join(", ", res.Tags) : "No tags";
+			tagsLabel.Text = tagsStr;
+			toolTip.SetToolTip(tagsLabel, tagsStr);
+
+			copyrightLabel.Text = res.Attribution?.Copyright ?? "Missing data";
+			toolTip1.SetToolTip(copyrightLabel, res.Id);
+			copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
+
+			// Source link
+			string? sourceUrl = res.Source?.Url;
+			sourceLinkLabel.Text = sourceUrl?.Replace("http://", "").Replace("https://", "") ?? "N/A";
+			toolTip.SetToolTip(sourceLinkLabel, sourceUrl);
+			UpdateLinkHandler(sourceLinkLabel, () => webView21.Source = new Uri(sourceUrl!));
+
+			// Booru link
+			string booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
+			booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
+			toolTip.SetToolTip(booruLinkLabel, booruUrl);
+
+			UpdateLinkHandler(booruLinkLabel, async void () =>
+			{
+				if (_fullScreenWebView.CoreWebView2 == null)
+					await _fullScreenWebView.EnsureCoreWebView2Async();
+
+				_fullScreenWebView.Source = new Uri(booruUrl);
+				_fullScreenPanel.BringToFront();
+				_fullScreenPanel.Visible = true;
+			});
+
+			IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors.Main!, res.Colors.Palette);
 		}
-		catch (HttpRequestException e)
+		catch (HttpRequestException ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image___0_, e.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image___0_, ex.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
-		catch (Exception e)
+		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error___0_, e.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error___0_, ex.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
 		{
@@ -170,6 +214,14 @@ internal partial class MainWindow : Form
 			}
 		}
 	}
+
+	private static void UpdateLinkHandler(LinkLabel label, Action action)
+	{
+		RemoveLinkClickedEventHandler(label);
+		label.LinkClicked += (_, _) => action();
+		LinkClickedHandlers[label] = (_, _) => action();
+	}
+
 
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
 	{
