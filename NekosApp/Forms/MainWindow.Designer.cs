@@ -95,14 +95,13 @@ namespace AnimeImages.Forms
 			// 
 			// webView21
 			// 
-			resources.ApplyResources(webView21, "webView21");
 			webView21.AllowExternalDrop = true;
+			resources.ApplyResources(webView21, "webView21");
 			webView21.BackColor = Color.FromArgb(17, 17, 17);
 			webView21.CreationProperties = null;
 			webView21.DefaultBackgroundColor = Color.White;
 			webView21.ForeColor = Color.White;
 			webView21.Name = "webView21";
-			toolTip1.SetToolTip(webView21, resources.GetString("webView21.ToolTip"));
 			webView21.ZoomFactor = 1D;
 			// 
 			// rjButton1
@@ -119,7 +118,6 @@ namespace AnimeImages.Forms
 			rjButton1.Name = "rjButton1";
 			rjButton1.Tag = "catgirl";
 			rjButton1.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton1, resources.GetString("rjButton1.ToolTip"));
 			rjButton1.UseVisualStyleBackColor = false;
 			rjButton1.Click += FetchImageButton_Click;
 			// 
@@ -137,7 +135,6 @@ namespace AnimeImages.Forms
 			rjButton2.Name = "rjButton2";
 			rjButton2.Tag = "foxgirl";
 			rjButton2.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton2, resources.GetString("rjButton2.ToolTip"));
 			rjButton2.UseVisualStyleBackColor = false;
 			rjButton2.Click += FetchImageButton_Click;
 			// 
@@ -155,7 +152,6 @@ namespace AnimeImages.Forms
 			rjButton3.Name = "rjButton3";
 			rjButton3.Tag = "wolf-girl";
 			rjButton3.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton3, resources.GetString("rjButton3.ToolTip"));
 			rjButton3.UseVisualStyleBackColor = false;
 			rjButton3.Click += FetchImageButton_Click;
 			// 
@@ -173,7 +169,6 @@ namespace AnimeImages.Forms
 			rjButton4.Name = "rjButton4";
 			rjButton4.Tag = "animal-ears";
 			rjButton4.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton4, resources.GetString("rjButton4.ToolTip"));
 			rjButton4.UseVisualStyleBackColor = false;
 			rjButton4.Click += FetchImageButton_Click;
 			// 
@@ -183,7 +178,6 @@ namespace AnimeImages.Forms
 			label1.BackColor = Color.Transparent;
 			label1.ForeColor = Color.White;
 			label1.Name = "label1";
-			toolTip1.SetToolTip(label1, resources.GetString("label1.ToolTip"));
 			// 
 			// label2
 			// 
@@ -191,7 +185,6 @@ namespace AnimeImages.Forms
 			label2.BackColor = Color.Transparent;
 			label2.ForeColor = Color.White;
 			label2.Name = "label2";
-			toolTip1.SetToolTip(label2, resources.GetString("label2.ToolTip"));
 			// 
 			// rjButton5
 			// 
@@ -207,7 +200,6 @@ namespace AnimeImages.Forms
 			rjButton5.Name = "rjButton5";
 			rjButton5.Tag = "tail";
 			rjButton5.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton5, resources.GetString("rjButton5.ToolTip"));
 			rjButton5.UseVisualStyleBackColor = false;
 			rjButton5.Click += FetchImageButton_Click;
 			// 
@@ -225,7 +217,6 @@ namespace AnimeImages.Forms
 			rjButton6.Name = "rjButton6";
 			rjButton6.Tag = "tail-with-ribbon";
 			rjButton6.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton6, resources.GetString("rjButton6.ToolTip"));
 			rjButton6.UseVisualStyleBackColor = false;
 			rjButton6.Click += FetchImageButton_Click;
 			// 
@@ -243,7 +234,6 @@ namespace AnimeImages.Forms
 			rjButton7.Name = "rjButton7";
 			rjButton7.Tag = "tail-from-under-skirt";
 			rjButton7.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton7, resources.GetString("rjButton7.ToolTip"));
 			rjButton7.UseVisualStyleBackColor = false;
 			rjButton7.Click += FetchImageButton_Click;
 			// 
@@ -253,7 +243,6 @@ namespace AnimeImages.Forms
 			label3.BackColor = Color.Transparent;
 			label3.ForeColor = Color.White;
 			label3.Name = "label3";
-			toolTip1.SetToolTip(label3, resources.GetString("label3.ToolTip"));
 			// 
 			// label5
 			// 
@@ -261,7 +250,6 @@ namespace AnimeImages.Forms
 			label5.BackColor = Color.Transparent;
 			label5.ForeColor = Color.White;
 			label5.Name = "label5";
-			toolTip1.SetToolTip(label5, resources.GetString("label5.ToolTip"));
 			// 
 			// label7
 			// 
@@ -269,7 +257,6 @@ namespace AnimeImages.Forms
 			label7.BackColor = Color.Transparent;
 			label7.ForeColor = Color.White;
 			label7.Name = "label7";
-			toolTip1.SetToolTip(label7, resources.GetString("label7.ToolTip"));
 			// 
 			// label9
 			// 
@@ -277,7 +264,6 @@ namespace AnimeImages.Forms
 			label9.BackColor = Color.Transparent;
 			label9.ForeColor = Color.White;
 			label9.Name = "label9";
-			toolTip1.SetToolTip(label9, resources.GetString("label9.ToolTip"));
 			// 
 			// label8
 			// 
@@ -285,12 +271,11 @@ namespace AnimeImages.Forms
 			label8.BackColor = Color.Transparent;
 			label8.ForeColor = Color.White;
 			label8.Name = "label8";
-			toolTip1.SetToolTip(label8, resources.GetString("label8.ToolTip"));
 			// 
 			// sourceLinkLabel
 			// 
-			resources.ApplyResources(sourceLinkLabel, "sourceLinkLabel");
 			sourceLinkLabel.ActiveLinkColor = Color.DeepSkyBlue;
+			resources.ApplyResources(sourceLinkLabel, "sourceLinkLabel");
 			sourceLinkLabel.BackColor = Color.Transparent;
 			sourceLinkLabel.DisabledLinkColor = Color.FromArgb(64, 64, 64);
 			sourceLinkLabel.ForeColor = Color.DodgerBlue;
@@ -298,12 +283,11 @@ namespace AnimeImages.Forms
 			sourceLinkLabel.LinkColor = Color.DodgerBlue;
 			sourceLinkLabel.Name = "sourceLinkLabel";
 			sourceLinkLabel.TabStop = true;
-			toolTip1.SetToolTip(sourceLinkLabel, resources.GetString("sourceLinkLabel.ToolTip"));
 			// 
 			// booruLinkLabel
 			// 
-			resources.ApplyResources(booruLinkLabel, "booruLinkLabel");
 			booruLinkLabel.ActiveLinkColor = Color.DeepSkyBlue;
+			resources.ApplyResources(booruLinkLabel, "booruLinkLabel");
 			booruLinkLabel.BackColor = Color.Transparent;
 			booruLinkLabel.DisabledLinkColor = Color.FromArgb(64, 64, 64);
 			booruLinkLabel.ForeColor = Color.DodgerBlue;
@@ -311,7 +295,6 @@ namespace AnimeImages.Forms
 			booruLinkLabel.LinkColor = Color.DodgerBlue;
 			booruLinkLabel.Name = "booruLinkLabel";
 			booruLinkLabel.TabStop = true;
-			toolTip1.SetToolTip(booruLinkLabel, resources.GetString("booruLinkLabel.ToolTip"));
 			// 
 			// tagsLabel
 			// 
@@ -319,7 +302,6 @@ namespace AnimeImages.Forms
 			tagsLabel.BackColor = Color.Transparent;
 			tagsLabel.ForeColor = Color.White;
 			tagsLabel.Name = "tagsLabel";
-			toolTip1.SetToolTip(tagsLabel, resources.GetString("tagsLabel.ToolTip"));
 			// 
 			// characterNameLabel
 			// 
@@ -327,7 +309,6 @@ namespace AnimeImages.Forms
 			characterNameLabel.BackColor = Color.Transparent;
 			characterNameLabel.ForeColor = Color.White;
 			characterNameLabel.Name = "characterNameLabel";
-			toolTip1.SetToolTip(characterNameLabel, resources.GetString("characterNameLabel.ToolTip"));
 			// 
 			// animeTitleLabel
 			// 
@@ -335,7 +316,6 @@ namespace AnimeImages.Forms
 			animeTitleLabel.BackColor = Color.Transparent;
 			animeTitleLabel.ForeColor = Color.White;
 			animeTitleLabel.Name = "animeTitleLabel";
-			toolTip1.SetToolTip(animeTitleLabel, resources.GetString("animeTitleLabel.ToolTip"));
 			// 
 			// categoryLabel
 			// 
@@ -343,7 +323,6 @@ namespace AnimeImages.Forms
 			categoryLabel.BackColor = Color.Transparent;
 			categoryLabel.ForeColor = Color.White;
 			categoryLabel.Name = "categoryLabel";
-			toolTip1.SetToolTip(categoryLabel, resources.GetString("categoryLabel.ToolTip"));
 			// 
 			// label6
 			// 
@@ -351,7 +330,6 @@ namespace AnimeImages.Forms
 			label6.BackColor = Color.Transparent;
 			label6.ForeColor = Color.White;
 			label6.Name = "label6";
-			toolTip1.SetToolTip(label6, resources.GetString("label6.ToolTip"));
 			// 
 			// rjButton8
 			// 
@@ -367,7 +345,6 @@ namespace AnimeImages.Forms
 			rjButton8.Name = "rjButton8";
 			rjButton8.Tag = "cute";
 			rjButton8.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton8, resources.GetString("rjButton8.ToolTip"));
 			rjButton8.UseVisualStyleBackColor = false;
 			rjButton8.Click += FetchImageButton_Click;
 			// 
@@ -385,7 +362,6 @@ namespace AnimeImages.Forms
 			rjButton9.Name = "rjButton9";
 			rjButton9.Tag = "cuteness-is-justice";
 			rjButton9.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton9, resources.GetString("rjButton9.ToolTip"));
 			rjButton9.UseVisualStyleBackColor = false;
 			rjButton9.Click += FetchImageButton_Click;
 			// 
@@ -403,7 +379,6 @@ namespace AnimeImages.Forms
 			rjButton10.Name = "rjButton10";
 			rjButton10.Tag = "blue-archive";
 			rjButton10.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton10, resources.GetString("rjButton10.ToolTip"));
 			rjButton10.UseVisualStyleBackColor = false;
 			rjButton10.Click += FetchImageButton_Click;
 			// 
@@ -421,7 +396,6 @@ namespace AnimeImages.Forms
 			rjButton11.Name = "rjButton11";
 			rjButton11.Tag = "girl";
 			rjButton11.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton11, resources.GetString("rjButton11.ToolTip"));
 			rjButton11.UseVisualStyleBackColor = false;
 			rjButton11.Click += FetchImageButton_Click;
 			// 
@@ -439,7 +413,6 @@ namespace AnimeImages.Forms
 			rjButton12.Name = "rjButton12";
 			rjButton12.Tag = "young-girl";
 			rjButton12.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton12, resources.GetString("rjButton12.ToolTip"));
 			rjButton12.UseVisualStyleBackColor = false;
 			rjButton12.Click += FetchImageButton_Click;
 			// 
@@ -457,7 +430,6 @@ namespace AnimeImages.Forms
 			rjButton13.Name = "rjButton13";
 			rjButton13.Tag = "maid";
 			rjButton13.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton13, resources.GetString("rjButton13.ToolTip"));
 			rjButton13.UseVisualStyleBackColor = false;
 			rjButton13.Click += FetchImageButton_Click;
 			// 
@@ -475,7 +447,6 @@ namespace AnimeImages.Forms
 			rjButton14.Name = "rjButton14";
 			rjButton14.Tag = "maid-uniform";
 			rjButton14.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton14, resources.GetString("rjButton14.ToolTip"));
 			rjButton14.UseVisualStyleBackColor = false;
 			rjButton14.Click += FetchImageButton_Click;
 			// 
@@ -493,7 +464,6 @@ namespace AnimeImages.Forms
 			rjButton15.Name = "rjButton15";
 			rjButton15.Tag = "vtuber";
 			rjButton15.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton15, resources.GetString("rjButton15.ToolTip"));
 			rjButton15.UseVisualStyleBackColor = false;
 			rjButton15.Click += FetchImageButton_Click;
 			// 
@@ -511,7 +481,6 @@ namespace AnimeImages.Forms
 			rjButton16.Name = "rjButton16";
 			rjButton16.Tag = "w-sitting";
 			rjButton16.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton16, resources.GetString("rjButton16.ToolTip"));
 			rjButton16.UseVisualStyleBackColor = false;
 			rjButton16.Click += FetchImageButton_Click;
 			// 
@@ -529,7 +498,6 @@ namespace AnimeImages.Forms
 			rjButton17.Name = "rjButton17";
 			rjButton17.Tag = "lying-down";
 			rjButton17.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton17, resources.GetString("rjButton17.ToolTip"));
 			rjButton17.UseVisualStyleBackColor = false;
 			rjButton17.Click += FetchImageButton_Click;
 			// 
@@ -547,7 +515,6 @@ namespace AnimeImages.Forms
 			rjButton18.Name = "rjButton18";
 			rjButton18.Tag = "hands-forming-a-heart";
 			rjButton18.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton18, resources.GetString("rjButton18.ToolTip"));
 			rjButton18.UseVisualStyleBackColor = false;
 			rjButton18.Click += FetchImageButton_Click;
 			// 
@@ -565,7 +532,6 @@ namespace AnimeImages.Forms
 			rjButton19.Name = "rjButton19";
 			rjButton19.Tag = "wink";
 			rjButton19.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton19, resources.GetString("rjButton19.ToolTip"));
 			rjButton19.UseVisualStyleBackColor = false;
 			rjButton19.Click += FetchImageButton_Click;
 			// 
@@ -583,7 +549,6 @@ namespace AnimeImages.Forms
 			rjButton20.Name = "rjButton20";
 			rjButton20.Tag = "valentine";
 			rjButton20.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton20, resources.GetString("rjButton20.ToolTip"));
 			rjButton20.UseVisualStyleBackColor = false;
 			rjButton20.Click += FetchImageButton_Click;
 			// 
@@ -601,7 +566,6 @@ namespace AnimeImages.Forms
 			rjButton21.Name = "rjButton21";
 			rjButton21.Tag = "headphones";
 			rjButton21.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton21, resources.GetString("rjButton21.ToolTip"));
 			rjButton21.UseVisualStyleBackColor = false;
 			rjButton21.Click += FetchImageButton_Click;
 			// 
@@ -619,7 +583,6 @@ namespace AnimeImages.Forms
 			rjButton22.Name = "rjButton22";
 			rjButton22.Tag = "thigh-high-socks";
 			rjButton22.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton22, resources.GetString("rjButton22.ToolTip"));
 			rjButton22.UseVisualStyleBackColor = false;
 			rjButton22.Click += FetchImageButton_Click;
 			// 
@@ -637,7 +600,6 @@ namespace AnimeImages.Forms
 			rjButton23.Name = "rjButton23";
 			rjButton23.Tag = "knee-high-socks";
 			rjButton23.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton23, resources.GetString("rjButton23.ToolTip"));
 			rjButton23.UseVisualStyleBackColor = false;
 			rjButton23.Click += FetchImageButton_Click;
 			// 
@@ -655,7 +617,6 @@ namespace AnimeImages.Forms
 			rjButton24.Name = "rjButton24";
 			rjButton24.Tag = "white-tights";
 			rjButton24.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton24, resources.GetString("rjButton24.ToolTip"));
 			rjButton24.UseVisualStyleBackColor = false;
 			rjButton24.Click += FetchImageButton_Click;
 			// 
@@ -673,7 +634,6 @@ namespace AnimeImages.Forms
 			rjButton25.Name = "rjButton25";
 			rjButton25.Tag = "black-tights";
 			rjButton25.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton25, resources.GetString("rjButton25.ToolTip"));
 			rjButton25.UseVisualStyleBackColor = false;
 			rjButton25.Click += FetchImageButton_Click;
 			// 
@@ -691,7 +651,6 @@ namespace AnimeImages.Forms
 			rjButton26.Name = "rjButton26";
 			rjButton26.Tag = "heterochromia";
 			rjButton26.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton26, resources.GetString("rjButton26.ToolTip"));
 			rjButton26.UseVisualStyleBackColor = false;
 			rjButton26.Click += FetchImageButton_Click;
 			// 
@@ -709,7 +668,6 @@ namespace AnimeImages.Forms
 			rjButton27.Name = "rjButton27";
 			rjButton27.Tag = "uniform";
 			rjButton27.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton27, resources.GetString("rjButton27.ToolTip"));
 			rjButton27.UseVisualStyleBackColor = false;
 			rjButton27.Click += FetchImageButton_Click;
 			// 
@@ -727,7 +685,6 @@ namespace AnimeImages.Forms
 			rjButton28.Name = "rjButton28";
 			rjButton28.Tag = "sailor-uniform";
 			rjButton28.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton28, resources.GetString("rjButton28.ToolTip"));
 			rjButton28.UseVisualStyleBackColor = false;
 			rjButton28.Click += FetchImageButton_Click;
 			// 
@@ -745,7 +702,6 @@ namespace AnimeImages.Forms
 			rjButton29.Name = "rjButton29";
 			rjButton29.Tag = "hoodie";
 			rjButton29.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton29, resources.GetString("rjButton29.ToolTip"));
 			rjButton29.UseVisualStyleBackColor = false;
 			rjButton29.Click += FetchImageButton_Click;
 			// 
@@ -763,7 +719,6 @@ namespace AnimeImages.Forms
 			rjButton30.Name = "rjButton30";
 			rjButton30.Tag = "ribbon";
 			rjButton30.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton30, resources.GetString("rjButton30.ToolTip"));
 			rjButton30.UseVisualStyleBackColor = false;
 			rjButton30.Click += FetchImageButton_Click;
 			// 
@@ -781,7 +736,6 @@ namespace AnimeImages.Forms
 			rjButton31.Name = "rjButton31";
 			rjButton31.Tag = "white-hair";
 			rjButton31.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton31, resources.GetString("rjButton31.ToolTip"));
 			rjButton31.UseVisualStyleBackColor = false;
 			rjButton31.Click += FetchImageButton_Click;
 			// 
@@ -799,7 +753,6 @@ namespace AnimeImages.Forms
 			rjButton32.Name = "rjButton32";
 			rjButton32.Tag = "blue-hair";
 			rjButton32.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton32, resources.GetString("rjButton32.ToolTip"));
 			rjButton32.UseVisualStyleBackColor = false;
 			rjButton32.Click += FetchImageButton_Click;
 			// 
@@ -817,7 +770,6 @@ namespace AnimeImages.Forms
 			rjButton33.Name = "rjButton33";
 			rjButton33.Tag = "long-hair";
 			rjButton33.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton33, resources.GetString("rjButton33.ToolTip"));
 			rjButton33.UseVisualStyleBackColor = false;
 			rjButton33.Click += FetchImageButton_Click;
 			// 
@@ -835,7 +787,6 @@ namespace AnimeImages.Forms
 			rjButton34.Name = "rjButton34";
 			rjButton34.Tag = "blonde";
 			rjButton34.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton34, resources.GetString("rjButton34.ToolTip"));
 			rjButton34.UseVisualStyleBackColor = false;
 			rjButton34.Click += FetchImageButton_Click;
 			// 
@@ -853,7 +804,6 @@ namespace AnimeImages.Forms
 			rjButton35.Name = "rjButton35";
 			rjButton35.Tag = "blue-eyes";
 			rjButton35.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton35, resources.GetString("rjButton35.ToolTip"));
 			rjButton35.UseVisualStyleBackColor = false;
 			rjButton35.Click += FetchImageButton_Click;
 			// 
@@ -871,7 +821,6 @@ namespace AnimeImages.Forms
 			rjButton36.Name = "rjButton36";
 			rjButton36.Tag = "purple-eyes";
 			rjButton36.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton36, resources.GetString("rjButton36.ToolTip"));
 			rjButton36.UseVisualStyleBackColor = false;
 			rjButton36.Click += FetchImageButton_Click;
 			// 
@@ -881,7 +830,6 @@ namespace AnimeImages.Forms
 			label4.BackColor = Color.Transparent;
 			label4.ForeColor = Color.White;
 			label4.Name = "label4";
-			toolTip1.SetToolTip(label4, resources.GetString("label4.ToolTip"));
 			// 
 			// copyrightLabel
 			// 
@@ -889,7 +837,6 @@ namespace AnimeImages.Forms
 			copyrightLabel.BackColor = Color.Transparent;
 			copyrightLabel.ForeColor = Color.White;
 			copyrightLabel.Name = "copyrightLabel";
-			toolTip1.SetToolTip(copyrightLabel, resources.GetString("copyrightLabel.ToolTip"));
 			// 
 			// rjButton37
 			// 
@@ -904,7 +851,6 @@ namespace AnimeImages.Forms
 			rjButton37.ForeColor = Color.White;
 			rjButton37.Name = "rjButton37";
 			rjButton37.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton37, resources.GetString("rjButton37.ToolTip"));
 			rjButton37.UseVisualStyleBackColor = false;
 			rjButton37.Click += AllRetrievedImages_Click;
 			// 
@@ -921,7 +867,6 @@ namespace AnimeImages.Forms
 			rjButton40.ForeColor = Color.White;
 			rjButton40.Name = "rjButton40";
 			rjButton40.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton40, resources.GetString("rjButton40.ToolTip"));
 			rjButton40.UseVisualStyleBackColor = false;
 			rjButton40.Click += WebViewBack_Click;
 			// 
@@ -938,7 +883,6 @@ namespace AnimeImages.Forms
 			rjButton41.ForeColor = Color.White;
 			rjButton41.Name = "rjButton41";
 			rjButton41.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton41, resources.GetString("rjButton41.ToolTip"));
 			rjButton41.UseVisualStyleBackColor = false;
 			rjButton41.Click += WebViewForward_Click;
 			// 
@@ -955,7 +899,6 @@ namespace AnimeImages.Forms
 			rjButton38.ForeColor = Color.White;
 			rjButton38.Name = "rjButton38";
 			rjButton38.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton38, resources.GetString("rjButton38.ToolTip"));
 			rjButton38.UseVisualStyleBackColor = false;
 			rjButton38.Click += WebViewReloadPage_Click;
 			// 
@@ -972,7 +915,6 @@ namespace AnimeImages.Forms
 			rjButton39.ForeColor = Color.White;
 			rjButton39.Name = "rjButton39";
 			rjButton39.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton39, resources.GetString("rjButton39.ToolTip"));
 			rjButton39.UseVisualStyleBackColor = false;
 			rjButton39.Click += History_Click;
 			// 
@@ -989,7 +931,6 @@ namespace AnimeImages.Forms
 			rjButton42.ForeColor = Color.White;
 			rjButton42.Name = "rjButton42";
 			rjButton42.TextColor = Color.White;
-			toolTip1.SetToolTip(rjButton42, resources.GetString("rjButton42.ToolTip"));
 			rjButton42.UseVisualStyleBackColor = false;
 			rjButton42.Click += Settings_Click;
 			// 
@@ -1059,7 +1000,6 @@ namespace AnimeImages.Forms
 			Controls.Add(webView21);
 			DoubleBuffered = true;
 			Name = "MainWindow";
-			toolTip1.SetToolTip(this, resources.GetString("$this.ToolTip"));
 			Load += MainWindow_Load;
 			((System.ComponentModel.ISupportInitialize)webView21).EndInit();
 			ResumeLayout(false);
