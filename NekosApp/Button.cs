@@ -71,7 +71,7 @@ public sealed class RjButton : Button
 	private static GraphicsPath GetFigurePath(Rectangle rect, int radius)
 	{
 		GraphicsPath path = new();
-		float curveSize = radius * 2f;
+		float curveSize = radius * 1.8f;
 
 		path.StartFigure();
 		path.AddArc(rect.X, rect.Y, curveSize, curveSize, 180, 90);
