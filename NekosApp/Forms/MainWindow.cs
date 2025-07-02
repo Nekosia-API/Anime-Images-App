@@ -42,13 +42,13 @@ internal partial class MainWindow : Form
 	private static string GenerateUrl(string? type)
 	{
 		var (sessionType, compressedImages) = Settings.ReadConfigSettings();
-		string? query = sessionType switch
+		var query = sessionType switch
 		{
 			1 => $"session=id&id={Sessions._sessionId}",
 			2 => "session=ip",
 			_ => null
 		};
-		string url = $"https://api.nekosia.cat/api/v1/images/{type}";
+		var url = $"https://api.nekosia.cat/api/v1/images/{type}";
 		if (!string.IsNullOrEmpty(query)) url += $"?{query}";
 		if (compressedImages) url += (query is null ? "?" : "&") + "compressed=true";
 		return url;
@@ -134,8 +134,8 @@ internal partial class MainWindow : Form
 		{
 			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync(GenerateUrl(type));
 			response.EnsureSuccessStatusCode();
-			string json = await response.Content.ReadAsStringAsync();
-			NekosiaResponse? res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
+			var json = await response.Content.ReadAsStringAsync();
+			var res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 
 			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null)
 			{
@@ -172,7 +172,7 @@ internal partial class MainWindow : Form
 
 			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", tooltip, () => webView21.Source = new Uri(res.Source!.Url!));
 
-			string booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
+			var booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
 			booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
 			tooltip.SetToolTip(booruLinkLabel, booruUrl);
 
@@ -215,7 +215,7 @@ internal partial class MainWindow : Form
 
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
 	{
-		string? tag = (sender as Button)?.Tag?.ToString();
+		var tag = (sender as Button)?.Tag?.ToString();
 		if (string.IsNullOrEmpty(tag))
 		{
 			MessageBox.Show(Resources.MainWindow_FetchImageButton_Click_Missing_tag__please_report_this_issue_, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -240,12 +240,12 @@ internal partial class MainWindow : Form
 			return;
 		}
 
-		string htmlContent = File.ReadAllText(HtmlFilePath);
+		var htmlContent = File.ReadAllText(HtmlFilePath);
 		IOrderedEnumerable<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = imageIds.OrderByDescending(image => image.FetchDate);
-		string imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
+		var imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
 		{
-			string gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
-			string date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
+			var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
+			var date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
 			return $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {gradient};'>" +
 			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
 			       "<div class='image-footer'>" +
@@ -262,10 +262,10 @@ internal partial class MainWindow : Form
 		rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
 		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
 
-		string currentUrl = webView21.Source.ToString();
+		var currentUrl = webView21.Source.ToString();
 		if (_history.Any(h => h.Url == currentUrl)) return;
-		string? title = webView21.CoreWebView2.DocumentTitle;
-		string faviconPath = await History.GetFaviconPathAsync(currentUrl);
+		var title = webView21.CoreWebView2.DocumentTitle;
+		var faviconPath = await History.GetFaviconPathAsync(currentUrl);
 		_history.Add((currentUrl, title, DateTime.Now));
 		HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
 	}

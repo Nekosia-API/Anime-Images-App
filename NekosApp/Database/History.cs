@@ -33,7 +33,7 @@ internal static class HistoryDatabase
 	{
 		if (_historyDatabase is not { State: ConnectionState.Open }) return;
 
-		string formattedDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.CurrentCulture);
+		var formattedDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.CurrentCulture);
 
 		using SQLiteCommand command = new("INSERT INTO History (Url, Title, VisitDate, FaviconPath) VALUES (@Url, @Title, @VisitDate, @FaviconPath)", _historyDatabase);
 		command.Parameters.AddWithValue("@Url", url);
@@ -54,10 +54,10 @@ internal static class HistoryDatabase
 
 		while (reader.Read())
 		{
-			string url = reader.GetString(0);
-			string title = reader.GetString(1);
+			var url = reader.GetString(0);
+			var title = reader.GetString(1);
 			DateTime visitDate = reader.GetDateTime(2);
-			string faviconPath = reader.GetString(3);
+			var faviconPath = reader.GetString(3);
 			history.Add((url, title, visitDate, faviconPath));
 		}
 

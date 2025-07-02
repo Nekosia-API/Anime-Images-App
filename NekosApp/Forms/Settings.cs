@@ -23,10 +23,10 @@ internal partial class Settings : Form
 
 	private async void ClearBrowserCache_Click(object sender, EventArgs e)
 	{
-		long initialSize = GetDirectoryOrFileSize(_ebWebViewPath);
+		var initialSize = GetDirectoryOrFileSize(_ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllProfile);
-		long finalSize = GetDirectoryOrFileSize(_ebWebViewPath);
-		long freedSpace = initialSize - finalSize;
+		var finalSize = GetDirectoryOrFileSize(_ebWebViewPath);
+		var freedSpace = initialSize - finalSize;
 
 		UpdateLabel(freedSpace > 0
 			? string.Format(Resources.Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
@@ -35,12 +35,12 @@ internal partial class Settings : Form
 
 	private async void DeleteFavicons_Click(object sender, EventArgs e)
 	{
-		long initialSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
+		var initialSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
 
 		await DeleteIfExistsAsync(History.FaviconPath);
-		long finalSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
-		long freedSpace = initialSize - finalSize;
+		var finalSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
+		var freedSpace = initialSize - finalSize;
 
 		UpdateLabel(freedSpace > 0
 			? string.Format(Resources.Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
@@ -51,12 +51,12 @@ internal partial class Settings : Form
 	{
 		HistoryDatabase.Disconnect();
 
-		long initialSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
+		var initialSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory);
 
 		await DeleteIfExistsAsync(HistoryDatabase.DatabasePath);
-		long finalSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
-		long freedSpace = initialSize - finalSize;
+		var finalSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
+		var freedSpace = initialSize - finalSize;
 
 		HistoryDatabase.Initialize();
 
@@ -107,7 +107,7 @@ internal partial class Settings : Form
 			return $"{bytes * 8} bits";
 
 		double len = bytes;
-		int order = 0;
+		var order = 0;
 		while (len >= 1024 && order < Sizes.Length - 1)
 		{
 			order++;
@@ -148,8 +148,8 @@ internal partial class Settings : Form
 
 	private void ApplyConfigSettings()
 	{
-		comboBox1.SelectedIndex = _configSettings.TryGetValue("SessionType", out string? sessionValue) && int.TryParse(sessionValue, out int sessionIndex) ? sessionIndex : 1;
-		checkBox1.Checked = _configSettings.TryGetValue("CompressedImages", out string? compressedValue) && bool.TryParse(compressedValue, out bool isCompressed) && isCompressed;
+		comboBox1.SelectedIndex = _configSettings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 1;
+		checkBox1.Checked = _configSettings.TryGetValue("CompressedImages", out var compressedValue) && bool.TryParse(compressedValue, out var isCompressed) && isCompressed;
 	}
 
 	private void SaveConfigSetting(string key, string value)
@@ -162,8 +162,8 @@ internal partial class Settings : Form
 	{
 		Dictionary<string, string> settings = LoadConfigSettings();
 
-		int sessionType = settings.TryGetValue("SessionType", out string? sessionValue) && int.TryParse(sessionValue, out int sessionIndex) ? sessionIndex : 0;
-		bool compressedImages = settings.TryGetValue("CompressedImages", out string? compressedValue) && bool.TryParse(compressedValue, out bool isCompressed) && isCompressed;
+		var sessionType = settings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 0;
+		var compressedImages = settings.TryGetValue("CompressedImages", out var compressedValue) && bool.TryParse(compressedValue, out var isCompressed) && isCompressed;
 		return (sessionType, compressedImages);
 	}
 

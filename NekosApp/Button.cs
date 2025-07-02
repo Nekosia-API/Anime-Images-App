@@ -71,7 +71,7 @@ public sealed class RjButton : Button
 	private static GraphicsPath GetFigurePath(Rectangle rect, int radius)
 	{
 		GraphicsPath path = new();
-		float curveSize = radius * 1.8f;
+		var curveSize = radius * 1.8f;
 
 		path.StartFigure();
 		path.AddArc(rect.X, rect.Y, curveSize, curveSize, 180, 90);
@@ -90,8 +90,8 @@ public sealed class RjButton : Button
 
 		Rectangle rectSurface = ClientRectangle;
 		Rectangle rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
-		int smoothSize = _borderSize > 0 ? _borderSize : 2;
-		int adjustedRadius = Math.Max(0, _borderRadius - _borderSize);
+		var smoothSize = _borderSize > 0 ? _borderSize : 2;
+		var adjustedRadius = Math.Max(0, _borderRadius - _borderSize);
 
 		e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 

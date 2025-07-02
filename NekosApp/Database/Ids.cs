@@ -30,7 +30,7 @@ internal static class IdsDatabase
 	{
 		if (_database is not { State: ConnectionState.Open }) return;
 
-		string paletteString = string.Join(",", colorPalette);
+		var paletteString = string.Join(",", colorPalette);
 
 		using SQLiteCommand command = new("INSERT OR IGNORE INTO ImageIds (Id, ImageUrl, BooruUrl, MainColor, ColorPalette) VALUES (@Id, @ImageUrl, @BooruUrl, @MainColor, @ColorPalette)", _database);
 		command.Parameters.AddWithValue("@Id", imageId);
@@ -52,12 +52,12 @@ internal static class IdsDatabase
 
 		while (reader.Read())
 		{
-			string id = reader.GetString(0);
-			string imageUrl = reader.GetString(1);
-			string booruUrl = reader.GetString(2);
-			string? mainColor = reader.IsDBNull(3) ? null : reader.GetString(3);
-			string? paletteString = reader.IsDBNull(4) ? null : reader.GetString(4);
-			string[]? colorPalette = paletteString?.Split(',');
+			var id = reader.GetString(0);
+			var imageUrl = reader.GetString(1);
+			var booruUrl = reader.GetString(2);
+			var mainColor = reader.IsDBNull(3) ? null : reader.GetString(3);
+			var paletteString = reader.IsDBNull(4) ? null : reader.GetString(4);
+			var colorPalette = paletteString?.Split(',');
 			DateTime fetchDate = reader.GetDateTime(5);
 
 			result.Add((id, imageUrl, booruUrl, mainColor, colorPalette, fetchDate)!);

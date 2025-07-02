@@ -35,7 +35,7 @@ internal static class Program
 
 		try
 		{
-			string iconPath = Path.Combine(Application.StartupPath, "assets", "nekosia-icon.ico");
+			var iconPath = Path.Combine(Application.StartupPath, "assets", "nekosia-icon.ico");
 			Application.Run(File.Exists(iconPath) ? new MainWindow { Icon = new Icon(iconPath) } : new MainWindow());
 		}
 		catch (Exception ex)

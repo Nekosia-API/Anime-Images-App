@@ -11,9 +11,9 @@ internal static class Utils
 		if (hex.Length != 6) throw new ArgumentException(Resources.Utils_HexToRgba_ArgumentException, nameof(hex));
 
 		ReadOnlySpan<char> hexSpan = hex;
-		int r = int.Parse(hexSpan[..2], NumberStyles.HexNumber);
-		int g = int.Parse(hexSpan[2..4], NumberStyles.HexNumber);
-		int b = int.Parse(hexSpan[4..6], NumberStyles.HexNumber);
+		var r = int.Parse(hexSpan[..2], NumberStyles.HexNumber);
+		var g = int.Parse(hexSpan[2..4], NumberStyles.HexNumber);
+		var b = int.Parse(hexSpan[4..6], NumberStyles.HexNumber);
 
 		return $"rgba({r}, {g}, {b}, {alpha.ToString(CultureInfo.InvariantCulture)})";
 	}

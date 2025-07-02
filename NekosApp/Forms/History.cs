@@ -35,7 +35,7 @@ internal partial class History : Form
 	{
 		if (File.Exists(faviconPath))
 		{
-			if (loadedFavicons.TryGetValue(faviconPath, out int imageIndex)) return imageIndex;
+			if (loadedFavicons.TryGetValue(faviconPath, out var imageIndex)) return imageIndex;
 			Image icon = Image.FromFile(faviconPath);
 			imageList1.Images.Add(icon);
 			imageIndex = imageList1.Images.Count - 1;
@@ -44,7 +44,7 @@ internal partial class History : Form
 			return imageIndex;
 		}
 
-		if (loadedFavicons.TryGetValue("default", out int defaultIndex)) return defaultIndex;
+		if (loadedFavicons.TryGetValue("default", out var defaultIndex)) return defaultIndex;
 		defaultIndex = AddDefaultIcon();
 		loadedFavicons["default"] = defaultIndex;
 
@@ -66,7 +66,7 @@ internal partial class History : Form
 
 			if (response.IsSuccessStatusCode)
 			{
-				string faviconPath = Path.Combine(FaviconPath, $"{uri.Host}.ico");
+				var faviconPath = Path.Combine(FaviconPath, $"{uri.Host}.ico");
 				Directory.CreateDirectory(FaviconPath);
 				await using FileStream fs = new(faviconPath, FileMode.Create, FileAccess.Write);
 				await response.Content.CopyToAsync(fs);
