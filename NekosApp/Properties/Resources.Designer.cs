@@ -214,7 +214,7 @@ namespace AnimeImages.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sorry, something went wrong. Please take a screenshot and report it to contact@nekosia.cat. Thank you!
+        ///   Looks up a localized string similar to Sorry, something went wrong. Please take a screenshot and report it to support@nekosia.cat. Thank you!
         ///
         ///{0}.
         /// </summary>
