@@ -19,7 +19,7 @@ internal partial class History : Form
 		List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> historyItems = HistoryDatabase.GetHistory();
 		Dictionary<string, int> loadedFavicons = [];
 
-		foreach (var (url, pageTitle, visitDate, faviconPath) in historyItems)
+		foreach ((var url, var pageTitle, DateTime visitDate, var faviconPath) in historyItems)
 		{
 			ListViewItem listItem = new()
 			{
