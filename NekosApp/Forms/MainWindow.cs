@@ -36,7 +36,7 @@ internal partial class MainWindow : Form
 		_ = InitializeWebView(webView21);
 		_ = FetchImage("catgirl", null);
 
-		Text += $" v{Program.AppFileVersion}";
+		Text += $" v{Program.AppVersion}";
 	}
 
 	private static string GenerateUrl(string? type)
@@ -60,7 +60,7 @@ internal partial class MainWindow : Form
 		{
 			await webView.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, Program.AppData, new CoreWebView2EnvironmentOptions()));
 			CoreWebView2Settings? settings = webView.CoreWebView2.Settings;
-			settings.UserAgent += $" AnimeImages/{Program.AppFileVersion}";
+			settings.UserAgent += $" AnimeImages/{Program.AppVersion}";
 			settings.AreDevToolsEnabled = false;
 			settings.IsStatusBarEnabled = false;
 			settings.AreHostObjectsAllowed = false;
