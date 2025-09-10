@@ -29,7 +29,7 @@ namespace AnimeImages.Forms
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
+			var resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
 			webView21 = new Microsoft.Web.WebView2.WinForms.WebView2();
 			rjButton1 = new RjButton();
 			rjButton2 = new RjButton();

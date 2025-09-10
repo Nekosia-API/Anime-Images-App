@@ -159,14 +159,14 @@ internal partial class MainWindow : Form
 			Color labelColor = LightenColor(mainColor, 0.85);
 			label1.ForeColor = label2.ForeColor = label4.ForeColor = labelColor;
 
-			animeTitleLabel.Text = res.Anime?.Title ?? "Unknown";
-			characterNameLabel.Text = res.Anime?.Character ?? "Unknown";
-			categoryLabel.Text = res.Category?.ToUpper() ?? "Unknown";
+			animeTitleLabel.Text = res.Anime?.Title ?? "—";
+			characterNameLabel.Text = res.Anime?.Character ?? "—";
+			categoryLabel.Text = res.Category?.ToUpper() ?? "—";
 
 			tagsLabel.Text = res.Tags?.Length > 0 ? string.Join(", ", res.Tags) : "No tags";
 			tooltip.SetToolTip(tagsLabel, tagsLabel.Text);
 
-			copyrightLabel.Text = res.Attribution?.Copyright ?? "Missing data";
+			copyrightLabel.Text = res.Attribution?.Copyright ?? "Unknown author. Nekosia API claims no rights.";
 			toolTip1.SetToolTip(copyrightLabel, res.Id);
 			copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
 
