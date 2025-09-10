@@ -146,10 +146,8 @@ internal partial class MainWindow : Form
 			_currentImageUrl = res.Image.Original.Url;
 			webView21.Source = new Uri(_currentImageUrl);
 
-			ToolTip tooltip = new();
 			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
 			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
-
 			foreach (RjButton btnRj in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
 			{
 				btnRj.BackgroundColor = mainColor;
@@ -163,23 +161,22 @@ internal partial class MainWindow : Form
 			characterNameLabel.Text = res.Anime?.Character ?? "—";
 			categoryLabel.Text = res.Category?.ToUpper() ?? "—";
 
-			tagsLabel.Text = res.Tags?.Length > 0 ? string.Join(", ", res.Tags) : "No tags";
-			tooltip.SetToolTip(tagsLabel, tagsLabel.Text);
+			tagsLabel.Text = res.Tags?.Length > 0 ? string.Join(", ", res.Tags) : "—";
+			toolTip1.SetToolTip(tagsLabel, tagsLabel.Text);
 
-			copyrightLabel.Text = res.Attribution?.Copyright ?? "Unknown author. Nekosia API claims no rights.";
+			copyrightLabel.Text = res.Attribution?.Copyright ?? "Nekosia API claims no rights.";
 			toolTip1.SetToolTip(copyrightLabel, res.Id);
 			copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
 
-			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", tooltip, () => webView21.Source = new Uri(res.Source!.Url!));
+			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", toolTip1, () => webView21.Source = new Uri(res.Source!.Url!));
 
 			var booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
 			booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
-			tooltip.SetToolTip(booruLinkLabel, booruUrl);
+			toolTip1.SetToolTip(booruLinkLabel, booruUrl);
 
 			UpdateLinkHandler(booruLinkLabel, async void () =>
 			{
-				if (_fullScreenWebView.CoreWebView2 == null)
-					await InitializeWebView(_fullScreenWebView);
+				if (_fullScreenWebView.CoreWebView2 == null) await InitializeWebView(_fullScreenWebView);
 
 				_fullScreenWebView.Source = new Uri(booruUrl);
 				_fullScreenPanel.BringToFront();
