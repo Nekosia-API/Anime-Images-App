@@ -1,5 +1,4 @@
 using AnimeImages.Database;
-using AnimeImages.Properties;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 

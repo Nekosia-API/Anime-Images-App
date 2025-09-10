@@ -22,6 +22,7 @@ public sealed class RjButton : Button
 	}
 
 	[Category("RJ Button")]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
 	public int BorderSize
 	{
 		get => _borderSize;
@@ -33,6 +34,7 @@ public sealed class RjButton : Button
 	}
 
 	[Category("RJ Button")]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
 	public int BorderRadius
 	{
 		get => _borderRadius;
@@ -44,6 +46,7 @@ public sealed class RjButton : Button
 	}
 
 	[Category("RJ Button")]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
 	public Color BorderColor
 	{
 		get => _borderColor;
@@ -55,6 +58,7 @@ public sealed class RjButton : Button
 	}
 
 	[Category("RJ Button")]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
 	public Color BackgroundColor
 	{
 		get => BackColor;
@@ -62,6 +66,7 @@ public sealed class RjButton : Button
 	}
 
 	[Category("RJ Button")]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
 	public Color TextColor
 	{
 		get => ForeColor;

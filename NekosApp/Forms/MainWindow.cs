@@ -167,13 +167,11 @@ internal partial class MainWindow : Form
 			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
 			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
 			if (_rjButtons != null)
-			{
 				foreach (RjButton btnRj in _rjButtons)
 				{
 					btnRj.BackgroundColor = mainColor;
 					btnRj.ForeColor = textColor;
 				}
-			}
 
 			Color labelColor = LightenColor(mainColor, 0.85);
 			label1.ForeColor = label2.ForeColor = label4.ForeColor = labelColor;
