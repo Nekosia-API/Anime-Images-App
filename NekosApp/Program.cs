@@ -36,7 +36,7 @@ internal static class Program
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.Program_Main_Exception, ex), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show($"Sorry, something went wrong. Please take a screenshot and report it to support@nekosia.cat. Thank you!\n\n{ex}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 }

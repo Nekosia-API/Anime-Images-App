@@ -12,6 +12,7 @@ internal partial class MainWindow : Form
 {
 	private static string? _currentImageUrl;
 	private static readonly Dictionary<LinkLabel, LinkLabelLinkClickedEventHandler?> LinkClickedHandlers = [];
+	private static readonly Dictionary<Label, EventHandler?> DoubleClickHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
 	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
 
@@ -19,6 +20,7 @@ internal partial class MainWindow : Form
 	private Button _closeFullScreenButton = null!;
 	private Panel _fullScreenPanel = null!;
 	private WebView2 _fullScreenWebView = null!;
+	private List<RjButton>? _rjButtons;
 
 	internal MainWindow()
 	{
@@ -36,6 +38,7 @@ internal partial class MainWindow : Form
 		_ = InitializeWebView(webView21);
 		_ = FetchImage("catgirl", null);
 
+		_rjButtons = Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")).ToList();
 		Text += $" v{Program.AppVersion}";
 	}
 
@@ -69,7 +72,7 @@ internal partial class MainWindow : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_InitializeWebView_Failed_to_initialize_WebView2_, ex.Message), Resources.MainWindow_InitializeWebView_Initialization_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show($"Failed to initialize WebView2: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
@@ -103,6 +106,21 @@ internal partial class MainWindow : Form
 		if (!LinkClickedHandlers.TryGetValue(label, out LinkLabelLinkClickedEventHandler? handler)) return;
 		label.LinkClicked -= handler;
 		LinkClickedHandlers.Remove(label);
+	}
+
+	private static void RemoveDoubleClickEventHandler(Label label)
+	{
+		if (!DoubleClickHandlers.TryGetValue(label, out EventHandler? handler)) return;
+		label.DoubleClick -= handler;
+		DoubleClickHandlers.Remove(label);
+	}
+
+	private static void UpdateDoubleClickHandler(Label label, Action action)
+	{
+		RemoveDoubleClickEventHandler(label);
+		EventHandler handler = (_, _) => action();
+		label.DoubleClick += handler;
+		DoubleClickHandlers[label] = handler;
 	}
 
 	private static Color LightenColor(Color color, double factor)
@@ -139,7 +157,7 @@ internal partial class MainWindow : Form
 
 			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null)
 			{
-				MessageBox.Show(Resources.MainWindow_FetchImage_No_image_data_received_from_the_API_, Resources.MainWindow_FetchImage_Image_Fetch_Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("No image data received from the API.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
 			}
 
@@ -148,10 +166,13 @@ internal partial class MainWindow : Form
 
 			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
 			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
-			foreach (RjButton btnRj in Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")))
+			if (_rjButtons != null)
 			{
-				btnRj.BackgroundColor = mainColor;
-				btnRj.ForeColor = textColor;
+				foreach (RjButton btnRj in _rjButtons)
+				{
+					btnRj.BackgroundColor = mainColor;
+					btnRj.ForeColor = textColor;
+				}
 			}
 
 			Color labelColor = LightenColor(mainColor, 0.85);
@@ -166,12 +187,12 @@ internal partial class MainWindow : Form
 
 			copyrightLabel.Text = res.Attribution?.Copyright ?? "Nekosia API claims no rights.";
 			toolTip1.SetToolTip(copyrightLabel, res.Id);
-			copyrightLabel.DoubleClick += (_, _) => Clipboard.SetText(res.Id);
+			UpdateDoubleClickHandler(copyrightLabel, () => Clipboard.SetText(res.Id));
 
 			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", toolTip1, () => webView21.Source = new Uri(res.Source!.Url!));
 
 			var booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-			booruLinkLabel.Text = string.Format(Resources.MainWindow_FetchImage_View_on_Nekosia_Booru___0__, res.Id);
+			booruLinkLabel.Text = $"View on Nekosia Booru ({res.Id})";
 			toolTip1.SetToolTip(booruLinkLabel, booruUrl);
 
 			UpdateLinkHandler(booruLinkLabel, async void () =>
@@ -187,11 +208,11 @@ internal partial class MainWindow : Form
 		}
 		catch (HttpRequestException ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Error_fetching_image_, ex.Message), Resources.MainWindow_FetchImage_Network_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show($"Error fetching image: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(string.Format(Resources.MainWindow_FetchImage_Unexpected_error_, ex.Message), Resources.MainWindow_FetchImage_Unexpected_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show($"Unexpected error: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
 		{
@@ -205,8 +226,9 @@ internal partial class MainWindow : Form
 
 	private static void SetLinkWithTooltip(LinkLabel label, string? url, string fallback, ToolTip tooltip, Action onClick)
 	{
-		label.Text = string.IsNullOrEmpty(url) ? fallback : url.Replace("http://", "").Replace("https://", "");
-		tooltip.SetToolTip(label, url);
+		label.Text = string.IsNullOrEmpty(url) ? fallback : url.StartsWith("https://") ? url[8..] : url.StartsWith("http://") ? url[7..] : url;
+		if (!string.IsNullOrEmpty(url))
+			tooltip.SetToolTip(label, url);
 		UpdateLinkHandler(label, onClick);
 	}
 
@@ -215,7 +237,7 @@ internal partial class MainWindow : Form
 		var tag = (sender as Button)?.Tag?.ToString();
 		if (string.IsNullOrEmpty(tag))
 		{
-			MessageBox.Show(Resources.MainWindow_FetchImageButton_Click_Missing_tag__please_report_this_issue_, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show("Missing tag, please report this issue.", Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			return;
 		}
 
@@ -227,13 +249,13 @@ internal partial class MainWindow : Form
 		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
 		if (imageIds.Count == 0)
 		{
-			MessageBox.Show(Resources.MainWindow_AllRetrievedImages_Click_No_images_found_in_the_database_, Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show("No images found in the database.", Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return;
 		}
 
 		if (!File.Exists(HtmlFilePath))
 		{
-			MessageBox.Show(Resources.MainWindow_AllRetrievedImages_Click_The_file_image_list_html_was_not_found_, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show("The file image-list.html was not found.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			return;
 		}
 

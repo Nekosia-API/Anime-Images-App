@@ -15,7 +15,7 @@ internal partial class Settings : Form
 	internal Settings(WebView2 webView)
 	{
 		_webView = webView;
-		if (_webView.CoreWebView2 == null) MessageBox.Show(Resources.Settings_Settings_The_WebView2_service_has_not_been_initialized_, @"WebView2", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		if (_webView.CoreWebView2 == null) MessageBox.Show("The WebView2 service has not been initialized.", @"WebView2", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 		InitializeComponent();
 		LoadAndApplyConfigSettings();
@@ -29,8 +29,8 @@ internal partial class Settings : Form
 		var freedSpace = initialSize - finalSize;
 
 		UpdateLabel(freedSpace > 0
-			? string.Format(Resources.Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
-			: Resources.Settings_ClearBrowserCache_Click_Browser_cache_cleared_successfully__No_space_freed_);
+			? $"Browser cache cleared successfully. Freed space: {FormatSize(freedSpace)}."
+			: "Browser cache cleared successfully. No space freed.");
 	}
 
 	private async void DeleteFavicons_Click(object sender, EventArgs e)
@@ -43,8 +43,8 @@ internal partial class Settings : Form
 		var freedSpace = initialSize - finalSize;
 
 		UpdateLabel(freedSpace > 0
-			? string.Format(Resources.Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
-			: Resources.Settings_DeleteFavicons_Click_Favicon_data_cleared_successfully__No_space_freed_);
+			? $"Favicon data cleared successfully. Freed space: {FormatSize(freedSpace)}."
+			: "Favicon data cleared successfully. No space freed.");
 	}
 
 	private async void Clear_History(object sender, EventArgs e)
@@ -61,8 +61,8 @@ internal partial class Settings : Form
 		HistoryDatabase.Initialize();
 
 		UpdateLabel(freedSpace > 0
-			? string.Format(Resources.Settings_Clear_History_Browser_history_cleared_successfully__Freed_space___0__, FormatSize(freedSpace))
-			: Resources.Settings_Clear_History_Browser_history_cleared_successfully__No_space_freed_);
+			? $"Browser history cleared successfully. Freed space: {FormatSize(freedSpace)}."
+			: "Browser history cleared successfully. No space freed.");
 	}
 
 	private async Task ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds type)

@@ -1,5 +1,4 @@
 using System.Globalization;
-using AnimeImages.Properties;
 
 namespace AnimeImages.Scripts;
 
@@ -8,7 +7,7 @@ internal static class Utils
 	internal static string HexToRgba(string hex, double alpha)
 	{
 		if (hex.StartsWith('#')) hex = hex[1..];
-		if (hex.Length != 6) throw new ArgumentException(Resources.Utils_HexToRgba_ArgumentException, nameof(hex));
+		if (hex.Length != 6) throw new ArgumentException("Invalid hex format. Expected format is: #RRGGBB", nameof(hex));
 
 		ReadOnlySpan<char> hexSpan = hex;
 		var r = int.Parse(hexSpan[..2], NumberStyles.HexNumber);

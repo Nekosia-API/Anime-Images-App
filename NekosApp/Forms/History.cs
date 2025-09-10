@@ -89,7 +89,7 @@ internal partial class History : Form
 		if (selectedItem.Tag is string selectedUrl && Owner is MainWindow mainWindow)
 			mainWindow.NavigateToUrl(selectedUrl);
 		else
-			MessageBox.Show(selectedItem.Tag == null ? Resources.History_History_DoubleClick_No_URL_found_for_the_selected_item_ : Resources.History_History_DoubleClick_Main_window_reference_is_missing_, Resources.Error,
+			MessageBox.Show(selectedItem.Tag == null ? "No URL found for the selected item." : "Main window reference is missing.", Resources.Error,
 				MessageBoxButtons.OK, MessageBoxIcon.Error);
 	}
 }

@@ -40,16 +40,16 @@ internal class ImageDetail
 
 // internal class Metadata
 // {
-	// [JsonProperty("original")] internal ImageMetadata? Original { get; set; }
-	// [JsonProperty("compressed")] internal ImageMetadata? Compressed { get; set; }
+// [JsonProperty("original")] internal ImageMetadata? Original { get; set; }
+// [JsonProperty("compressed")] internal ImageMetadata? Compressed { get; set; }
 // }
 
 // internal class ImageMetadata
 // {
-	// [JsonProperty("width")] internal int Width { get; set; }
-	// [JsonProperty("height")] internal int Height { get; set; }
-	// [JsonProperty("size")] internal int Size { get; set; }
-	// [JsonProperty("extension")] internal string? Extension { get; set; }
+// [JsonProperty("width")] internal int Width { get; set; }
+// [JsonProperty("height")] internal int Height { get; set; }
+// [JsonProperty("size")] internal int Size { get; set; }
+// [JsonProperty("extension")] internal string? Extension { get; set; }
 // }
 
 internal class Anime
@@ -72,6 +72,6 @@ internal class Attribution
 
 // internal class Artist
 // {
-	// [JsonProperty("username")] internal string? Username { get; set; }
-	// [JsonProperty("profile")] internal string? Profile { get; set; }
+// [JsonProperty("username")] internal string? Username { get; set; }
+// [JsonProperty("profile")] internal string? Profile { get; set; }
 // }
