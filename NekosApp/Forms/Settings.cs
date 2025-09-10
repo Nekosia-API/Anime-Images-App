@@ -7,6 +7,7 @@ namespace AnimeImages.Forms;
 internal partial class Settings : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
+	private static readonly Lock ConfigLock = new();
 	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
 	private readonly WebView2 _webView;
 	private Dictionary<string, string> _configSettings = null!;
@@ -124,25 +125,31 @@ internal partial class Settings : Form
 
 	private static Dictionary<string, string> LoadConfigSettings()
 	{
-		if (File.Exists(Program.Config))
-			return File.ReadAllLines(Program.Config)
-				.Select(line => line.Split('=', 2))
-				.Where(parts => parts.Length == 2)
-				.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
+		lock (ConfigLock)
+		{
+			if (File.Exists(Program.Config))
+				return File.ReadAllLines(Program.Config)
+					.Select(line => line.Split('=', 2))
+					.Where(parts => parts.Length == 2)
+					.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
 
-		return SetDefaultSettings();
+			return SetDefaultSettings();
+		}
 	}
 
 	internal static Dictionary<string, string> SetDefaultSettings()
 	{
-		Dictionary<string, string> defaultSettings = new()
+		lock (ConfigLock)
 		{
-			{ "SessionType", "1" },
-			{ "CompressedImages", "False" }
-		};
+			Dictionary<string, string> defaultSettings = new()
+			{
+				{ "SessionType", "1" },
+				{ "CompressedImages", "False" }
+			};
 
-		File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-		return defaultSettings;
+			File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
+			return defaultSettings;
+		}
 	}
 
 	private void ApplyConfigSettings()
@@ -153,8 +160,11 @@ internal partial class Settings : Form
 
 	private void SaveConfigSetting(string key, string value)
 	{
-		_configSettings[key] = value;
-		File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
+		lock (ConfigLock)
+		{
+			_configSettings[key] = value;
+			File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
+		}
 	}
 
 	internal static (int SessionType, bool CompressedImages) ReadConfigSettings()

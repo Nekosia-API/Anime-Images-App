@@ -15,16 +15,16 @@ internal partial class MainWindow : Form
 	private static readonly Dictionary<Label, EventHandler?> DoubleClickHandlers = [];
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
 	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
+	private static readonly string[] InternalDomains = ["api.nekosia.cat", "127.0.0.1"];
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
-	private Button _closeFullScreenButton = null!;
 	private Button _backFullScreenButton = null!;
-	private Button _refreshFullScreenButton = null!;
+	private Button _closeFullScreenButton = null!;
 	private Button _forwardFullScreenButton = null!;
 	private Panel _fullScreenPanel = null!;
 	private WebView2 _fullScreenWebView = null!;
+	private Button _refreshFullScreenButton = null!;
 	private List<RjButton>? _rjButtons;
-	private static readonly string[] InternalDomains = ["api.nekosia.cat", "127.0.0.1"];
 
 	internal MainWindow()
 	{
@@ -39,8 +39,7 @@ internal partial class MainWindow : Form
 		HistoryDatabase.Initialize();
 		Settings.SetDefaultSettings();
 
-		_ = InitializeWebView(webView21);
-		_ = FetchImage("catgirl", null);
+		_ = InitializeAsync();
 
 		_rjButtons = Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")).ToList();
 		Text += $" v{Program.AppVersion}";
@@ -49,12 +48,21 @@ internal partial class MainWindow : Form
 	private static string GenerateUrl(string? type)
 	{
 		var (sessionType, compressedImages) = Settings.ReadConfigSettings();
-		var query = sessionType switch
+		string? query = null;
+
+		switch (sessionType)
 		{
-			1 => $"session=id&id={Sessions._sessionId}",
-			2 => "session=ip",
-			_ => null
-		};
+			case 1:
+			{
+				Sessions.Initialize();
+				if (!string.IsNullOrEmpty(Sessions._sessionId)) query = $"session=id&id={Sessions._sessionId}";
+				break;
+			}
+			case 2:
+				query = "session=ip";
+				break;
+		}
+
 		var url = $"https://api.nekosia.cat/api/v1/images/{type}";
 		if (!string.IsNullOrEmpty(query)) url += $"?{query}";
 		if (compressedImages) url += (query is null ? "?" : "&") + "compressed=true";
@@ -84,20 +92,20 @@ internal partial class MainWindow : Form
 	{
 		_fullScreenPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black, Visible = false };
 		_fullScreenWebView = new WebView2 { Dock = DockStyle.Fill };
-		
+
 		var buttonStyle = new { Size = new Size(32, 32), Font = new Font("Segoe UI", 8F), ForeColor = Color.Black, BackColor = Color.White, FlatStyle = FlatStyle.Flat, TabStop = false, Cursor = Cursors.Hand };
-		
+
 		_closeFullScreenButton = new Button { Text = "╳", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
 		_backFullScreenButton = new Button { Text = "❮", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
 		_refreshFullScreenButton = new Button { Text = "↺", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
 		_forwardFullScreenButton = new Button { Text = "❯", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
-		
+
 		_closeFullScreenButton.FlatAppearance.BorderSize = 0;
 		_backFullScreenButton.FlatAppearance.BorderSize = 0;
 		_refreshFullScreenButton.FlatAppearance.BorderSize = 0;
 		_forwardFullScreenButton.FlatAppearance.BorderSize = 0;
-		
-		_closeFullScreenButton.Click += (_, _) => 
+
+		_closeFullScreenButton.Click += (_, _) =>
 		{
 			_fullScreenPanel.Visible = false;
 			Text = $"Nekosia API v{Program.AppVersion}";
@@ -105,17 +113,17 @@ internal partial class MainWindow : Form
 		_backFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.GoBack();
 		_refreshFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.Reload();
 		_forwardFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.GoForward();
-		
+
 		_fullScreenPanel.Controls.Add(_fullScreenWebView);
 		_fullScreenPanel.Controls.Add(_closeFullScreenButton);
 		_fullScreenPanel.Controls.Add(_backFullScreenButton);
 		_fullScreenPanel.Controls.Add(_refreshFullScreenButton);
 		_fullScreenPanel.Controls.Add(_forwardFullScreenButton);
 		Controls.Add(_fullScreenPanel);
-		
+
 		_fullScreenPanel.Resize += PositionFullScreenButtons;
 		PositionFullScreenButtons(null, EventArgs.Empty);
-		
+
 		_closeFullScreenButton.BringToFront();
 		_backFullScreenButton.BringToFront();
 		_refreshFullScreenButton.BringToFront();
@@ -127,7 +135,7 @@ internal partial class MainWindow : Form
 		const int margin = 10;
 		const int buttonSpacing = 5;
 		var panelWidth = _fullScreenPanel.Width;
-		
+
 		_closeFullScreenButton.Location = new Point(panelWidth - _closeFullScreenButton.Width - margin, margin);
 		_forwardFullScreenButton.Location = new Point(_closeFullScreenButton.Left - _forwardFullScreenButton.Width - buttonSpacing, margin);
 		_refreshFullScreenButton.Location = new Point(_forwardFullScreenButton.Left - _refreshFullScreenButton.Width - buttonSpacing, margin);
@@ -184,15 +192,15 @@ internal partial class MainWindow : Form
 	{
 		if (string.IsNullOrEmpty(url)) return false;
 		if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)) return false;
-		
+
 		if (uri.IsFile && url.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
 			return true;
-			
+
 		if (IsImageUrl(url)) return false;
-		
+
 		if (InternalDomains.Any(domain => uri.Host.Equals(domain, StringComparison.OrdinalIgnoreCase)))
 			return false;
-		
+
 		return true;
 	}
 
@@ -232,7 +240,7 @@ internal partial class MainWindow : Form
 			var json = await response.Content.ReadAsStringAsync();
 			var res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 
-			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null)
+			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null || res.Colors.Main is null)
 			{
 				MessageBox.Show("No image data received from the API.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
@@ -267,10 +275,20 @@ internal partial class MainWindow : Form
 			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", toolTip1, async () => await NavigateToUrlInternal(res.Source!.Url!));
 
 			var booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-			booruLinkLabel.Text = $"View in Nekosia Booru (recommended)";
+			booruLinkLabel.Text = "View in Nekosia Booru (recommended)";
 			toolTip1.SetToolTip(booruLinkLabel, $"If you want to add images to folders, comment on them, etc., register with the Nekosia service. Image ID: {res.Id}");
 
-			UpdateLinkHandler(booruLinkLabel, async void () => await NavigateToUrlInternal(booruUrl, forceFullscreen: true));
+			UpdateLinkHandler(booruLinkLabel, async void () =>
+			{
+				try
+				{
+					await NavigateToUrlInternal(booruUrl, true);
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show($"Error navigating to URL: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
+			});
 
 			IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors.Main!, res.Colors.Palette);
 		}
@@ -295,73 +313,104 @@ internal partial class MainWindow : Form
 	private static void SetLinkWithTooltip(LinkLabel label, string? url, string fallback, ToolTip tooltip, Func<Task> onClickAsync)
 	{
 		label.Text = string.IsNullOrEmpty(url) ? fallback : url.StartsWith("https://") ? url[8..] : url.StartsWith("http://") ? url[7..] : url;
-		if (!string.IsNullOrEmpty(url))
-			tooltip.SetToolTip(label, url);
-		UpdateLinkHandler(label, async void () => await onClickAsync());
+		if (!string.IsNullOrEmpty(url)) tooltip.SetToolTip(label, url);
+
+		UpdateLinkHandler(label, async void () =>
+		{
+			try
+			{
+				await onClickAsync();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show($"Error executing action: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		});
 	}
 
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
 	{
-		var tag = (sender as Button)?.Tag?.ToString();
-		if (string.IsNullOrEmpty(tag))
+		try
 		{
-			MessageBox.Show("Missing tag, please report this issue.", Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-			return;
-		}
+			var tag = (sender as Button)?.Tag?.ToString();
+			if (string.IsNullOrEmpty(tag))
+			{
+				MessageBox.Show("Missing tag, please report this issue.", Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
 
-		await FetchImage(tag, sender);
+			await FetchImage(tag, sender);
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show($"Error fetching image: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
 	}
 
 	private async void AllRetrievedImages_Click(object sender, EventArgs e)
 	{
-		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
-		if (imageIds.Count == 0)
+		try
 		{
-			MessageBox.Show("No images found in the database.", Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-			return;
+			List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
+			if (imageIds.Count == 0)
+			{
+				MessageBox.Show("No images found in the database.", Resources.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+				return;
+			}
+
+			if (!File.Exists(HtmlFilePath))
+			{
+				MessageBox.Show("The file image-list.html was not found.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return;
+			}
+
+			var htmlContent = await File.ReadAllTextAsync(HtmlFilePath);
+			IOrderedEnumerable<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = imageIds.OrderByDescending(image => image.FetchDate);
+			var imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
+			{
+				var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
+				var date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
+				return $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {gradient};'>" +
+				       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
+				       "<div class='image-footer'>" +
+				       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div></div>";
+			}));
+
+			htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
+			await File.WriteAllTextAsync(TempHtmlFilePath, htmlContent);
+			await NavigateToUrlInternal(TempHtmlFilePath);
 		}
-
-		if (!File.Exists(HtmlFilePath))
+		catch (Exception ex)
 		{
-			MessageBox.Show("The file image-list.html was not found.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-			return;
+			MessageBox.Show($"Error loading image history: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
-
-		var htmlContent = File.ReadAllText(HtmlFilePath);
-		IOrderedEnumerable<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = imageIds.OrderByDescending(image => image.FetchDate);
-		var imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
-		{
-			var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
-			var date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
-			return $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {gradient};'>" +
-			       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
-			       "<div class='image-footer'>" +
-			       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div></div>";
-		}));
-
-		htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
-		File.WriteAllText(TempHtmlFilePath, htmlContent);
-		await NavigateToUrlInternal(TempHtmlFilePath);
 	}
 
 	private async void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
 	{
-		rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
-		rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
+		try
+		{
+			rjButton40.Enabled = webView21.CoreWebView2.CanGoBack;
+			rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
 
-		var currentUrl = webView21.Source.ToString();
-		if (_history.Any(h => h.Url == currentUrl)) return;
-		var title = webView21.CoreWebView2.DocumentTitle;
-		var faviconPath = await History.GetFaviconPathAsync(currentUrl);
-		_history.Add((currentUrl, title, DateTime.Now));
-		HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
+			var currentUrl = webView21.Source.ToString();
+			if (_history.Any(h => h.Url == currentUrl)) return;
+			var title = webView21.CoreWebView2.DocumentTitle;
+			var faviconPath = await History.GetFaviconPathAsync(currentUrl);
+			_history.Add((currentUrl, title, DateTime.Now));
+			HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show($"Error handling navigation: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
 	}
 
 	private void FullScreenWebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
 	{
 		_backFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoBack;
 		_forwardFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoForward;
-		
+
 		var title = _fullScreenWebView.CoreWebView2.DocumentTitle;
 		if (!string.IsNullOrEmpty(title))
 			Text = $"Nekosia API v{Program.AppVersion} - {title}";
@@ -397,6 +446,26 @@ internal partial class MainWindow : Form
 
 	internal async void NavigateToUrl(string url)
 	{
-		await NavigateToUrlInternal(url);
+		try
+		{
+			await NavigateToUrlInternal(url);
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show($"Error navigating to URL: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+	}
+
+	private async Task InitializeAsync()
+	{
+		try
+		{
+			await InitializeWebView(webView21);
+			await FetchImage("catgirl", null);
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show($"Error during startup: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
 	}
 }
