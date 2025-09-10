@@ -1,5 +1,3 @@
-using System.Data;
-using System.Data.SQLite;
 
 namespace AnimeImages.Database;
 
@@ -7,32 +5,26 @@ internal static class IdsDatabase
 {
 	private static readonly string ConnectionString = $"Data Source={Path.Combine(Program.AppData, "ids.db")};Version=3;";
 	private static SQLiteConnection? _database;
-	private static readonly object _lock = new();
+	private static readonly Lock Lock = new();
 
 	internal static void Initialize()
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			if (_database != null) return;
 
 			_database = new SQLiteConnection(ConnectionString);
 			_database.Open();
 
-			using SQLiteCommand command = new(@"CREATE TABLE IF NOT EXISTS ImageIds (
-	                                                Id TEXT PRIMARY KEY, 
-	                                                ImageUrl TEXT, 
-	                                                BooruUrl TEXT, 
-	                                                MainColor TEXT,
-	                                                ColorPalette TEXT,
-	                                                FetchDate DATETIME DEFAULT CURRENT_TIMESTAMP)",
-				_database);
+			using SQLiteCommand command = new(
+				"CREATE TABLE IF NOT EXISTS ImageIds (Id TEXT PRIMARY KEY, ImageUrl TEXT, BooruUrl TEXT, MainColor TEXT, ColorPalette TEXT, FetchDate DATETIME DEFAULT CURRENT_TIMESTAMP)", _database);
 			command.ExecuteNonQuery();
 		}
 	}
 
 	internal static void SaveImageIdToDatabase(string imageId, string imageUrl, string booruUrl, string mainColor, string[] colorPalette)
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			if (_database is not { State: ConnectionState.Open }) return;
 
@@ -50,7 +42,7 @@ internal static class IdsDatabase
 
 	internal static List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> GetAllImageIds()
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> result = [];
 

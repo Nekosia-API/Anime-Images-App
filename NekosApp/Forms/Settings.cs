@@ -1,25 +1,11 @@
-using AnimeImages.Database;
-using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.WinForms;
-
 namespace AnimeImages.Forms;
 
-internal partial class Settings : Form
+internal partial class Settings(WebView2 webView) : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
 	private static readonly Lock ConfigLock = new();
 	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
-	private readonly WebView2 _webView;
 	private Dictionary<string, string> _configSettings = null!;
-
-	internal Settings(WebView2 webView)
-	{
-		_webView = webView;
-		if (_webView.CoreWebView2 == null) MessageBox.Show("The WebView2 service has not been initialized.", @"WebView2", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-		InitializeComponent();
-		LoadAndApplyConfigSettings();
-	}
 
 	private async void ClearBrowserCache_Click(object sender, EventArgs e)
 	{
@@ -69,7 +55,7 @@ internal partial class Settings : Form
 	{
 		try
 		{
-			await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
+			await webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
 		}
 		catch (Exception ex)
 		{
@@ -103,8 +89,7 @@ internal partial class Settings : Form
 
 	private static string FormatSize(long bytes)
 	{
-		if (bytes < 8)
-			return $"{bytes * 8} bits";
+		if (bytes < 8) return $"{bytes * 8} bits";
 
 		double len = bytes;
 		var order = 0;

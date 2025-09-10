@@ -1,6 +1,5 @@
 using System.Reflection;
 using AnimeImages.Forms;
-using AnimeImages.Properties;
 
 namespace AnimeImages;
 

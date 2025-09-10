@@ -1,11 +1,3 @@
-using System.Globalization;
-using AnimeImages.Database;
-using AnimeImages.Properties;
-using AnimeImages.Scripts;
-using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.WinForms;
-using Newtonsoft.Json;
-
 namespace AnimeImages.Forms;
 
 internal partial class MainWindow : Form
@@ -16,6 +8,8 @@ internal partial class MainWindow : Form
 	private static readonly string HtmlFilePath = Path.Combine(Application.StartupPath, "assets", "www", "image-list.html");
 	private static readonly string TempHtmlFilePath = Path.Combine(Path.GetTempPath(), "nekosia_images-preview.html");
 	private static readonly string[] InternalDomains = ["api.nekosia.cat", "127.0.0.1"];
+
+	private static readonly SearchValues<string> ImageExtensions = SearchValues.Create([".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp"], StringComparison.OrdinalIgnoreCase);
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
 	private Button _backFullScreenButton = null!;
@@ -41,27 +35,21 @@ internal partial class MainWindow : Form
 
 		_ = InitializeAsync();
 
-		_rjButtons = Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton")).ToList();
+		_rjButtons = [.. Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton"))];
 		Text += $" v{Program.AppVersion}";
 	}
 
 	private static string GenerateUrl(string? type)
 	{
 		var (sessionType, compressedImages) = Settings.ReadConfigSettings();
-		string? query = null;
 
-		switch (sessionType)
+		Sessions.Initialize();
+		var query = sessionType switch
 		{
-			case 1:
-			{
-				Sessions.Initialize();
-				if (!string.IsNullOrEmpty(Sessions._sessionId)) query = $"session=id&id={Sessions._sessionId}";
-				break;
-			}
-			case 2:
-				query = "session=ip";
-				break;
-		}
+			1 when !string.IsNullOrEmpty(Sessions._sessionId) => $"session=id&id={Sessions._sessionId}",
+			2 => "session=ip",
+			_ => null
+		};
 
 		var url = $"https://api.nekosia.cat/api/v1/images/{type}";
 		if (!string.IsNullOrEmpty(query)) url += $"?{query}";
@@ -159,9 +147,11 @@ internal partial class MainWindow : Form
 	private static void UpdateDoubleClickHandler(Label label, Action action)
 	{
 		RemoveDoubleClickEventHandler(label);
-		EventHandler handler = (_, _) => action();
-		label.DoubleClick += handler;
-		DoubleClickHandlers[label] = handler;
+		label.DoubleClick += Handler;
+		DoubleClickHandlers[label] = Handler;
+		return;
+
+		void Handler(object? sender, EventArgs e) => action();
 	}
 
 	private static Color LightenColor(Color color, double factor)
@@ -176,16 +166,16 @@ internal partial class MainWindow : Form
 	private static void UpdateLinkHandler(LinkLabel label, Action action)
 	{
 		RemoveLinkClickedEventHandler(label);
-		LinkLabelLinkClickedEventHandler handler = (_, _) => action();
-		label.LinkClicked += handler;
-		LinkClickedHandlers[label] = handler;
+		label.LinkClicked += Handler;
+		LinkClickedHandlers[label] = Handler;
+		return;
+
+		void Handler(object? sender, LinkLabelLinkClickedEventArgs e) => action();
 	}
 
 	private static bool IsImageUrl(string url)
 	{
-		if (string.IsNullOrEmpty(url)) return false;
-		var imageExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp" };
-		return imageExtensions.Any(ext => url.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
+		return !string.IsNullOrEmpty(url) && ImageExtensions.Contains(Path.GetExtension(url));
 	}
 
 	private static bool ShouldOpenInFullscreen(string url)

@@ -1,0 +1,10 @@
+global using System.Buffers;
+global using System.Data;
+global using System.Data.SQLite;
+global using System.Globalization;
+global using Microsoft.Web.WebView2.Core;
+global using Microsoft.Web.WebView2.WinForms;
+global using Newtonsoft.Json;
+global using AnimeImages.Database;
+global using AnimeImages.Properties;
+global using AnimeImages.Scripts;

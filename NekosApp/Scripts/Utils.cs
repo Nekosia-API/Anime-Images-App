@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace AnimeImages.Scripts;
 
 internal static class Utils

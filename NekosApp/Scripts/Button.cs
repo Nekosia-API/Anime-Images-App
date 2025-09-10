@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Drawing.Drawing2D;
 
-namespace AnimeImages;
+namespace AnimeImages.Scripts;
 
 [DesignerCategory("Code")]
 [ToolboxItem(true)]
@@ -94,7 +94,7 @@ public sealed class RjButton : Button
 		if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
 		Rectangle rectSurface = ClientRectangle;
-		Rectangle rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
+		var rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
 		var smoothSize = _borderSize > 0 ? _borderSize : 2;
 		var adjustedRadius = Math.Max(0, _borderRadius - _borderSize);
 

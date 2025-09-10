@@ -1,5 +1,3 @@
-using Newtonsoft.Json;
-
 namespace AnimeImages;
 
 internal class NekosiaResponse
@@ -20,23 +18,20 @@ internal class NekosiaResponse
 	[JsonProperty("attribution")] internal Attribution? Attribution { get; set; }
 }
 
-internal class Colors
-{
-	[JsonProperty("main")] internal string? Main { get; set; }
-	[JsonProperty("palette")] internal string[]? Palette { get; set; }
-}
+internal record Colors(
+	[property: JsonProperty("main")] string? Main,
+	[property: JsonProperty("palette")] string[]? Palette
+);
 
-internal class ImageUrls
-{
-	[JsonProperty("original")] internal ImageDetail? Original { get; set; }
+internal record ImageUrls(
+	[property: JsonProperty("original")] ImageDetail? Original
 	// [JsonProperty("compressed")] internal ImageDetail? Compressed { get; set; }
-}
+);
 
-internal class ImageDetail
-{
-	[JsonProperty("url")] internal string? Url { get; set; }
+internal record ImageDetail(
+	[property: JsonProperty("url")] string? Url
 	// [JsonProperty("extension")] internal string? Extension { get; set; }
-}
+);
 
 // internal class Metadata
 // {
@@ -52,23 +47,20 @@ internal class ImageDetail
 // [JsonProperty("extension")] internal string? Extension { get; set; }
 // }
 
-internal class Anime
-{
-	[JsonProperty("title")] internal string? Title { get; set; }
-	[JsonProperty("character")] internal string? Character { get; set; }
-}
+internal record Anime(
+	[property: JsonProperty("title")] string? Title,
+	[property: JsonProperty("character")] string? Character
+);
 
-internal class Source
-{
-	[JsonProperty("url")] internal string? Url { get; set; }
+internal record Source(
+	[property: JsonProperty("url")] string? Url
 	// [JsonProperty("direct")] internal string? Direct { get; set; }
-}
+);
 
-internal class Attribution
-{
+internal record Attribution(
 	// [JsonProperty("artist")] internal Artist? Artist { get; set; }
-	[JsonProperty("copyright")] internal string? Copyright { get; set; }
-}
+	[property: JsonProperty("copyright")] string? Copyright
+);
 
 // internal class Artist
 // {

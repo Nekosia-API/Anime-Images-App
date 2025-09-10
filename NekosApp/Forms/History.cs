@@ -1,7 +1,3 @@
-using System.Globalization;
-using AnimeImages.Database;
-using AnimeImages.Properties;
-
 namespace AnimeImages.Forms;
 
 internal partial class History : Form

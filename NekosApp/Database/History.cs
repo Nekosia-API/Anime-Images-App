@@ -1,7 +1,3 @@
-using System.Data;
-using System.Data.SQLite;
-using System.Globalization;
-
 namespace AnimeImages.Database;
 
 internal static class HistoryDatabase
@@ -9,33 +5,26 @@ internal static class HistoryDatabase
 	internal static readonly string DatabasePath = Path.Combine(Program.AppData, "history.db");
 	private static readonly string HistoryConnectionString = $"Data Source={DatabasePath};Version=3;";
 	private static SQLiteConnection? _historyDatabase;
-	private static readonly object _lock = new();
+	private static readonly Lock Lock = new();
 
 	internal static void Initialize()
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			if (_historyDatabase != null) return;
 
 			_historyDatabase = new SQLiteConnection(HistoryConnectionString);
 			_historyDatabase.Open();
 
-			using SQLiteCommand command = new("""
-			                                  CREATE TABLE IF NOT EXISTS History (
-			                                  Id INTEGER PRIMARY KEY AUTOINCREMENT, 
-			                                  Url TEXT NOT NULL, 
-			                                  Title TEXT, 
-			                                  VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP,
-			                                  FaviconPath TEXT)
-			                                  """,
-				_historyDatabase);
+			using SQLiteCommand command = new(
+				"CREATE TABLE IF NOT EXISTS History (Id INTEGER PRIMARY KEY AUTOINCREMENT, Url TEXT NOT NULL, Title TEXT, VisitDate DATETIME DEFAULT CURRENT_TIMESTAMP, FaviconPath TEXT)", _historyDatabase);
 			command.ExecuteNonQuery();
 		}
 	}
 
 	internal static void SaveHistory(string url, string title, string faviconPath)
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			if (_historyDatabase is not { State: ConnectionState.Open }) return;
 
@@ -52,7 +41,7 @@ internal static class HistoryDatabase
 
 	internal static List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> GetHistory()
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			List<(string Url, string Title, DateTime VisitDate, string FaviconPath)> history = [];
 
@@ -76,7 +65,7 @@ internal static class HistoryDatabase
 
 	internal static void Disconnect()
 	{
-		lock (_lock)
+		lock (Lock)
 		{
 			if (_historyDatabase is not { State: ConnectionState.Open }) return;
 			_historyDatabase.Close();
