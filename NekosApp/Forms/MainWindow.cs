@@ -228,8 +228,8 @@ internal partial class MainWindow : Form
 			HttpResponseMessage response = await Program.NekoHttpClient.GetAsync(GenerateUrl(type));
 			response.EnsureSuccessStatusCode();
 			var json = await response.Content.ReadAsStringAsync();
-			var res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 
+			var res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null || res.Colors.Main is null)
 			{
 				MessageBox.Show("No image data received from the API.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
