@@ -18,9 +18,13 @@ internal partial class MainWindow : Form
 
 	private readonly List<(string Url, string Title, DateTime Date)> _history = [];
 	private Button _closeFullScreenButton = null!;
+	private Button _backFullScreenButton = null!;
+	private Button _refreshFullScreenButton = null!;
+	private Button _forwardFullScreenButton = null!;
 	private Panel _fullScreenPanel = null!;
 	private WebView2 _fullScreenWebView = null!;
 	private List<RjButton>? _rjButtons;
+	private static readonly string[] InternalDomains = ["api.nekosia.cat", "127.0.0.1"];
 
 	internal MainWindow()
 	{
@@ -80,25 +84,54 @@ internal partial class MainWindow : Form
 	{
 		_fullScreenPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black, Visible = false };
 		_fullScreenWebView = new WebView2 { Dock = DockStyle.Fill };
-		_closeFullScreenButton = new Button
-		{
-			Text = "╳",
-			ForeColor = Color.Black,
-			BackColor = Color.White,
-			FlatStyle = FlatStyle.Flat,
-			Size = new Size(32, 32),
-			Font = new Font("Segoe UI", 8F),
-			TabStop = false,
-			Cursor = Cursors.Hand
-		};
+		
+		var buttonStyle = new { Size = new Size(32, 32), Font = new Font("Segoe UI", 8F), ForeColor = Color.Black, BackColor = Color.White, FlatStyle = FlatStyle.Flat, TabStop = false, Cursor = Cursors.Hand };
+		
+		_closeFullScreenButton = new Button { Text = "╳", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
+		_backFullScreenButton = new Button { Text = "❮", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
+		_refreshFullScreenButton = new Button { Text = "↺", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
+		_forwardFullScreenButton = new Button { Text = "❯", Size = buttonStyle.Size, Font = buttonStyle.Font, ForeColor = buttonStyle.ForeColor, BackColor = buttonStyle.BackColor, FlatStyle = buttonStyle.FlatStyle, TabStop = buttonStyle.TabStop, Cursor = buttonStyle.Cursor };
+		
 		_closeFullScreenButton.FlatAppearance.BorderSize = 0;
-		_closeFullScreenButton.Click += (_, _) => _fullScreenPanel.Visible = false;
+		_backFullScreenButton.FlatAppearance.BorderSize = 0;
+		_refreshFullScreenButton.FlatAppearance.BorderSize = 0;
+		_forwardFullScreenButton.FlatAppearance.BorderSize = 0;
+		
+		_closeFullScreenButton.Click += (_, _) => 
+		{
+			_fullScreenPanel.Visible = false;
+			Text = $"Nekosia API v{Program.AppVersion}";
+		};
+		_backFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.GoBack();
+		_refreshFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.Reload();
+		_forwardFullScreenButton.Click += (_, _) => _fullScreenWebView.CoreWebView2?.GoForward();
+		
 		_fullScreenPanel.Controls.Add(_fullScreenWebView);
 		_fullScreenPanel.Controls.Add(_closeFullScreenButton);
+		_fullScreenPanel.Controls.Add(_backFullScreenButton);
+		_fullScreenPanel.Controls.Add(_refreshFullScreenButton);
+		_fullScreenPanel.Controls.Add(_forwardFullScreenButton);
 		Controls.Add(_fullScreenPanel);
-		_fullScreenPanel.Resize += (_, _) => _closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
-		_closeFullScreenButton.Location = new Point(_fullScreenPanel.Width - _closeFullScreenButton.Width - 20, 10);
+		
+		_fullScreenPanel.Resize += PositionFullScreenButtons;
+		PositionFullScreenButtons(null, EventArgs.Empty);
+		
 		_closeFullScreenButton.BringToFront();
+		_backFullScreenButton.BringToFront();
+		_refreshFullScreenButton.BringToFront();
+		_forwardFullScreenButton.BringToFront();
+	}
+
+	private void PositionFullScreenButtons(object? sender, EventArgs e)
+	{
+		const int margin = 10;
+		const int buttonSpacing = 5;
+		var panelWidth = _fullScreenPanel.Width;
+		
+		_closeFullScreenButton.Location = new Point(panelWidth - _closeFullScreenButton.Width - margin, margin);
+		_forwardFullScreenButton.Location = new Point(_closeFullScreenButton.Left - _forwardFullScreenButton.Width - buttonSpacing, margin);
+		_refreshFullScreenButton.Location = new Point(_forwardFullScreenButton.Left - _refreshFullScreenButton.Width - buttonSpacing, margin);
+		_backFullScreenButton.Location = new Point(_refreshFullScreenButton.Left - _backFullScreenButton.Width - buttonSpacing, margin);
 	}
 
 	private static void RemoveLinkClickedEventHandler(LinkLabel label)
@@ -138,6 +171,50 @@ internal partial class MainWindow : Form
 		LinkLabelLinkClickedEventHandler handler = (_, _) => action();
 		label.LinkClicked += handler;
 		LinkClickedHandlers[label] = handler;
+	}
+
+	private static bool IsImageUrl(string url)
+	{
+		if (string.IsNullOrEmpty(url)) return false;
+		var imageExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp" };
+		return imageExtensions.Any(ext => url.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
+	}
+
+	private static bool ShouldOpenInFullscreen(string url)
+	{
+		if (string.IsNullOrEmpty(url)) return false;
+		if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)) return false;
+		
+		if (uri.IsFile && url.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+			return true;
+			
+		if (IsImageUrl(url)) return false;
+		
+		if (InternalDomains.Any(domain => uri.Host.Equals(domain, StringComparison.OrdinalIgnoreCase)))
+			return false;
+		
+		return true;
+	}
+
+	private async Task NavigateToUrlInternal(string url, bool forceFullscreen = false)
+	{
+		if (ShouldOpenInFullscreen(url) || forceFullscreen)
+		{
+			if (_fullScreenWebView.CoreWebView2 == null)
+			{
+				await InitializeWebView(_fullScreenWebView);
+				if (_fullScreenWebView.CoreWebView2 != null)
+					_fullScreenWebView.CoreWebView2.NavigationCompleted += FullScreenWebView_NavigationCompleted;
+			}
+
+			_fullScreenWebView.Source = new Uri(url);
+			_fullScreenPanel.BringToFront();
+			_fullScreenPanel.Visible = true;
+		}
+		else
+		{
+			webView21.Source = new Uri(url);
+		}
 	}
 
 	private async Task FetchImage(string? type, object? sender)
@@ -187,20 +264,13 @@ internal partial class MainWindow : Form
 			toolTip1.SetToolTip(copyrightLabel, res.Id);
 			UpdateDoubleClickHandler(copyrightLabel, () => Clipboard.SetText(res.Id));
 
-			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", toolTip1, () => webView21.Source = new Uri(res.Source!.Url!));
+			SetLinkWithTooltip(sourceLinkLabel, res.Source?.Url, "N/A", toolTip1, async () => await NavigateToUrlInternal(res.Source!.Url!));
 
 			var booruUrl = $"https://nekosia.cat/booru/tags/{res.Category}/{res.Id}";
-			booruLinkLabel.Text = $"View on Nekosia Booru ({res.Id})";
-			toolTip1.SetToolTip(booruLinkLabel, booruUrl);
+			booruLinkLabel.Text = $"View in Nekosia Booru (recommended)";
+			toolTip1.SetToolTip(booruLinkLabel, $"If you want to add images to folders, comment on them, etc., register with the Nekosia service. Image ID: {res.Id}");
 
-			UpdateLinkHandler(booruLinkLabel, async void () =>
-			{
-				if (_fullScreenWebView.CoreWebView2 == null) await InitializeWebView(_fullScreenWebView);
-
-				_fullScreenWebView.Source = new Uri(booruUrl);
-				_fullScreenPanel.BringToFront();
-				_fullScreenPanel.Visible = true;
-			});
+			UpdateLinkHandler(booruLinkLabel, async void () => await NavigateToUrlInternal(booruUrl, forceFullscreen: true));
 
 			IdsDatabase.SaveImageIdToDatabase(res.Id, res.Image.Original.Url, booruUrl, res.Colors.Main!, res.Colors.Palette);
 		}
@@ -222,12 +292,12 @@ internal partial class MainWindow : Form
 		}
 	}
 
-	private static void SetLinkWithTooltip(LinkLabel label, string? url, string fallback, ToolTip tooltip, Action onClick)
+	private static void SetLinkWithTooltip(LinkLabel label, string? url, string fallback, ToolTip tooltip, Func<Task> onClickAsync)
 	{
 		label.Text = string.IsNullOrEmpty(url) ? fallback : url.StartsWith("https://") ? url[8..] : url.StartsWith("http://") ? url[7..] : url;
 		if (!string.IsNullOrEmpty(url))
 			tooltip.SetToolTip(label, url);
-		UpdateLinkHandler(label, onClick);
+		UpdateLinkHandler(label, async void () => await onClickAsync());
 	}
 
 	private async void FetchImageButton_Click(object? sender, EventArgs e)
@@ -242,7 +312,7 @@ internal partial class MainWindow : Form
 		await FetchImage(tag, sender);
 	}
 
-	private void AllRetrievedImages_Click(object sender, EventArgs e)
+	private async void AllRetrievedImages_Click(object sender, EventArgs e)
 	{
 		List<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> imageIds = IdsDatabase.GetAllImageIds();
 		if (imageIds.Count == 0)
@@ -271,7 +341,7 @@ internal partial class MainWindow : Form
 
 		htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
 		File.WriteAllText(TempHtmlFilePath, htmlContent);
-		webView21.Source = new Uri(TempHtmlFilePath);
+		await NavigateToUrlInternal(TempHtmlFilePath);
 	}
 
 	private async void WebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
@@ -285,6 +355,16 @@ internal partial class MainWindow : Form
 		var faviconPath = await History.GetFaviconPathAsync(currentUrl);
 		_history.Add((currentUrl, title, DateTime.Now));
 		HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
+	}
+
+	private void FullScreenWebView_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
+	{
+		_backFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoBack;
+		_forwardFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoForward;
+		
+		var title = _fullScreenWebView.CoreWebView2.DocumentTitle;
+		if (!string.IsNullOrEmpty(title))
+			Text = $"Nekosia API v{Program.AppVersion} - {title}";
 	}
 
 	private void WebViewBack_Click(object sender, EventArgs e)
@@ -315,8 +395,8 @@ internal partial class MainWindow : Form
 		historyForm.Show();
 	}
 
-	internal void NavigateToUrl(string url)
+	internal async void NavigateToUrl(string url)
 	{
-		webView21.Source = new Uri(url);
+		await NavigateToUrlInternal(url);
 	}
 }
