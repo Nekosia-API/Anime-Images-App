@@ -16,7 +16,7 @@ internal static class Program
 	private static readonly Lazy<HttpClient> HClient = new(() =>
 	{
 		HttpClient client = new();
-		client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; StellaBeacon/{AppVersion}; +https://nekosia.cat)");
+		client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; AnimeImages/{AppVersion}; +https://nekosia.cat)");
 		return client;
 	});
 
