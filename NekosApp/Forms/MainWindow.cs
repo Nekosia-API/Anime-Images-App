@@ -151,7 +151,10 @@ internal partial class MainWindow : Form
 		DoubleClickHandlers[label] = Handler;
 		return;
 
-		void Handler(object? sender, EventArgs e) => action();
+		void Handler(object? sender, EventArgs e)
+		{
+			action();
+		}
 	}
 
 	private static Color LightenColor(Color color, double factor)
@@ -170,7 +173,10 @@ internal partial class MainWindow : Form
 		LinkClickedHandlers[label] = Handler;
 		return;
 
-		void Handler(object? sender, LinkLabelLinkClickedEventArgs e) => action();
+		void Handler(object? sender, LinkLabelLinkClickedEventArgs e)
+		{
+			action();
+		}
 	}
 
 	private static bool IsImageUrl(string url)
@@ -356,17 +362,21 @@ internal partial class MainWindow : Form
 
 			var htmlContent = await File.ReadAllTextAsync(HtmlFilePath);
 			IOrderedEnumerable<(string Id, string ImageUrl, string BooruUrl, string MainColor, string[] ColorPalette, DateTime FetchDate)> sortedImages = imageIds.OrderByDescending(image => image.FetchDate);
-			var imageHtml = string.Join(string.Empty, sortedImages.Select(image =>
-			{
-				var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
-				var date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
-				return $"<div class='image-card' style='border:1px solid {Utils.HexToRgba(image.MainColor, 0.81)};background:{gradient}'>" +
-				       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
-				       "<div class='image-footer'>" +
-				       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div></div>";
-			}));
 
-			htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtml);
+			var imageHtmlBuilder = new StringBuilder();
+			foreach ((var id, var imageUrl, var booruUrl, var mainColor, var colorPalette, DateTime fetchDate) in sortedImages)
+			{
+				var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(colorPalette[0], 0.92)}, {Utils.HexToRgba(colorPalette[1], 0.92)})";
+				var date = fetchDate.ToString(CultureInfo.CurrentCulture);
+
+				imageHtmlBuilder.Append($"<div class='image-card' style='border:1px solid {Utils.HexToRgba(mainColor, 0.81)};background:{gradient}'>")
+					.Append($"<img data-src='{imageUrl}' alt='Image {id}' class='lazy-load' title='{date}'>")
+					.Append("<div class='image-footer'>")
+					.Append($"<a href='{imageUrl}'>View on fullscreen</a> | <a href='{booruUrl}'>View on Booru</a>")
+					.Append("</div></div>");
+			}
+
+			htmlContent = htmlContent.Replace("<!--IMAGES-->", imageHtmlBuilder.ToString());
 			await File.WriteAllTextAsync(TempHtmlFilePath, htmlContent);
 			await NavigateToUrlInternal(TempHtmlFilePath);
 		}

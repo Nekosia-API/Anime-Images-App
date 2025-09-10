@@ -1,4 +1,3 @@
-
 namespace AnimeImages.Database;
 
 internal static class IdsDatabase

@@ -94,7 +94,7 @@ public sealed class RjButton : Button
 		if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
 		Rectangle rectSurface = ClientRectangle;
-		var rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
+		Rectangle rectBorder = Rectangle.Inflate(rectSurface, -_borderSize, -_borderSize);
 		var smoothSize = _borderSize > 0 ? _borderSize : 2;
 		var adjustedRadius = Math.Max(0, _borderRadius - _borderSize);
 

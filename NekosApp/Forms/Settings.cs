@@ -24,7 +24,7 @@ internal partial class Settings(WebView2 webView) : Form
 		var initialSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
 
-		await DeleteIfExistsAsync(History.FaviconPath);
+		DeleteIfExists(History.FaviconPath);
 		var finalSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
 		var freedSpace = initialSize - finalSize;
 
@@ -40,7 +40,7 @@ internal partial class Settings(WebView2 webView) : Form
 		var initialSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.BrowsingHistory);
 
-		await DeleteIfExistsAsync(HistoryDatabase.DatabasePath);
+		DeleteIfExists(HistoryDatabase.DatabasePath);
 		var finalSize = GetTotalSize(HistoryDatabase.DatabasePath, _ebWebViewPath);
 		var freedSpace = initialSize - finalSize;
 
@@ -55,7 +55,10 @@ internal partial class Settings(WebView2 webView) : Form
 	{
 		try
 		{
-			await webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
+			if (webView.CoreWebView2 != null)
+				await webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
+			else
+				UpdateLabel("WebView2 is not initialized.");
 		}
 		catch (Exception ex)
 		{
@@ -89,7 +92,8 @@ internal partial class Settings(WebView2 webView) : Form
 
 	private static string FormatSize(long bytes)
 	{
-		if (bytes < 8) return $"{bytes * 8} bits";
+		if (bytes <= 0) return "0 bytes";
+		if (bytes < 1024) return $"{bytes} bytes";
 
 		double len = bytes;
 		var order = 0;
@@ -156,7 +160,7 @@ internal partial class Settings(WebView2 webView) : Form
 	{
 		Dictionary<string, string> settings = LoadConfigSettings();
 
-		var sessionType = settings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 0;
+		var sessionType = settings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 1;
 		var compressedImages = settings.TryGetValue("CompressedImages", out var compressedValue) && bool.TryParse(compressedValue, out var isCompressed) && isCompressed;
 		return (sessionType, compressedImages);
 	}
@@ -176,12 +180,12 @@ internal partial class Settings(WebView2 webView) : Form
 		return paths.Sum(GetDirectoryOrFileSize);
 	}
 
-	private static async Task DeleteIfExistsAsync(string path)
+	private static void DeleteIfExists(string path)
 	{
 		if (Directory.Exists(path))
 			try
 			{
-				await Task.Run(() => Directory.Delete(path, true));
+				Directory.Delete(path, true);
 			}
 			catch
 			{
@@ -190,7 +194,7 @@ internal partial class Settings(WebView2 webView) : Form
 		else if (File.Exists(path))
 			try
 			{
-				await Task.Run(() => File.Delete(path));
+				File.Delete(path);
 			}
 			catch
 			{

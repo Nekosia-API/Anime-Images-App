@@ -2,6 +2,7 @@ global using System.Buffers;
 global using System.Data;
 global using System.Data.SQLite;
 global using System.Globalization;
+global using System.Text;
 global using Microsoft.Web.WebView2.Core;
 global using Microsoft.Web.WebView2.WinForms;
 global using Newtonsoft.Json;
