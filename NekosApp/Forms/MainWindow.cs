@@ -360,7 +360,7 @@ internal partial class MainWindow : Form
 			{
 				var gradient = $"linear-gradient(to right bottom, {Utils.HexToRgba(image.ColorPalette[0], 0.92)}, {Utils.HexToRgba(image.ColorPalette[1], 0.92)})";
 				var date = image.FetchDate.ToString(CultureInfo.CurrentCulture);
-				return $"<div class='image-card' style='border: 1px solid {Utils.HexToRgba(image.MainColor, 0.81)}; background: {gradient};'>" +
+				return $"<div class='image-card' style='border:1px solid {Utils.HexToRgba(image.MainColor, 0.81)};background:{gradient}'>" +
 				       $"<img data-src='{image.ImageUrl}' alt='Image {image.Id}' class='lazy-load' title='{date}'>" +
 				       "<div class='image-footer'>" +
 				       $"<a href='{image.ImageUrl}'>View on fullscreen</a> | <a href='{image.BooruUrl}'>View on Booru</a></div></div>";
