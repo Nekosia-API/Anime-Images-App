@@ -1,11 +1,39 @@
 namespace AnimeImages.Forms;
 
-internal partial class SettingsWindow(WebView2 webView) : Form
+internal partial class SettingsWindow : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
 	private static readonly Lock ConfigLock = new();
 	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
+
+	private readonly WebView2 _webView;
 	private Dictionary<string, string> _configSettings = null!;
+
+	internal SettingsWindow(WebView2 webView)
+	{
+		_webView = webView;
+		InitializeComponent();
+		LoadSettings();
+	}
+
+	private void LoadSettings()
+	{
+		try
+		{
+			Directory.CreateDirectory(Program.AppData);
+			_configSettings = LoadConfigSettings();
+
+			var (sessionType, compressedImages) = ReadConfigSettings();
+			comboBox1.SelectedIndex = sessionType;
+			checkBox1.Checked = compressedImages;
+
+			Program.Logger.Info("Settings window loaded");
+		}
+		catch (Exception ex)
+		{
+			Program.Logger.Error(ex, "Error loading settings");
+		}
+	}
 
 	private async void ClearBrowserCache_Click(object sender, EventArgs e)
 	{
@@ -55,8 +83,8 @@ internal partial class SettingsWindow(WebView2 webView) : Form
 	{
 		try
 		{
-			if (webView.CoreWebView2 != null)
-				await webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
+			if (_webView.CoreWebView2 != null)
+				await _webView.CoreWebView2.Profile.ClearBrowsingDataAsync(type);
 			else
 				UpdateLabel("WebView2 is not initialized.");
 		}
