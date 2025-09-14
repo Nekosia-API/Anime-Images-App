@@ -7,7 +7,7 @@ internal partial class UpdatedWindow : Form
 		InitializeComponent();
 		LoadImage();
 
-		Program.Logger.Info($"Loaded {Text}");
+		Program.Logger.Info("Update window displayed to user");
 	}
 
 	private void LoadImage()
@@ -22,12 +22,12 @@ internal partial class UpdatedWindow : Form
 			}
 			else
 			{
-				Program.Logger.Info($"File {imagePath} not found");
+				Program.Logger.Warn($"Update window image not found: {imagePath}");
 			}
 		}
 		catch (Exception ex)
 		{
-			Program.Logger.Info(ex);
+			Program.Logger.Error(ex, "Failed to load update window image");
 			MessageBox.Show($"Error loading image: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}

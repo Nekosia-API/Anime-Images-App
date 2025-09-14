@@ -37,6 +37,8 @@ internal partial class MainWindow : Form
 
 		_rjButtons = [.. Controls.OfType<RjButton>().Where(b => b.Name.StartsWith("rjButton"))];
 		Text += $" v{Program.AppVersion}";
+
+		Program.Logger.Info("Application ready");
 	}
 
 	private static string GenerateUrl(string? type)
@@ -69,9 +71,11 @@ internal partial class MainWindow : Form
 			settings.AreHostObjectsAllowed = false;
 			settings.IsPasswordAutosaveEnabled = false;
 			webView21.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
+			Program.Logger.Info("WebView2 ready");
 		}
 		catch (Exception ex)
 		{
+			Program.Logger.Error(ex, "Failed to initialize WebView2");
 			MessageBox.Show($"Failed to initialize WebView2: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
@@ -202,6 +206,8 @@ internal partial class MainWindow : Form
 
 	private async Task NavigateToUrlInternal(string url, bool forceFullscreen = false)
 	{
+		Program.Logger.Info($"Navigating to: {url}");
+
 		if (ShouldOpenInFullscreen(url) || forceFullscreen)
 		{
 			if (_fullScreenWebView.CoreWebView2 == null)
@@ -223,6 +229,7 @@ internal partial class MainWindow : Form
 
 	private async Task FetchImage(string? type, object? sender)
 	{
+
 		if (sender is Button btn1)
 		{
 			btn1.Enabled = false;
@@ -238,12 +245,15 @@ internal partial class MainWindow : Form
 			var res = JsonConvert.DeserializeObject<NekosiaResponse>(json);
 			if (res?.Image?.Original?.Url is null || res.Id is null || res.Colors?.Palette is null || res.Colors.Main is null)
 			{
+				Program.Logger.Warn("API returned incomplete image data");
 				MessageBox.Show("No image data received from the API.", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
 			}
 
 			_currentImageUrl = res.Image.Original.Url;
 			webView21.Source = new Uri(_currentImageUrl);
+
+			Program.Logger.Info($"Image loaded: {res.Id} - {res.Image.Original.Url}");
 
 			Color mainColor = ColorTranslator.FromHtml(res.Colors.Main!);
 			Color textColor = 0.299 * mainColor.R + 0.587 * mainColor.G + 0.114 * mainColor.B > 128 ? Color.Black : Color.White;
@@ -290,10 +300,12 @@ internal partial class MainWindow : Form
 		}
 		catch (HttpRequestException ex)
 		{
+			Program.Logger.Error(ex, "HTTP error while fetching image");
 			MessageBox.Show($"Error fetching image: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		catch (Exception ex)
 		{
+			Program.Logger.Error(ex, "Unexpected error while fetching image");
 			MessageBox.Show($"Unexpected error: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
@@ -382,6 +394,7 @@ internal partial class MainWindow : Form
 		}
 		catch (Exception ex)
 		{
+			Program.Logger.Error(ex, "Error loading image history");
 			MessageBox.Show($"Error loading image history: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
@@ -394,6 +407,12 @@ internal partial class MainWindow : Form
 			rjButton41.Enabled = webView21.CoreWebView2.CanGoForward;
 
 			var currentUrl = webView21.Source.ToString();
+
+			if (!currentUrl.Equals(_currentImageUrl, StringComparison.OrdinalIgnoreCase))
+			{
+				Program.Logger.Info($"WebView navigated to: {currentUrl}");
+			}
+
 			if (_history.Any(h => h.Url == currentUrl)) return;
 			var title = webView21.CoreWebView2.DocumentTitle;
 			var faviconPath = await HistoryWindow.GetFaviconPathAsync(currentUrl);
@@ -402,6 +421,7 @@ internal partial class MainWindow : Form
 		}
 		catch (Exception ex)
 		{
+			Program.Logger.Error(ex, "Error handling WebView navigation");
 			MessageBox.Show($"Error handling navigation: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
@@ -410,6 +430,9 @@ internal partial class MainWindow : Form
 	{
 		_backFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoBack;
 		_forwardFullScreenButton.Enabled = _fullScreenWebView.CoreWebView2.CanGoForward;
+
+		var currentUrl = _fullScreenWebView.Source.ToString();
+		Program.Logger.Info($"FullScreen WebView navigated to: {currentUrl}");
 
 		var title = _fullScreenWebView.CoreWebView2.DocumentTitle;
 		if (!string.IsNullOrEmpty(title))

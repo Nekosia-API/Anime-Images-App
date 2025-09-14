@@ -37,7 +37,7 @@ internal static class Program
 		LogManagerHelper.Initialize(Path.Combine(AppPath, "NLog.config"), AppName, AppVersion);
 		Logger = LogManagerHelper.GetLogger();
 
-		Logger.Info("Starting");
+		Logger.Info($"Application starting - version {AppVersion}");
 
 		ApplicationConfiguration.Initialize();
 
@@ -47,10 +47,11 @@ internal static class Program
 		{
 			var iconPath = Path.Combine(Application.StartupPath, "assets", "catgirl.ico");
 			Application.Run(File.Exists(iconPath) ? new MainWindow { Icon = new Icon(iconPath) } : new MainWindow());
+			Logger.Info("Application closed");
 		}
 		catch (Exception ex)
 		{
-			Logger.Info(ex);
+			Logger.Fatal(ex, "Fatal application error occurred");
 			MessageBox.Show($"Sorry, something went wrong. Please take a screenshot and report it to support@nekosia.cat. Thank you!\n\n{ex}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
