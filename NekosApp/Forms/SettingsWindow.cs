@@ -1,6 +1,6 @@
 namespace AnimeImages.Forms;
 
-internal partial class Settings(WebView2 webView) : Form
+internal partial class SettingsWindow(WebView2 webView) : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
 	private static readonly Lock ConfigLock = new();
@@ -21,11 +21,11 @@ internal partial class Settings(WebView2 webView) : Form
 
 	private async void DeleteFavicons_Click(object sender, EventArgs e)
 	{
-		var initialSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
+		var initialSize = GetTotalSize(HistoryWindow.FaviconPath, _ebWebViewPath);
 		await ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
 
-		DeleteIfExists(History.FaviconPath);
-		var finalSize = GetTotalSize(History.FaviconPath, _ebWebViewPath);
+		DeleteIfExists(HistoryWindow.FaviconPath);
+		var finalSize = GetTotalSize(HistoryWindow.FaviconPath, _ebWebViewPath);
 		var freedSpace = initialSize - finalSize;
 
 		UpdateLabel(freedSpace > 0

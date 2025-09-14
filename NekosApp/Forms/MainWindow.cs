@@ -31,7 +31,7 @@ internal partial class MainWindow : Form
 		Sessions.Initialize();
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
-		Settings.SetDefaultSettings();
+		SettingsWindow.SetDefaultSettings();
 
 		_ = InitializeAsync();
 
@@ -41,7 +41,7 @@ internal partial class MainWindow : Form
 
 	private static string GenerateUrl(string? type)
 	{
-		var (sessionType, compressedImages) = Settings.ReadConfigSettings();
+		var (sessionType, compressedImages) = SettingsWindow.ReadConfigSettings();
 
 		Sessions.Initialize();
 		var query = sessionType switch
@@ -396,7 +396,7 @@ internal partial class MainWindow : Form
 			var currentUrl = webView21.Source.ToString();
 			if (_history.Any(h => h.Url == currentUrl)) return;
 			var title = webView21.CoreWebView2.DocumentTitle;
-			var faviconPath = await History.GetFaviconPathAsync(currentUrl);
+			var faviconPath = await HistoryWindow.GetFaviconPathAsync(currentUrl);
 			_history.Add((currentUrl, title, DateTime.Now));
 			HistoryDatabase.SaveHistory(currentUrl, title, faviconPath);
 		}
@@ -433,12 +433,12 @@ internal partial class MainWindow : Form
 
 	private void Settings_Click(object sender, EventArgs e)
 	{
-		new Settings(webView21).ShowDialog();
+		new SettingsWindow(webView21).ShowDialog();
 	}
 
 	private void History_Click(object sender, EventArgs e)
 	{
-		History historyForm = Application.OpenForms.OfType<History>().FirstOrDefault() ?? new History { Owner = this };
+		HistoryWindow historyForm = Application.OpenForms.OfType<HistoryWindow>().FirstOrDefault() ?? new HistoryWindow { Owner = this };
 		if (historyForm.WindowState == FormWindowState.Minimized) historyForm.WindowState = FormWindowState.Normal;
 		historyForm.BringToFront();
 		historyForm.Show();

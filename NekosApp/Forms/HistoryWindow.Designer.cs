@@ -1,6 +1,6 @@
 namespace AnimeImages.Forms
 {
-	 partial class History
+	 partial class HistoryWindow
 	 {
 		  /// <summary>
 		  /// Required designer variable.

@@ -1,6 +1,6 @@
 namespace AnimeImages.Forms
 {
-	partial class Settings
+	partial class SettingsWindow
 	{
 		/// <summary>
 		/// Required designer variable.
@@ -28,7 +28,7 @@ namespace AnimeImages.Forms
 		/// </summary>
 		private void InitializeComponent()
 		{
-			var resources = new System.ComponentModel.ComponentResourceManager(typeof(Settings));
+			var resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingsWindow));
 			checkBox1 = new CheckBox();
 			comboBox1 = new ComboBox();
 			label1 = new Label();

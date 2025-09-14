@@ -1,10 +1,10 @@
 namespace AnimeImages.Forms;
 
-internal partial class History : Form
+internal partial class HistoryWindow : Form
 {
 	internal static readonly string FaviconPath = Path.Combine(Program.AppData, "favicons");
 
-	internal History()
+	internal HistoryWindow()
 	{
 		InitializeComponent();
 		LoadHistory();
