@@ -1,4 +1,5 @@
 using AnimeImages.Forms;
+using AnimeImages.Scripts;
 using NLog;
 using System.Reflection;
 
@@ -30,6 +31,26 @@ internal static class Program
 	// Logger
 	internal static Logger Logger = null!;
 
+	private static string? ShouldShowUpdateWindow()
+	{
+		try
+		{
+			var lastVersion = ConfigHelper.GetSetting("LastVersion");
+			if (lastVersion == AppVersion) return null;
+
+			ConfigHelper.SetSetting("LastVersion", AppVersion);
+
+			if (string.IsNullOrEmpty(lastVersion)) return null;
+			Logger.Info($"Version updated from {lastVersion} to {AppVersion}");
+			return lastVersion;
+		}
+		catch (Exception ex)
+		{
+			Logger.Warn(ex, "Failed to check version for update window");
+			return null;
+		}
+	}
+
 	[STAThread]
 	private static void Main()
 	{
@@ -41,7 +62,8 @@ internal static class Program
 
 		ApplicationConfiguration.Initialize();
 
-		new UpdatedWindow().ShowDialog();
+		var oldVersion = ShouldShowUpdateWindow();
+		if (oldVersion != null) new UpdatedWindow(oldVersion).ShowDialog();
 
 		try
 		{

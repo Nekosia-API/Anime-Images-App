@@ -28,6 +28,7 @@ namespace AnimeImages.Forms
 		/// </summary>
 		private void InitializeComponent()
 		{
+			var resources = new System.ComponentModel.ComponentResourceManager(typeof(UpdatedWindow));
 			pictureBox1 = new PictureBox();
 			label1 = new Label();
 			label2 = new Label();
@@ -50,11 +51,11 @@ namespace AnimeImages.Forms
 			label1.BackColor = Color.Transparent;
 			label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
 			label1.ForeColor = Color.White;
-			label1.Location = new Point(224, 66);
+			label1.Location = new Point(224, 55);
 			label1.Name = "label1";
-			label1.Size = new Size(207, 30);
+			label1.Size = new Size(297, 30);
 			label1.TabIndex = 1;
-			label1.Text = "Successfully updated";
+			label1.Text = "Successfully updated meow~~";
 			// 
 			// label2
 			// 
@@ -63,11 +64,11 @@ namespace AnimeImages.Forms
 			label2.BackColor = Color.Transparent;
 			label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 238);
 			label2.ForeColor = Color.White;
-			label2.Location = new Point(224, 104);
+			label2.Location = new Point(224, 93);
 			label2.Name = "label2";
-			label2.Size = new Size(504, 60);
+			label2.Size = new Size(512, 80);
 			label2.TabIndex = 2;
-			label2.Text = "The application has been successfully updated to the latest version {0}.\r\nYou can find the list of changes on the product page in the Microsoft Store.\r\nEnjoy!";
+			label2.Text = resources.GetString("label2.Text");
 			// 
 			// UpdatedWindow
 			// 

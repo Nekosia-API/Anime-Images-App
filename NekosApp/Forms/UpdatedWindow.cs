@@ -2,12 +2,21 @@ namespace AnimeImages.Forms;
 
 internal partial class UpdatedWindow : Form
 {
-	internal UpdatedWindow()
+	private readonly string? _oldVersion;
+
+	internal UpdatedWindow(string? oldVersion = null)
 	{
+		_oldVersion = oldVersion;
 		InitializeComponent();
 		LoadImage();
+		SetVersionText();
 
 		Program.Logger.Info("Update window displayed to user");
+	}
+
+	private void SetVersionText()
+	{
+		label2.Text = string.Format(label2.Text, _oldVersion ?? "Unknown", Program.AppVersion);
 	}
 
 	private void LoadImage()

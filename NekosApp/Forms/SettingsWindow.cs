@@ -3,12 +3,9 @@ namespace AnimeImages.Forms;
 internal partial class SettingsWindow : Form
 {
 	private static readonly string[] Sizes = ["bytes", "KB", "MB", "GB", "TB"];
-	private static readonly Lock ConfigLock = new();
 	private readonly string _ebWebViewPath = Path.Combine(Program.AppData, "EBWebView");
 
 	private readonly WebView2 _webView;
-	private Dictionary<string, string> _configSettings = null!;
-
 	internal SettingsWindow(WebView2 webView)
 	{
 		_webView = webView;
@@ -20,9 +17,6 @@ internal partial class SettingsWindow : Form
 	{
 		try
 		{
-			Directory.CreateDirectory(Program.AppData);
-			_configSettings = LoadConfigSettings();
-
 			var (sessionType, compressedImages) = ReadConfigSettings();
 			comboBox1.SelectedIndex = sessionType;
 			checkBox1.Checked = compressedImages;
@@ -139,50 +133,19 @@ internal partial class SettingsWindow : Form
 		return $"{len:0.##} {Sizes[order]}";
 	}
 
-	private static Dictionary<string, string> LoadConfigSettings()
+
+	private static void SaveConfigSetting(string key, string value)
 	{
-		lock (ConfigLock)
-		{
-			if (File.Exists(Program.Config))
-				return File.ReadAllLines(Program.Config)
-					.Select(line => line.Split('=', 2))
-					.Where(parts => parts.Length == 2)
-					.ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
-
-			return SetDefaultSettings();
-		}
-	}
-
-	internal static Dictionary<string, string> SetDefaultSettings()
-	{
-		lock (ConfigLock)
-		{
-			Dictionary<string, string> defaultSettings = new()
-			{
-				{ "SessionType", "1" },
-				{ "CompressedImages", "False" }
-			};
-
-			File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-			return defaultSettings;
-		}
-	}
-
-	private void SaveConfigSetting(string key, string value)
-	{
-		lock (ConfigLock)
-		{
-			_configSettings[key] = value;
-			File.WriteAllLines(Program.Config, _configSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-		}
+		ConfigHelper.SetSetting(key, value);
 	}
 
 	internal static (int SessionType, bool CompressedImages) ReadConfigSettings()
 	{
-		Dictionary<string, string> settings = LoadConfigSettings();
+		var sessionTypeStr = ConfigHelper.GetSetting("SessionType", "1");
+		var compressedImagesStr = ConfigHelper.GetSetting("CompressedImages", "False");
 
-		var sessionType = settings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 1;
-		var compressedImages = settings.TryGetValue("CompressedImages", out var compressedValue) && bool.TryParse(compressedValue, out var isCompressed) && isCompressed;
+		var sessionType = int.TryParse(sessionTypeStr, out var sessionIndex) ? sessionIndex : 1;
+		var compressedImages = bool.TryParse(compressedImagesStr, out var isCompressed) && isCompressed;
 		return (sessionType, compressedImages);
 	}
 

@@ -31,7 +31,7 @@ internal partial class MainWindow : Form
 		Sessions.Initialize();
 		IdsDatabase.Initialize();
 		HistoryDatabase.Initialize();
-		SettingsWindow.SetDefaultSettings();
+		ConfigHelper.LoadConfig();
 
 		_ = InitializeAsync();
 
@@ -408,10 +408,7 @@ internal partial class MainWindow : Form
 
 			var currentUrl = webView21.Source.ToString();
 
-			if (!currentUrl.Equals(_currentImageUrl, StringComparison.OrdinalIgnoreCase))
-			{
-				Program.Logger.Info($"WebView navigated to: {currentUrl}");
-			}
+			if (!currentUrl.Equals(_currentImageUrl, StringComparison.OrdinalIgnoreCase)) Program.Logger.Info($"WebView navigated to: {currentUrl}");
 
 			if (_history.Any(h => h.Url == currentUrl)) return;
 			var title = webView21.CoreWebView2.DocumentTitle;
