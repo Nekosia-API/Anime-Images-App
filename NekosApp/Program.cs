@@ -1,30 +1,43 @@
-using System.Reflection;
 using AnimeImages.Forms;
+using NLog;
+using System.Reflection;
 
 namespace AnimeImages;
 
 internal static class Program
 {
+	// App
+	private static readonly string AppName = Assembly.GetExecutingAssembly().GetName().Name!;
 	internal static readonly string AppVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString()!;
+
+	// Files and folders
+	private static readonly string AppPath = AppDomain.CurrentDomain.BaseDirectory;
 	internal static readonly string AppData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nekosia API");
 	internal static readonly string Config = Path.Combine(AppData, "config.ini");
 	internal static readonly string WorldwideIcon = Path.Combine(Application.StartupPath, "assets", "worldwide.png");
 	internal static readonly Image WorldwideImage = Image.FromFile(WorldwideIcon);
 
-	// HttpClient
-	private static readonly Lazy<HttpClient> HClient = new(() =>
+	// HttpClient (singleton)
+	private static HttpClient CreateHttpClient()
 	{
-		HttpClient client = new();
-		client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; AnimeImages/{AppVersion}; +https://nekosia.cat)");
+		var client = new HttpClient();
+		client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; NekoHttpClient/{AppVersion}; +https://nekosia.cat)");
 		return client;
-	});
+	}
 
-	internal static HttpClient NekoHttpClient => HClient.Value;
+	public static readonly HttpClient NekoHttpClient = CreateHttpClient();
+
+	// Logger
+	internal static Logger Logger = null!;
 
 	[STAThread]
 	private static void Main()
 	{
-		if (!Directory.Exists(AppData)) Directory.CreateDirectory(AppData);
+		// Prepare NLog
+		LogManagerHelper.Initialize(Path.Combine(AppPath, "NLog.config"), AppName, AppVersion);
+		Logger = LogManagerHelper.GetLogger();
+
+		Logger.Info("Starting");
 
 		ApplicationConfiguration.Initialize();
 
@@ -37,6 +50,7 @@ internal static class Program
 		}
 		catch (Exception ex)
 		{
+			Logger.Info(ex);
 			MessageBox.Show($"Sorry, something went wrong. Please take a screenshot and report it to support@nekosia.cat. Thank you!\n\n{ex}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}

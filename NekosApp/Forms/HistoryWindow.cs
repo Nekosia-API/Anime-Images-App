@@ -69,9 +69,9 @@ internal partial class HistoryWindow : Form
 				return faviconPath;
 			}
 		}
-		catch
+		catch (Exception ex)
 		{
-			// Ignored, return default path
+			Program.Logger.Warn(ex);
 		}
 
 		return Program.WorldwideIcon;

@@ -82,9 +82,9 @@ internal partial class SettingsWindow(WebView2 webView) : Form
 					.Select(file => new FileInfo(file).Length)
 					.Sum();
 		}
-		catch
+		catch (Exception ex)
 		{
-			// . . .
+			Program.Logger.Warn(ex);
 		}
 
 		return 0;
@@ -92,8 +92,13 @@ internal partial class SettingsWindow(WebView2 webView) : Form
 
 	private static string FormatSize(long bytes)
 	{
-		if (bytes <= 0) return "0 bytes";
-		if (bytes < 1024) return $"{bytes} bytes";
+		switch (bytes)
+		{
+			case <= 0:
+				return "0 bytes";
+			case < 1024:
+				return $"{bytes} bytes";
+		}
 
 		double len = bytes;
 		var order = 0;
@@ -104,12 +109,6 @@ internal partial class SettingsWindow(WebView2 webView) : Form
 		}
 
 		return $"{len:0.##} {Sizes[order]}";
-	}
-
-	private void LoadAndApplyConfigSettings()
-	{
-		_configSettings = LoadConfigSettings();
-		ApplyConfigSettings();
 	}
 
 	private static Dictionary<string, string> LoadConfigSettings()
@@ -139,12 +138,6 @@ internal partial class SettingsWindow(WebView2 webView) : Form
 			File.WriteAllLines(Program.Config, defaultSettings.Select(kvp => $"{kvp.Key}={kvp.Value}"));
 			return defaultSettings;
 		}
-	}
-
-	private void ApplyConfigSettings()
-	{
-		comboBox1.SelectedIndex = _configSettings.TryGetValue("SessionType", out var sessionValue) && int.TryParse(sessionValue, out var sessionIndex) ? sessionIndex : 1;
-		checkBox1.Checked = _configSettings.TryGetValue("CompressedImages", out var compressedValue) && bool.TryParse(compressedValue, out var isCompressed) && isCompressed;
 	}
 
 	private void SaveConfigSetting(string key, string value)

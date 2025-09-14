@@ -1,20 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+namespace AnimeImages.Forms;
 
-namespace AnimeImages.Forms
+internal partial class UpdatedWindow : Form
 {
-	public partial class UpdatedWindow : Form
+	internal UpdatedWindow()
 	{
-		public UpdatedWindow()
+		InitializeComponent();
+		LoadImage();
+
+		Program.Logger.Info($"Loaded {Text}");
+	}
+
+	private void LoadImage()
+	{
+		try
 		{
-			InitializeComponent();
+			var imagePath = Path.Combine(Application.StartupPath, "assets", "256.jpg");
+			if (File.Exists(imagePath))
+			{
+				pictureBox1.Image = Image.FromFile(imagePath);
+				pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+			}
+			else
+			{
+				Program.Logger.Info($"File {imagePath} not found");
+			}
+		}
+		catch (Exception ex)
+		{
+			Program.Logger.Info(ex);
+			MessageBox.Show($"Error loading image: {ex.Message}", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 }
