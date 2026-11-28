@@ -7,9 +7,9 @@ Publisher: Nekosia
 PublisherUrl: https://nekosia.cat
 PublisherSupportUrl: https://nekosia.cat/#support
 PackageName: Nekosia API App
-PackageUrl: https://github.com/Nekosia-API/Anime-Images-App
+PackageUrl: https://github.com/Nekosia-API/nekosia-app
 License: MIT
-LicenseUrl: https://github.com/Nekosia-API/Anime-Images-App/blob/main/LICENSE
+LicenseUrl: https://github.com/Nekosia-API/nekosia-app/blob/main/LICENSE
 Copyright: Copyright © 2024-2026 Nekosia
 ShortDescription: Browse anime images from the Nekosia API.
 Description: |-
@@ -23,6 +23,6 @@ Tags:
 - nekosia
 ReleaseNotes: |-
 __RELEASE_NOTES__
-ReleaseNotesUrl: https://github.com/Nekosia-API/Anime-Images-App/releases/tag/v__VERSION__
+ReleaseNotesUrl: https://github.com/Nekosia-API/nekosia-app/releases/tag/v__VERSION__
 ManifestType: defaultLocale
 ManifestVersion: 1.28.0

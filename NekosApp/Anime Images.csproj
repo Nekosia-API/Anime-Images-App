@@ -24,7 +24,7 @@
 		<FileDescription>Nekosia API App</FileDescription>
 
 		<PackageProjectUrl>https://nekosia.cat</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/Nekosia-API/Anime-Images-App</RepositoryUrl>
+		<RepositoryUrl>https://github.com/Nekosia-API/nekosia-app</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageTags>Nekosia;API;App;Neko</PackageTags>
 

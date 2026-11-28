@@ -39,7 +39,7 @@ public partial class UpdatedWindow : Window
 	{
 		try
 		{
-			string url = Program.IsStorePackage ? "ms-windows-store://pdp/?ProductId=9NZ8KH3V9VGB" : "https://github.com/Nekosia-API/Anime-Images-App/releases";
+			string url = Program.IsStorePackage ? "ms-windows-store://pdp/?ProductId=9NZ8KH3V9VGB" : "https://github.com/Nekosia-API/nekosia-app/releases";
 			Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 		}
 		catch (Exception ex)

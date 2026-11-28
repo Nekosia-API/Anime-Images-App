@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$json = gh release view $Tag --repo Nekosia-API/Anime-Images-App --json 'isDraft,isPrerelease,publishedAt,assets'
+$json = gh release view $Tag --repo Nekosia-API/nekosia-app --json 'isDraft,isPrerelease,publishedAt,assets'
 if ($LASTEXITCODE -ne 0) { throw "Could not read the release $Tag" }
 $release = $json | ConvertFrom-Json
 if ($release.isDraft -or $release.isPrerelease) { throw "$Tag is a draft or a prerelease" }
