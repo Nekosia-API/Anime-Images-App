@@ -1,0 +1,70 @@
+<Window x:Class="AnimeImages.Views.ErrorWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Critical Error - Nekosia API" Height="660" Width="820" WindowStartupLocation="CenterScreen" Background="{DynamicResource BackgroundPrimary}" CanResize="False">
+	<Border BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1" CornerRadius="0">
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="*" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+			<Border Grid.Row="0" Background="{StaticResource ErrorColor}" CornerRadius="0" Padding="24,20">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<PathIcon Grid.Column="0" Classes="icon hero" Data="{StaticResource IconAlert}" Foreground="White" Margin="0,0,20,0" />
+					<StackPanel Grid.Column="1" VerticalAlignment="Center">
+						<TextBlock x:Name="Headline" Classes="title" Text="Critical Error Occurred" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,2" />
+						<TextBlock x:Name="Summary" Text="The application encountered a problem and needs to close" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
+					</StackPanel>
+				</Grid>
+			</Border>
+			<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,20">
+				<StackPanel>
+					<TextBlock Classes="section" Text="Error Details:" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+					<Border Background="{DynamicResource BackgroundSecondary}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
+						<SelectableTextBlock x:Name="Message" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+					</Border>
+					<Border Background="{StaticResource AccentPrimary}" BorderBrush="{StaticResource AccentHover}" BorderThickness="1" CornerRadius="6" Padding="13" Margin="0,0,0,16">
+						<StackPanel>
+							<TextBlock Classes="section" Text="What can I do?" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
+							<TextBlock Text="Try restarting the application, check your internet connection, or clear your browser cache in Settings. If the error persists, paste the details copied with the &quot;Copy Details&quot; button into a message to our support:" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
+							<HyperlinkButton Classes="inline" Content="support@nekosia.cat" NavigateUri="mailto:support@nekosia.cat" Margin="0,6,0,0" Foreground="{StaticResource LinkColor}" FontWeight="SemiBold" />
+						</StackPanel>
+					</Border>
+					<Border Background="{DynamicResource BackgroundTertiary}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
+						<StackPanel>
+							<TextBlock Classes="section" Text="Technical Details" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+							<TextBlock Text="Exception Type:" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" Margin="0,0,0,4" />
+							<SelectableTextBlock x:Name="txtExceptionType" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+							<TextBlock Text="Stack Trace:" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" Margin="0,0,0,4" />
+							<Border BorderBrush="{StaticResource BorderSecondary}" BorderThickness="1" CornerRadius="4" Padding="12">
+								<ScrollViewer Classes="page" MaxHeight="200" VerticalScrollBarVisibility="Auto">
+									<SelectableTextBlock Classes="caption" x:Name="Details" FontFamily="Consolas" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+								</ScrollViewer>
+							</Border>
+						</StackPanel>
+					</Border>
+				</StackPanel>
+			</ScrollViewer>
+			<Border Grid.Row="2" Background="{DynamicResource BackgroundSecondary}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="0,1,0,0" CornerRadius="0" Padding="24,16">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<TextBlock x:Name="Version" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource TextTertiary}" />
+					<Button Grid.Column="2" Padding="16,8" Margin="0,0,8,0" Click="Copy_Click" Classes="compact" ToolTip.Tip="Copy error details to clipboard">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<PathIcon x:Name="CopyIcon" Classes="icon" Data="{StaticResource IconCopy}" />
+							<TextBlock x:Name="CopyLabel" Text="Copy Details" />
+						</StackPanel>
+					</Button>
+					<Button Grid.Column="3" Content="Close Application" Padding="20,8" Click="Close_Click" Classes="compact danger" ToolTip.Tip="Close the application" x:Name="CloseButton" />
+				</Grid>
+			</Border>
+		</Grid>
+	</Border>
+</Window>

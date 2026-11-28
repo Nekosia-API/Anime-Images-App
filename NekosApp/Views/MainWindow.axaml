@@ -1,0 +1,134 @@
+<Window x:Class="AnimeImages.Views.MainWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:AnimeImages.Views.Controls" Title="Nekosia API" Height="981" Width="2041" WindowState="Maximized" Background="{DynamicResource BackgroundPrimary}" xmlns:vm="using:AnimeImages.ViewModels" x:DataType="vm:MainViewModel">
+	<Grid>
+		<Grid x:Name="Workspace">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="17*" />
+				<ColumnDefinition Width="5*" MinWidth="480" MaxWidth="620" />
+			</Grid.ColumnDefinitions>
+			<Border x:Name="mainWebViewPanel" Grid.Column="0" Background="{DynamicResource BackgroundSecondary}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="0,0,1,0">
+				<controls:BrowserHost x:Name="ImageBrowser" Focusable="True" UserAgentProduct="NekosiaBrowserMain" />
+			</Border>
+			<Border x:Name="rightPanel" Grid.Column="1" Background="{DynamicResource BackgroundPrimary}" BorderBrush="{DynamicResource BackgroundSecondary}" BorderThickness="1,0,0,0">
+				<Grid Margin="12">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto" />
+						<RowDefinition Height="*" />
+						<RowDefinition Height="Auto" />
+					</Grid.RowDefinitions>
+					<StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+						<Button x:Name="btnSettings" Click="Settings_Click" Classes="compact accent">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<PathIcon Classes="icon" Data="{StaticResource IconSettings}" />
+								<TextBlock Text="Settings" />
+							</StackPanel>
+						</Button>
+						<Button x:Name="btnHistory" Margin="6,0,0,0" Click="History_Click" Classes="compact accent">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<PathIcon Classes="icon" Data="{StaticResource IconHistory}" />
+								<TextBlock Text="History" />
+							</StackPanel>
+						</Button>
+						<Button x:Name="btnImageHistory" Margin="6,0,0,0" Click="Collection_Click" Classes="compact accent">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<PathIcon Classes="icon" Data="{StaticResource IconImage}" />
+								<TextBlock Text="Collection" />
+							</StackPanel>
+						</Button>
+					</StackPanel>
+					<ScrollViewer Grid.Row="1" Classes="gutter" VerticalScrollBarVisibility="Auto" VerticalAlignment="Center">
+						<ItemsControl ItemsSource="{Binding CategoryGroups}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="vm:CategoryGroupViewModel">
+									<StackPanel Margin="0,0,0,10">
+										<TextBlock Classes="categoryHeader title" Text="{Binding Title}" Foreground="{Binding $parent[Window].((vm:MainViewModel)DataContext).HeadingAccent}" Margin="0,0,0,8" />
+										<ItemsControl ItemsSource="{Binding Rows}">
+											<ItemsControl.ItemsPanel>
+												<ItemsPanelTemplate>
+													<StackPanel Spacing="6" />
+												</ItemsPanelTemplate>
+											</ItemsControl.ItemsPanel>
+											<ItemsControl.ItemTemplate>
+												<DataTemplate x:DataType="vm:CategoryRowViewModel">
+													<ItemsControl ItemsSource="{Binding Buttons}">
+														<ItemsControl.ItemsPanel>
+															<ItemsPanelTemplate>
+																<UniformGrid Rows="1" ColumnSpacing="6" />
+															</ItemsPanelTemplate>
+														</ItemsControl.ItemsPanel>
+														<ItemsControl.ItemTemplate>
+															<DataTemplate x:DataType="vm:CategoryButtonViewModel">
+																<Button Content="{Binding Name}" Command="{Binding Command}" Classes="accent category" />
+															</DataTemplate>
+														</ItemsControl.ItemTemplate>
+													</ItemsControl>
+												</DataTemplate>
+											</ItemsControl.ItemTemplate>
+										</ItemsControl>
+									</StackPanel>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+					<StackPanel Grid.Row="2" Margin="0,12,0,0">
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+							<Button x:Name="BackButton" Click="Back_Click" Classes="navigation accent">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<PathIcon Classes="icon" Data="{StaticResource IconArrowLeft}" />
+									<TextBlock Text="Back" />
+								</StackPanel>
+							</Button>
+							<Button x:Name="btnReload" Click="Reload_Click" Classes="navigation accent">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<PathIcon Classes="icon" Data="{StaticResource IconRefresh}" />
+									<TextBlock Text="Reload" />
+								</StackPanel>
+							</Button>
+							<Button x:Name="ForwardButton" Click="Forward_Click" Classes="navigation accent">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<TextBlock Text="Forward" />
+									<PathIcon Classes="icon" Data="{StaticResource IconArrowRight}" />
+								</StackPanel>
+							</Button>
+						</StackPanel>
+						<Border Background="{DynamicResource BackgroundBox}" CornerRadius="8" Padding="12" Margin="0,0,0,8" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition Height="Auto" />
+									<RowDefinition Height="Auto" />
+									<RowDefinition Height="Auto" />
+									<RowDefinition Height="Auto" />
+									<RowDefinition Height="Auto" />
+									<RowDefinition Height="42" />
+								</Grid.RowDefinitions>
+								<TextBlock Grid.Row="0" Grid.Column="0" Text="Anime:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,6" />
+								<TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtAnimeTitle" Text="{Binding Anime}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,0,6" />
+								<TextBlock Grid.Row="1" Grid.Column="0" Text="Character:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,6" />
+								<TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtCharacterName" Text="{Binding Character}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,0,6" />
+								<TextBlock Grid.Row="2" Grid.Column="0" Text="Category:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,6" />
+								<TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtCategory" Text="{Binding Category}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,0,6" />
+								<TextBlock Grid.Row="3" Grid.Column="0" Text="Source:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,6" />
+								<HyperlinkButton Grid.Row="3" Grid.Column="1" x:Name="txtSource" Classes="inline" Margin="0,0,0,6" Click="Source_Click" ToolTip.Tip="{Binding SourceUrl}" AutomationProperties.Name="Open source">
+									<TextBlock Text="{Binding SourceDisplay}" Foreground="{StaticResource LinkColor}" TextDecorations="Underline" TextWrapping="Wrap" />
+								</HyperlinkButton>
+								<TextBlock Grid.Row="4" Grid.Column="0" Text="Booru:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,6" />
+								<HyperlinkButton Grid.Row="4" Grid.Column="1" x:Name="txtBooru" Classes="inline" Margin="0,0,0,6" Click="Booru_Click" ToolTip.Tip="{Binding BooruTooltip}" AutomationProperties.Name="Open in Nekosia Booru">
+									<TextBlock Text="{Binding BooruDisplay}" Foreground="{StaticResource LinkColor}" TextDecorations="Underline" TextWrapping="Wrap" />
+								</HyperlinkButton>
+								<TextBlock Grid.Row="5" Grid.Column="0" Text="Tags:" Foreground="{StaticResource TextSecondary}" Margin="0,0,12,0" VerticalAlignment="Top" />
+								<ScrollViewer Grid.Row="5" Grid.Column="1" Classes="page" VerticalScrollBarVisibility="Auto">
+									<TextBlock x:Name="txtTags" Text="{Binding Tags}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" />
+								</ScrollViewer>
+							</Grid>
+						</Border>
+						<TextBlock Classes="caption" x:Name="txtCopyright" Text="{Binding Copyright}" Foreground="{StaticResource TextTertiary}" HorizontalAlignment="Right" TextWrapping="Wrap" ToolTip.Tip="{Binding ImageId}" />
+					</StackPanel>
+				</Grid>
+			</Border>
+		</Grid>
+		<controls:FullScreenBrowser x:Name="ExternalBrowser" IsVisible="False" />
+	</Grid>
+</Window>

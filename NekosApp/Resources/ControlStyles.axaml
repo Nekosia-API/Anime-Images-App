@@ -1,0 +1,146 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Style Selector="ListBox">
+		<Setter Property="Padding" Value="0" />
+	</Style>
+	<Style Selector="Button#btnClose /template/ Ellipse#circle">
+		<Setter Property="Transitions">
+			<Transitions>
+				<BrushTransition Property="Fill" Duration="0:0:0.15" Easing="CubicEaseOut" />
+			</Transitions>
+		</Setter>
+	</Style>
+	<Style Selector="Button#btnClose:pointerover /template/ Ellipse#circle">
+		<Setter Property="Fill" Value="{DynamicResource OverlayButtonHover}" />
+	</Style>
+	<Style Selector="Button#btnClose:pressed /template/ Ellipse#circle">
+		<Setter Property="Fill" Value="{DynamicResource OverlayButtonPressed}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button">
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="CornerRadius" Value="6" />
+		<Setter Property="BorderThickness" Value="0" />
+		<Setter Property="Background" Value="{DynamicResource HoverClear}" />
+		<Setter Property="Foreground" Value="{DynamicResource TextLight}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource BorderPrimary}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource InputBorder}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource HoverClear}" />
+		<Setter Property="Foreground" Value="{DynamicResource TextDisabled}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button:disabled">
+		<Setter Property="Foreground" Value="{DynamicResource TextDisabled}" />
+		<Setter Property="Opacity" Value="1" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#Security">
+		<Setter Property="CornerRadius" Value="4" />
+		<Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#Security:pointerover">
+		<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnCopyUrl">
+		<Setter Property="CornerRadius" Value="5" />
+		<Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnCopyUrl:pointerover">
+		<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnClose">
+		<Setter Property="Background" Value="{DynamicResource ErrorClear}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnClose:pointerover">
+		<Setter Property="Foreground" Value="White" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnClose:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource ErrorColor}" />
+	</Style>
+	<Style Selector=".FullScreenBrowser Button#btnClose:pressed /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource ErrorPressed}" />
+	</Style>
+	<Style Selector="Border.certificateDetail">
+		<Setter Property="Background" Value="{DynamicResource PopupBackground}" />
+		<Setter Property="CornerRadius" Value="6" />
+		<Setter Property="Padding" Value="12,10" />
+		<Setter Property="Margin" Value="0,0,0,8" />
+	</Style>
+	<Style Selector="Border.certificateDetail:pointerover">
+		<Setter Property="Background" Value="{DynamicResource DisabledBackground}" />
+	</Style>
+	<Style Selector="TextBlock.SectionHeader">
+		<Setter Property="Margin" Value="0,0,0,12" />
+	</Style>
+	<Style Selector="TextBlock.InfoLabel">
+		<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+		<Setter Property="Margin" Value="0,0,0,4" />
+	</Style>
+	<Style Selector="TextBlock.InfoValue">
+		<Setter Property="FontWeight" Value="Medium" />
+		<Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+		<Setter Property="Margin" Value="0,0,0,12" />
+	</Style>
+	<Style Selector="Button.dev">
+		<Setter Property="Padding" Value="17,7" />
+		<Setter Property="Margin" Value="0,0,8,8" />
+		<Setter Property="MinWidth" Value="140" />
+	</Style>
+	<Style Selector="Border.historyEntry">
+		<Setter Property="Background" Value="{DynamicResource BackgroundBox}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
+		<Setter Property="Transitions">
+			<Transitions>
+				<BrushTransition Property="Background" Duration="0:0:0.15" Easing="CubicEaseOut" />
+				<BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="CubicEaseOut" />
+			</Transitions>
+		</Setter>
+	</Style>
+	<Style Selector="Border.historyEntry:pointerover">
+		<Setter Property="Background" Value="{DynamicResource PopupBackground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
+	</Style>
+	<Style Selector="ListBox.history">
+		<Setter Property="Padding" Value="0,0,14,0" />
+	</Style>
+	<Style Selector="ListBox.history ListBoxItem">
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="Margin" Value="0" />
+		<Setter Property="MinHeight" Value="0" />
+		<Setter Property="Template">
+			<ControlTemplate>
+				<ContentPresenter Name="CardHost" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" />
+			</ControlTemplate>
+		</Setter>
+	</Style>
+	<Style Selector="ListBox.history ListBoxItem:focus-visible Border.historyEntry">
+		<Setter Property="BorderBrush" Value="{DynamicResource LinkActive}" />
+	</Style>
+	<Style Selector="Button.roleCard">
+		<Setter Property="Padding" Value="24,20" />
+		<Setter Property="CornerRadius" Value="12" />
+		<Setter Property="Background" Value="{DynamicResource BackgroundBox}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
+		<Setter Property="BorderThickness" Value="2" />
+		<Setter Property="Template">
+			<ControlTemplate>
+				<ContentPresenter Name="Card" Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" HorizontalContentAlignment="Center">
+					<ContentPresenter.Transitions>
+						<Transitions>
+							<BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="CubicEaseOut" />
+						</Transitions>
+					</ContentPresenter.Transitions>
+				</ContentPresenter>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+	<Style Selector="Button.roleCard:pointerover">
+		<Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
+	</Style>
+	<Style Selector="Button.roleCard.selectedRole">
+		<Setter Property="BorderBrush" Value="{DynamicResource LinkActive}" />
+		<Setter Property="BorderThickness" Value="3" />
+	</Style>
+</Styles>

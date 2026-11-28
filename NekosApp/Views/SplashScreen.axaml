@@ -1,0 +1,44 @@
+<Window x:Class="AnimeImages.Views.SplashScreen" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Nekosia API App" Height="600" Width="900" WindowStartupLocation="CenterScreen" Background="Transparent" Topmost="True" UseLayoutRounding="True" CanResize="False" WindowDecorations="None" TransparencyLevelHint="Transparent">
+	<Grid>
+		<Image x:Name="splashImage" Stretch="UniformToFill" />
+		<Button x:Name="btnClose" AutomationProperties.Name="Close" Width="40" Height="40" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnClose_Click" IsVisible="False" Opacity="0" Padding="0">
+			<Button.Template>
+				<ControlTemplate TargetType="Button">
+					<Grid Width="40" Height="40">
+						<Ellipse x:Name="circle" Fill="{StaticResource OverlayButton}" />
+						<PathIcon Classes="icon large" Data="{StaticResource IconClose}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+					</Grid>
+				</ControlTemplate>
+			</Button.Template>
+		</Button>
+		<Border VerticalAlignment="Bottom" Height="280">
+			<Border.Background>
+				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+					<GradientStop Color="{StaticResource ShadeClear}" Offset="0" />
+					<GradientStop Color="{StaticResource ShadeStrong}" Offset="1" />
+				</LinearGradientBrush>
+			</Border.Background>
+		</Border>
+		<Grid VerticalAlignment="Bottom" Margin="40,0,40,40">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+			<StackPanel Grid.Row="0" Margin="0,0,0,16">
+				<TextBlock Classes="display" Text="Nekosia API App" Foreground="{StaticResource TextPrimary}" />
+				<TextBlock x:Name="txtVersion" Text="Version {0}" Foreground="{StaticResource SplashSecondary}" Margin="0,4,0,0" />
+			</StackPanel>
+			<TextBlock x:Name="txtStatus" Grid.Row="1" Text="Initializing..." Foreground="{StaticResource SplashSecondary}" Margin="0,0,0,12" />
+			<Border Grid.Row="2" Height="4" Background="{StaticResource SplashTrack}" CornerRadius="2" Margin="0,0,0,8">
+				<Border x:Name="progressBar" HorizontalAlignment="Left" Width="0" Background="{StaticResource LinkActive}" CornerRadius="2">
+					<Border.Effect>
+						<DropShadowEffect BlurRadius="10" Color="{StaticResource LinkActiveHex}" Opacity="0.7" OffsetX="0" OffsetY="0" />
+					</Border.Effect>
+				</Border>
+			</Border>
+			<TextBlock Classes="caption" x:Name="txtProgress" Grid.Row="3" Text="0%" Foreground="{StaticResource SplashTertiary}" HorizontalAlignment="Right" />
+		</Grid>
+	</Grid>
+</Window>

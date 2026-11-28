@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AnimeImages.App" RequestedThemeVariant="Dark">
+	<Application.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceInclude Source="/Resources/Colors.axaml" />
+				<ResourceInclude Source="/Resources/Icons.axaml" />
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Application.Resources>
+	<Application.Styles>
+		<Fluent2Theme>
+			<Fluent2Theme.Palettes>
+				<ColorPaletteResources x:Key="Dark" Accent="#1D3456" />
+			</Fluent2Theme.Palettes>
+		</Fluent2Theme>
+
+		<StyleInclude Source="/Resources/Styles.axaml" />
+		<StyleInclude Source="/Resources/ControlStyles.axaml" />
+	</Application.Styles>
+</Application>

@@ -1,0 +1,111 @@
+<Window x:Class="AnimeImages.Views.SettingsWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Settings" Height="740" Width="700" MinHeight="500" MinWidth="600" WindowStartupLocation="CenterOwner" Background="{DynamicResource BackgroundPrimary}" xmlns:vm="using:AnimeImages.ViewModels" xmlns:models="using:AnimeImages.Models" x:DataType="vm:SettingsViewModel">
+	<Grid Margin="20,20,4,20">
+		<ScrollViewer Classes="page" VerticalScrollBarVisibility="Auto">
+			<StackPanel>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="Startup &amp; Behavior" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+						<CheckBox x:Name="chkStartWithWindows" Content="Start at login" IsChecked="{Binding Options[StartWithWindows].Value}" />
+						<TextBlock Classes="caption" Text="Automatically launch the application when you sign in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkAutoLoadImage" Content="Automatically load image on startup" IsChecked="{Binding Options[AutoLoadImage].Value}" />
+						<TextBlock Classes="caption" Text="When enabled, the app will automatically fetch and display a random image on startup." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Text="Default category on startup:" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+						<ComboBox x:Name="cmbDefaultCategory" AutomationProperties.Name="Default category on startup" Margin="0,0,0,6" ItemsSource="{Binding Categories}" SelectedItem="{Binding DefaultCategory}" IsEnabled="{Binding CanChangeDefaultCategory}" />
+						<TextBlock Classes="caption" Text="Choose which category to load on startup. Leave as 'Random' for variety." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkClearDataOnExit" Content="Clear browsing data on exit" IsChecked="{Binding Options[ClearDataOnExit].Value}" />
+						<TextBlock Classes="caption" Text="Automatically clear browsing history and favicons when closing the application." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+					</StackPanel>
+				</Border>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="Session Type" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+						<TextBlock Text="Choose how your session is tracked by the API:" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<ComboBox x:Name="cmbSessionType" AutomationProperties.Name="Session type" Margin="0,0,0,8" SelectedIndex="{Binding SessionIndex}">
+							<ComboBoxItem Content="No session (random images)" />
+							<ComboBoxItem Content="Session by ID (recommended)" />
+							<ComboBoxItem Content="Session by IP address" />
+						</ComboBox>
+						<TextBlock Classes="caption" Text="Session by ID prevents image duplication during random generation, regardless of the device used. Session by IP applies to all devices on your network." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+					</StackPanel>
+				</Border>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="Images" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+						<CheckBox x:Name="chkCompressedImages" Content="Use compressed images" IsChecked="{Binding Options[CompressedImages].Value}" />
+						<TextBlock Classes="caption" Text="Compressed images load faster, though with a slight loss of quality. You won't notice the difference without zooming in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkGradientBackground" Content="Render gradient background from image palette" IsChecked="{Binding Options[GradientBackground].Value}" />
+						<TextBlock Classes="caption" Text="Display a dynamic gradient behind images using the color palette extracted from each image by the API." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkRelaxNotifications" Content="Enable relaxation notifications" IsChecked="{Binding Options[RelaxNotifications].Value}" />
+						<TextBlock Classes="caption" Text="Receive gentle notifications at random intervals inviting you to view a new image. Click the notification to load a fresh image." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Text="Notification interval (minutes):" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+						<Grid Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="Auto" />
+								<ColumnDefinition Width="100" />
+								<ColumnDefinition Width="20" />
+								<ColumnDefinition Width="Auto" />
+								<ColumnDefinition Width="100" />
+							</Grid.ColumnDefinitions>
+							<TextBlock Grid.Column="0" Text="Min:" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+							<TextBox x:Name="txtNotificationMin" AutomationProperties.Name="Minimum notification interval in minutes" Classes="numeric" Grid.Column="1" Padding="8,4" MaxLength="3" />
+							<TextBlock Grid.Column="3" Text="Max:" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+							<TextBox x:Name="txtNotificationMax" AutomationProperties.Name="Maximum notification interval in minutes" Classes="numeric" Grid.Column="4" Padding="8,4" MaxLength="3" />
+						</Grid>
+						<TextBlock Classes="caption" Text="Set the random interval range for notifications (5-360 minutes). E.g., Min: 30, Max: 120 means notifications appear randomly between 30-120 minutes." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Text="Notification category:" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
+						<ComboBox x:Name="cmbNotificationCategory" AutomationProperties.Name="Notification category" Margin="0,0,0,6" ItemsSource="{Binding NotificationCategories}" SelectedItem="{Binding NotificationCategory}" />
+						<TextBlock Classes="caption" Text="Choose which category to show in notifications. 'Same as startup' uses your default category setting." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+					</StackPanel>
+				</Border>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="Advanced" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+						<CheckBox x:Name="chkEnableDevTools" Content="Enable developer tools (F12)" IsChecked="{Binding Options[EnableDevTools].Value}" />
+						<TextBlock Classes="caption" Text="Allow browser developer tools (F12 on Windows, the page context menu elsewhere after a restart)." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+					</StackPanel>
+				</Border>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="Cache &amp; Data Management" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+						<CheckBox x:Name="chkClearCacheOnExit" Content="Clear cache and favicons automatically on exit" IsChecked="{Binding Options[ClearCacheOnExit].Value}" />
+						<TextBlock Classes="caption" Text="Automatically removes browser cache and favicon data when closing the application (does not clear browsing history)." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="8" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="8" />
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+							<Button Grid.Column="0" Content="Clear browser cache" Click="ClearCache_Click" />
+							<Button Grid.Column="2" Content="Delete favicons" Click="ClearFavicons_Click" />
+							<Button Grid.Column="4" Content="Clear browsing history" Click="ClearHistory_Click" />
+						</Grid>
+					</StackPanel>
+				</Border>
+				<Border Classes="SectionBorder">
+					<StackPanel>
+						<TextBlock Classes="section" Text="About &amp; Environment" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
+						<ItemsControl ItemsSource="{Binding SystemDetails}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="models:EnvironmentDetail">
+									<Grid ColumnDefinitions="160,*" Margin="0,0,0,6">
+										<TextBlock Classes="caption" Text="{Binding Label}" Foreground="{StaticResource TextSecondary}" />
+										<SelectableTextBlock Grid.Column="1" Classes="caption" Text="{Binding Value}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" />
+									</Grid>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+						<Button HorizontalAlignment="Left" Margin="0,6,0,0" Classes="compact" Click="CopyDetails_Click">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<PathIcon Classes="icon" Data="{StaticResource IconCopy}" />
+								<TextBlock Text="Copy details" />
+							</StackPanel>
+						</Button>
+					</StackPanel>
+				</Border>
+				<Button Content="Close" HorizontalAlignment="Right" MinWidth="140" Margin="0,0,0,12" Click="Done_Click" Classes="accent" />
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</Window>

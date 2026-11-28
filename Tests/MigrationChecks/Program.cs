@@ -1,0 +1,188 @@
+using System.Security.Cryptography;
+using System.Text;
+using AnimeImages.Data.Repositories;
+using AnimeImages.Helpers;
+using AnimeImages.Models;
+using AnimeImages.Services;
+using Avalonia.Platform;
+using NLog;
+using App = AnimeImages.App;
+using TestProgram = AnimeImages.Core.Program;
+
+namespace AnimeImages.MigrationChecks;
+
+internal static class Checks
+{
+private static bool HasMatchingScriptHash(string html)
+{
+	var normalized = html.ReplaceLineEndings("\n");
+	var start = normalized.IndexOf("<script>", StringComparison.Ordinal) + "<script>".Length;
+	var script = normalized[start..normalized.IndexOf("</script>", start, StringComparison.Ordinal)];
+	return normalized.Contains($"script-src 'sha256-{Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(script)))}'");
+}
+
+[STAThread]
+private static async Task Main()
+{
+var passed = 0;
+void Check(bool condition, string name)
+{
+	if (!condition) throw new InvalidOperationException(name);
+	passed++;
+	Console.WriteLine($"PASS {name}");
+}
+
+var handler = new FakeHandler();
+var root = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "Nekosia.MigrationChecks"));
+var directory = Path.Combine(root, Guid.NewGuid().ToString("N"));
+TestProgram.UseEnvironment(directory, new HttpClient(handler));
+TestProgram.Logger = LogManager.CreateNullLogger();
+SessionHelper.SessionId = "regression-session";
+
+try
+{
+	var synchronizationContext = SynchronizationContext.Current;
+	try { UiThemeChecks.Run(Check); }
+	finally { SynchronizationContext.SetSynchronizationContext(synchronizationContext); }
+	Directory.CreateDirectory(TestProgram.AppData);
+	ImageIdsRepository.Initialize();
+	var response = await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
+	Check(handler.LastRequest!.Query.Contains("session=id&id=regression-session"), "Persistent session query");
+	ConfigHelper.SetSetting("SessionType", "2");
+	await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
+	Check(handler.LastRequest!.Query == "?session=ip", "IP session query");
+	ConfigHelper.SetSetting("SessionType", "0");
+	await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
+	Check(handler.LastRequest!.Query == "", "No tracking query");
+	ConfigHelper.SetSetting("CompressedImages", "True");
+	await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
+	Check(handler.LastRequest!.Query == "?compressed=true", "Compression without session");
+	ConfigHelper.SetSetting("CompressedImages", "False");
+	await NekosiaService.FetchAsync("catgirl", CancellationToken.None, true);
+	Check(handler.LastRequest!.Query == "?compressed=true", "Compressed reminder preview");
+	var invalidRejected = false;
+	try { NekosiaService.Validate(new NekosiaResponse { Id = "bad", Image = new ImageUrls(new ImageDetail("http://example.com/image.jpg"), null) }); }
+	catch (InvalidDataException) { invalidRejected = true; }
+	Check(invalidRejected, "Reject invalid API image address");
+
+	response.Category = "<script>alert(1)</script>";
+	response.Colors = new Colors("#aabbcc", ["#aabbcc", "red);}</style><script>alert(1)</script>"]);
+	response.Id = "a/b%?test";
+	var pageUrl = await NekosiaService.CreateImagePageAsync(response, CancellationToken.None);
+	var path = new Uri(pageUrl).LocalPath;
+	var html = await File.ReadAllTextAsync(path);
+	Check(Path.GetDirectoryName(path) == NekosiaService.GradientDirectory, "Image IDs cannot escape preview directory");
+	Check(!html.Contains("<script>alert(1)"), "HTML metadata is escaped");
+	Check(!html.Contains("red);}"), "Palette cannot inject CSS or script");
+	Check(html.Contains(".image-container") && html.Contains("container.addEventListener('wheel'"), "Zoom and pan preserved");
+	Check(html.Contains("const MAX_SCALE = 5.5;"), "Images zoom up to 550%");
+	Check(HasMatchingScriptHash(html), "Preview script uses matching CSP hash");
+	Check(NekosiaService.OpensInImageBrowser(new Uri(pageUrl)), "Image previews open in the image browser");
+	Check(NekosiaService.OpensInImageBrowser(new Uri("https://cdn.nekosia.cat/images/a.JPG?x=1")), "Images open in the image browser");
+	Check(NekosiaService.OpensInImageBrowser(new Uri("https://api.nekosia.cat/api/v1/images/catgirl")), "API addresses open in the image browser");
+	Check(!NekosiaService.OpensInImageBrowser(new Uri("https://nekosia.cat/booru")), "Websites open in the overlay browser");
+	Check(!NekosiaService.OpensInImageBrowser(new Uri(Path.Combine(Path.GetTempPath(), "home.html"))), "Local pages open in the overlay browser");
+	File.Delete(path);
+	Check(NekosiaService.ResolveHistoryUrl(pageUrl) == response.Image!.Original!.Url, "Deleted preview resolves to saved original image");
+
+	ConfigHelper.SetSetting("CompressedImages", "True");
+	ConfigHelper.SetSetting("GradientBackground", "False");
+	response.Image = new ImageUrls(response.Image!.Original, new ImageDetail("javascript:alert(1)"));
+	Check(await NekosiaService.CreateImagePageAsync(response, CancellationToken.None) == response.Image.Original!.Url, "Invalid compressed URL falls back to HTTPS original");
+	var collectionUrl = await NekosiaService.CreateCollectionPageAsync();
+	var collection = await File.ReadAllTextAsync(new Uri(collectionUrl!).LocalPath);
+	const string marker = "<script type=\"application/json\" id=\"data\">";
+	var dataStart = collection.IndexOf(marker, StringComparison.Ordinal) + marker.Length;
+	using (var data = System.Text.Json.JsonDocument.Parse(collection[dataStart..collection.IndexOf("</script>", dataStart, StringComparison.Ordinal)]))
+	{
+		var item = data.RootElement[0];
+		Check(data.RootElement.GetArrayLength() == 1 && item.GetProperty("image").GetString() == response.Image.Original!.Url,
+			"Collection data lists the saved images");
+		Check(item.GetProperty("thumbnail").GetString() == "https://cdn.nekosia.cat/image-compressed.jpg", "Collection shows compressed thumbnails");
+		Check(item.GetProperty("added").GetString()!.EndsWith('Z'), "Collection dates keep their time zone");
+	}
+	Check(NekosiaService.ThumbnailUrl("https://cdn.nekosia.cat/a/b-compressed.png") == "https://cdn.nekosia.cat/a/b-compressed.png" &&
+		NekosiaService.ThumbnailUrl("https://example.com/a.jpg") == "https://example.com/a.jpg", "Only original CDN images get a thumbnail address");
+	Check(NekosiaService.ThumbnailUrl("https://cdn.nekosia.cat/images/catgirl/abc.png") == "https://cdn.nekosia.cat/images/catgirl/abc-compressed.jpg",
+		"Compressed CDN thumbnails are JPEG files");
+	Check(!collection.Contains("{{"), "Collection template is populated");
+	Check(HasMatchingScriptHash(collection), "Collection script uses matching CSP hash");
+	Check(!collection.Contains("<script src=") && !collection.Contains("fonts.googleapis"), "Collection page loads no remote scripts or fonts");
+	await File.WriteAllTextAsync(new Uri(collectionUrl!).LocalPath, "");
+	Check(NekosiaService.IsCollectionPage(collectionUrl + "#page=2") && !NekosiaService.IsCollectionPage("https://example.com/collection-preview.html"),
+		"Only the generated collection page can handle Escape");
+	var instanceName = $@"Local\NekosiaChecks-{Guid.NewGuid():N}";
+	using (var first = SingleInstance.TryAcquire(instanceName))
+	using (var activated = new ManualResetEventSlim())
+	{
+		first!.OnActivationRequested(activated.Set);
+		Check(SingleInstance.TryAcquire(instanceName) == null, "A second instance is refused");
+		Check(activated.Wait(TimeSpan.FromSeconds(5)), "A second instance activates the first one");
+	}
+	var portableName = $"NekosiaPortableChecks-{Guid.NewGuid():N}";
+	using (var first = SingleInstance.TryAcquirePortable(portableName))
+	using (var activations = new SemaphoreSlim(0))
+	{
+		first!.OnActivationRequested(() => activations.Release());
+		Check(SingleInstance.TryAcquirePortable(portableName) == null, "A second portable instance is refused");
+		Check(await activations.WaitAsync(TimeSpan.FromSeconds(5)), "A second portable instance activates the first one");
+		Check(SingleInstance.TryAcquirePortable(portableName) == null && await activations.WaitAsync(TimeSpan.FromSeconds(5)),
+			"The portable listener keeps accepting activations");
+		var repeated = true;
+		for (var attempt = 0; attempt < 200 && repeated; attempt++)
+			repeated = SingleInstance.TryAcquirePortable(portableName) == null && await activations.WaitAsync(TimeSpan.FromSeconds(5));
+		Check(repeated, "Rapid portable activations all arrive");
+	}
+	using (var first = SingleInstance.TryAcquirePortable(portableName))
+	using (var activations = new SemaphoreSlim(0))
+	{
+		var early = Task.Run(() => SingleInstance.TryAcquirePortable(portableName));
+		await Task.Delay(200);
+		first!.OnActivationRequested(() => activations.Release());
+		Check(await early == null && await activations.WaitAsync(TimeSpan.FromSeconds(5)),
+			"An activation sent before the listener starts is delivered");
+		Check(SingleInstance.TryAcquirePortable(portableName) == null && await activations.WaitAsync(TimeSpan.FromSeconds(5)),
+			"The listener survives an early activation");
+	}
+	using (var reacquired = SingleInstance.TryAcquirePortable(portableName))
+		Check(reacquired != null, "A closed portable instance releases its lock");
+	Check(StartupHelper.DesktopEntry("/opt/Nekosia API/app").Contains("Exec=\"/opt/Nekosia API/app\"\n"), "Linux autostart quotes the executable path");
+	Check(System.Xml.Linq.XDocument.Parse(StartupHelper.LaunchAgent("/Applications/A & B/app")).Descendants("array").Single().Value == "/Applications/A & B/app",
+		"macOS launch agent escapes the executable path");
+	var logging = new NLog.Config.XmlLoggingConfiguration(Path.Combine(AppContext.BaseDirectory, "NLog.config"));
+	using var logFactory = new LogFactory { Configuration = logging };
+	var layout = ((NLog.Targets.TargetWithLayout)logging.FindTargetByName("file")!).Layout;
+	var entry = layout.Render(LogEventInfo.Create(LogLevel.Error, "checks", new InvalidOperationException("inner detail"), null, "Operation context"));
+	Check(entry.Contains("Operation context") && entry.Contains("inner detail"), "Log entries keep both the message and the exception");
+	RepositoryChecks.Run(Check);
+	CertificateChecks.Run(Check);
+
+	handler.WaitForCancellation = true;
+	using var cancellation = new CancellationTokenSource();
+	var request = NekosiaService.FetchAsync("catgirl", cancellation.Token);
+	cancellation.Cancel();
+	var canceled = false;
+	try { await request; } catch (OperationCanceledException) { canceled = true; }
+	Check(canceled, "Image requests honor cancellation");
+
+	StandardAssetLoader.RegisterResUriParsers();
+	var loader = new StandardAssetLoader(typeof(AnimeImages.App).Assembly);
+	var resourceUri = new Uri("avares://Nekosia API/Resources/Images/catgirl.ico");
+	Check(loader.Exists(resourceUri), "Embedded Avalonia asset resolves with existing assembly name");
+	Check(loader.Exists(new Uri("avares://Nekosia API/Resources/Images/day.jpg")), "Splash artwork is embedded");
+	var references = typeof(AnimeImages.App).Assembly.GetReferencedAssemblies().Select(a => a.Name).ToArray();
+	Check(!references.Any(name => name is "PresentationFramework" or "PresentationCore" or "Microsoft.Web.WebView2.Wpf" or "Microsoft.Web.WebView2.WinForms"), "Application has no WPF or WinForms adapter references");
+	Check(AnimeImages.Models.ImageCategory.All.Select(c => c.Tag).Distinct().Count() == AnimeImages.Models.ImageCategory.All.Count, "Category tags are unique");
+	Console.WriteLine($"{passed} migration checks passed. No application windows or network requests were opened.");
+}
+finally
+{
+	TestProgram.NekoHttpClient.Dispose();
+	ImageIdsRepository.Shutdown();
+	BrowserHistoryRepository.Shutdown();
+	if (!Path.GetFullPath(TestProgram.AppData).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+		throw new InvalidOperationException("Unexpected test directory.");
+	if (Directory.Exists(directory)) Directory.Delete(directory, true);
+}
+}
+}

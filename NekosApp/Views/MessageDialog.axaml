@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AnimeImages.Views.MessageDialog"
+        Width="520" MaxHeight="600" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+	<Grid RowDefinitions="*,Auto">
+		<ScrollViewer Classes="page" Margin="24,24,8,24" MaxHeight="420" HorizontalScrollBarVisibility="Disabled"
+		              VerticalScrollBarVisibility="Auto">
+			<SelectableTextBlock x:Name="Message" TextWrapping="Wrap" />
+		</ScrollViewer>
+		<Border Grid.Row="1" Background="{DynamicResource BackgroundSecondary}"
+		        BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="0,1,0,0" Padding="24,16">
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+				<Button x:Name="Affirmative" MinWidth="100" Click="Affirmative_Click" />
+				<Button x:Name="Negative" Content="No" MinWidth="100" IsCancel="True" Click="Negative_Click" />
+			</StackPanel>
+		</Border>
+	</Grid>
+</Window>

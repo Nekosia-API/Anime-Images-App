@@ -1,0 +1,197 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  INNO_SETUP_URL: https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+  INNO_SETUP_SHA256: 8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0
+
+jobs:
+  build:
+    name: Build packages
+    runs-on: windows-latest
+    timeout-minutes: 60
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Read the version
+        id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
+          [[ $version =~ ^([0-9]+\.[0-9]+\.[0-9]+)\.0$ ]] && version=${BASH_REMATCH[1]}
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "::error::$tag already has a release or a tag - bump <Version> in Directory.Build.props"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Read the release notes
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./Packaging/Get-ReleaseNotes.ps1 -Version $env:VERSION | Set-Content "$env:RUNNER_TEMP\release-notes.md" -Encoding utf8NoBOM
+
+      - name: Upload the release notes
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/release-notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet run --project Tests/MigrationChecks -p:Platform=x64
+
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          Invoke-WebRequest $env:INNO_SETUP_URL -OutFile $installer
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash -ne $env:INNO_SETUP_SHA256) { throw 'Inno Setup download hash mismatch' }
+          Start-Process $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$env:RUNNER_TEMP\InnoSetup7" -Wait
+          if (-not (Test-Path "$env:RUNNER_TEMP\InnoSetup7\ISCC.exe")) { throw 'ISCC.exe not found after installing Inno Setup' }
+
+      - name: Build packages
+        shell: pwsh
+        run: dotnet run --project Packaging -c Release -- --iscc "$env:RUNNER_TEMP\InnoSetup7\ISCC.exe"
+
+      - name: Check the produced files
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $expected = @('win-x64', 'win-x86', 'win-arm64' | ForEach-Object { "NekosiaApiApp-$env:VERSION-$_-setup.exe" })
+          $expected += "NekosiaApiApp-$env:VERSION-store.msixupload"
+          $missing = $expected | Where-Object { -not (Test-Path "artifacts/$_") }
+          if ($missing) { throw "Missing packages: $($missing -join ', ')" }
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: |
+            artifacts/NekosiaApiApp-*
+            !artifacts/NekosiaApiApp-*.msixupload
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload the Microsoft Store package
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-package
+          path: artifacts/NekosiaApiApp-*.msixupload
+          if-no-files-found: error
+          retention-days: 30
+
+  verify:
+    name: Start the package (${{ matrix.os }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            package: win-x64
+          - os: ubuntu-latest
+            package: linux-x64
+          - os: macos-latest
+            package: osx-arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+
+      - name: Install the runtime libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-0 libgtk-3-0 libsoup-3.0-0 libfontconfig1 libice6 libsm6 xvfb
+          # The WebKit sandbox needs user namespaces, which Ubuntu restricts by default
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Start the package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Get-ChildItem packages -Filter '*-${{ matrix.package }}.zip' | Select-Object -First 1
+          Expand-Archive $archive.FullName -DestinationPath app
+          $exe = Get-ChildItem app -Recurse -Filter 'Nekosia API.exe' | Select-Object -First 1
+          $process = Start-Process $exe.FullName -ArgumentList '--smoke-test' -PassThru
+          if (-not $process.WaitForExit(120000)) { $process.Kill(); throw 'Smoke test timed out' }
+          if ($process.ExitCode -ne 0) {
+            Get-ChildItem "$env:APPDATA\Nekosia API\logs" -Filter '*.log' -ErrorAction SilentlyContinue | Get-Content
+            throw "Smoke test exited with $($process.ExitCode)"
+          }
+
+      - name: Start the package (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir app
+          tar -xzf packages/*-${{ matrix.package }}.tar.gz -C app
+          exe=$(find app -type f -name 'Nekosia API' -perm -u+x | head -n 1)
+          [ -n "$exe" ] || { echo "::error::no executable in the package"; exit 1; }
+          run() { if [ "$RUNNER_OS" = Linux ]; then timeout 120 xvfb-run -a "$exe" --smoke-test; else perl -e 'alarm 120; exec @ARGV' "$exe" --smoke-test; fi; }
+          run || { cat "$HOME/.config/Nekosia API/logs/"*.log "$HOME/Library/Application Support/Nekosia API/logs/"*.log 2>/dev/null; exit 1; }
+
+  publish:
+    name: Create draft release
+    needs: [build, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+
+      - name: Download the release notes
+        uses: actions/download-artifact@v8
+        with:
+          name: release-notes
+
+      - name: Create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: gh release create "$TAG" packages/NekosiaApiApp-* --draft --target "$GITHUB_SHA" --title "Nekosia API App $VERSION" --notes-file release-notes.md --generate-notes

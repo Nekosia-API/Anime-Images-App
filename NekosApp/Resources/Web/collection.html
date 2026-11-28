@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; style-src 'unsafe-inline'; script-src 'sha256-{{SCRIPT_HASH}}'">
+	<meta charset="utf-8">
+	<title>Your Anime Images Collection</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="preconnect" href="https://cdn.nekosia.cat">
+
+	<style>
+		:root {
+			color-scheme: dark;
+			--bg: #090909;
+			--panel: #0c0c0c;
+			--field: #151515;
+			--field-hover: #1a1a1a;
+			--border: #222;
+			--border-hover: #2f2f2f;
+			--text: #fff;
+			--muted: #c2c2c2;
+			--accent: #4a9eff;
+			--accent-fill: #1d3456;
+			--accent-fill-hover: #2a4a78;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		[hidden] {
+			display: none !important;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font-family: 'Segoe UI', system-ui, sans-serif;
+			font-size: 14px;
+			line-height: 1.4;
+		}
+
+		svg {
+			width: 16px;
+			height: 16px;
+			flex: none;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		button, select, input, .button {
+			font: inherit;
+			color: inherit;
+		}
+
+		button, select, .button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			height: 36px;
+			padding: 0 14px;
+			background: var(--field);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			cursor: pointer;
+			text-decoration: none;
+			white-space: nowrap;
+			transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+		}
+
+		button:hover:enabled, select:hover, .button:hover {
+			background: var(--field-hover);
+			border-color: var(--border-hover);
+		}
+
+		button:active:enabled, .button:active {
+			transform: scale(0.96);
+		}
+
+		button:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+
+		button[aria-pressed="true"] {
+			background: var(--accent-fill);
+			border-color: var(--accent-fill-hover);
+		}
+
+		:focus-visible {
+			outline: 2px solid var(--accent);
+			outline-offset: 2px;
+		}
+
+		header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 8px 20px;
+			max-width: 1600px;
+			margin: 0 auto;
+			padding: 20px 20px 4px;
+		}
+
+		h1 {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 0;
+			font-size: 22px;
+			font-weight: 600;
+		}
+
+		h1 svg {
+			width: 22px;
+			height: 22px;
+		}
+
+		.summary {
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		.toolbar {
+			position: sticky;
+			top: 0;
+			z-index: 5;
+			background: rgba(9, 9, 9, 0.94);
+			border-bottom: 1px solid var(--border);
+		}
+
+		.toolbar-content {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px 16px;
+			max-width: 1600px;
+			margin: 0 auto;
+			padding: 12px 20px;
+		}
+
+		.group {
+			display: flex;
+			gap: 6px;
+		}
+
+		.search {
+			display: flex;
+			flex: 1 1 240px;
+			align-items: center;
+			gap: 8px;
+			height: 36px;
+			padding: 0 12px;
+			background: var(--field);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			color: var(--muted);
+			transition: background-color 0.15s, border-color 0.15s;
+		}
+
+		.search:hover {
+			background: var(--field-hover);
+			border-color: var(--border-hover);
+		}
+
+		.search:focus-within {
+			border-color: var(--accent);
+		}
+
+		.search input {
+			width: 100%;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			color: var(--text);
+		}
+
+		main {
+			max-width: 1600px;
+			margin: 0 auto;
+			padding: 20px;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(var(--card-width, 240px), 100%), 1fr));
+			gap: 14px;
+		}
+
+		.grid[data-view="compact"] {
+			--card-width: 170px;
+			gap: 10px;
+		}
+
+		.grid[data-view="spacious"] {
+			--card-width: 340px;
+			gap: 18px;
+		}
+
+		.card {
+			position: relative;
+			aspect-ratio: 3 / 4;
+			overflow: hidden;
+			background: linear-gradient(135deg, var(--from, var(--field)), var(--to, var(--panel)));
+			border: 1px solid var(--edge, var(--border));
+			border-radius: 12px;
+		}
+
+		.preview {
+			display: block;
+			width: 100%;
+			height: 100%;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: transparent;
+			cursor: zoom-in;
+		}
+
+		.preview:hover:enabled {
+			background: transparent;
+		}
+
+		.preview:active:enabled {
+			transform: none;
+		}
+
+		.preview:focus-visible {
+			outline-offset: -4px;
+		}
+
+		.preview img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			opacity: 0;
+			transition: opacity 0.25s, transform 0.25s;
+		}
+
+		.card[data-state="loaded"] img {
+			opacity: 1;
+		}
+
+		.card:hover img {
+			transform: scale(1.03);
+		}
+
+		.card[data-state="loading"]::after {
+			content: '';
+			position: absolute;
+			top: calc(50% - 18px);
+			left: calc(50% - 18px);
+			width: 36px;
+			height: 36px;
+			border: 3px solid #ffffff30;
+			border-top-color: #fff;
+			border-radius: 50%;
+			animation: spin 0.8s linear infinite;
+			pointer-events: none;
+		}
+
+		.card[data-state="failed"]::after {
+			content: 'Failed to load. Click to retry.';
+			position: absolute;
+			top: 45%;
+			left: 12px;
+			right: 12px;
+			text-align: center;
+			font-size: 13px;
+			pointer-events: none;
+		}
+
+		.card[data-state="failed"] .preview {
+			cursor: pointer;
+		}
+
+		@keyframes spin {
+			to { transform: rotate(360deg); }
+		}
+
+		.details {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 32px 10px 10px;
+			background: linear-gradient(transparent, #000000d9);
+			font-size: 13px;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.15s;
+		}
+
+		.card:hover .details, .card:focus-within .details {
+			opacity: 1;
+		}
+
+		.card:hover .details a, .card:focus-within .details a {
+			pointer-events: auto;
+		}
+
+		.details .button {
+			height: 30px;
+			padding: 0 10px;
+			background: #000000a6;
+		}
+
+		.pager {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 12px;
+		}
+
+		.pager span {
+			min-width: 110px;
+			text-align: center;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		main > .pager {
+			margin-top: 24px;
+		}
+
+		.empty {
+			padding: 80px 20px;
+			text-align: center;
+			color: var(--muted);
+		}
+
+		.empty h2 {
+			margin: 0 0 6px;
+			color: var(--text);
+			font-size: 16px;
+		}
+
+		.to-top {
+			position: fixed;
+			right: 20px;
+			bottom: 20px;
+			z-index: 5;
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			border-radius: 50%;
+		}
+
+		.lightbox {
+			position: fixed;
+			inset: 0;
+			z-index: 10;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 56px 72px;
+			background: #000000f2;
+		}
+
+		.lightbox img {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+		}
+
+		.lightbox button {
+			position: absolute;
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			border-radius: 50%;
+		}
+
+		.lightbox svg {
+			width: 20px;
+			height: 20px;
+		}
+
+		.lightbox-close {
+			top: 12px;
+			right: 12px;
+		}
+
+		.lightbox-previous {
+			left: 14px;
+			top: calc(50% - 22px);
+		}
+
+		.lightbox-next {
+			right: 14px;
+			top: calc(50% - 22px);
+		}
+
+		.lightbox-info {
+			position: absolute;
+			bottom: 18px;
+			left: 12px;
+			right: 12px;
+			text-align: center;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		@media (max-width: 600px) {
+			.lightbox {
+				padding: 64px 8px;
+			}
+
+			.lightbox-previous, .lightbox-next {
+				top: auto;
+				bottom: 8px;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::after {
+				animation: none !important;
+				transition: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+<header>
+	<h1>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4H19A2 2 0 0 1 21 6V18A2 2 0 0 1 19 20H5A2 2 0 0 1 3 18V6A2 2 0 0 1 5 4ZM7.5 9A1.5 1.5 0 1 0 10.5 9A1.5 1.5 0 1 0 7.5 9M4 18.5L9.5 13L13 16.5L16 13.5L20.5 18"/></svg>
+		Your Collection
+	</h1>
+	<div class="summary" id="summary" aria-live="polite"></div>
+</header>
+
+<div class="toolbar">
+	<div class="toolbar-content">
+		<label class="search">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5A6.5 6.5 0 1 0 17 10.5A6.5 6.5 0 1 0 4 10.5ZM15.3 15.3L20.5 20.5"/></svg>
+			<input type="search" id="search" placeholder="Search by ID or category..." aria-label="Search your collection">
+		</label>
+		<div class="group" role="group" aria-label="Sort order">
+			<button type="button" data-sort="newest">Newest</button>
+			<button type="button" data-sort="oldest">Oldest</button>
+		</div>
+		<select id="range" aria-label="Date range">
+			<option value="all">All time</option>
+			<option value="today">Today</option>
+			<option value="week">Last 7 days</option>
+			<option value="month">This month</option>
+			<option value="year">This year</option>
+		</select>
+		<div class="group" role="group" aria-label="Card size">
+			<button type="button" data-view="compact">Compact</button>
+			<button type="button" data-view="comfortable">Comfortable</button>
+			<button type="button" data-view="spacious">Spacious</button>
+		</div>
+		<button type="button" id="reset">Reset</button>
+		<nav class="pager" aria-label="Pages"></nav>
+	</div>
+</div>
+
+<main>
+	<div class="grid" id="grid"></div>
+	<div class="empty" id="empty" hidden>
+		<h2 id="emptyTitle"></h2>
+		<div id="emptyHint"></div>
+	</div>
+	<nav class="pager" aria-label="Pages"></nav>
+</main>
+
+<button type="button" class="to-top" id="toTop" aria-label="Scroll to top" hidden>
+	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11L12 5L18 11"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+	<img id="lightboxImage" alt="" decoding="async">
+	<button type="button" class="lightbox-close" aria-label="Close preview">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+	</button>
+	<button type="button" class="lightbox-previous" aria-label="Previous image">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12L14.5 18.5"/></svg>
+	</button>
+	<button type="button" class="lightbox-next" aria-label="Next image">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12L9.5 18.5"/></svg>
+	</button>
+	<div class="lightbox-info" id="lightboxInfo"></div>
+</div>
+
+<script type="application/json" id="data">{{DATA}}</script>
+
+<script>
+	(() => {
+		const PAGE_SIZE = 36;
+		const MAX_PARALLEL = 4;
+		const SETTLE_MS = 200;
+		const PREVIEW_DELAY_MS = 250;
+		const VIEWS = ['compact', 'comfortable', 'spacious'];
+
+		const byId = id => document.getElementById(id);
+		const dateFormat = new Intl.DateTimeFormat('{{USER_LOCALE}}' || undefined, { dateStyle: 'medium', timeStyle: 'short' });
+		const items = JSON.parse(byId('data').textContent).map(item => ({
+			...item,
+			time: Date.parse(item.added),
+			text: `${item.id} ${item.image}`.toLowerCase()
+		}));
+
+		const grid = byId('grid');
+		const search = byId('search');
+		const range = byId('range');
+		const lightbox = byId('lightbox');
+		const lightboxImage = byId('lightboxImage');
+		const pagers = [...document.querySelectorAll('.pager')];
+
+		const readStoredView = () => {
+			try {
+				return localStorage.getItem('viewMode');
+			} catch {
+				return null;
+			}
+		};
+
+		const params = new URLSearchParams(location.hash.slice(1));
+		const stored = readStoredView();
+		const state = {
+			query: params.get('q') ?? '',
+			range: params.get('range') ?? 'all',
+			oldest: params.get('sort') === 'oldest',
+			page: Number(params.get('page')) || 1,
+			view: VIEWS.includes(stored) ? stored : 'comfortable'
+		};
+
+		let filtered = [];
+		const visible = new Set();
+		const loading = new Set();
+		let pumpTimer;
+		let lastScroll = 0;
+
+		const schedule = (delay = SETTLE_MS) => {
+			clearTimeout(pumpTimer);
+			pumpTimer = setTimeout(pump, delay);
+		};
+
+		const load = card => {
+			const { image, thumbnail } = card.item;
+			const picture = card.picture;
+			const finish = result => {
+				picture.onload = picture.onerror = null;
+				card.dataset.state = result;
+				loading.delete(card);
+				if (result === 'loaded') {
+					visible.delete(card);
+					observer.unobserve(card);
+				}
+				pump();
+			};
+
+			card.dataset.state = 'loading';
+			loading.add(card);
+			picture.onload = () => finish('loaded');
+			picture.onerror = () => {
+				if (picture.getAttribute('src') !== image) picture.src = image;
+				else finish('failed');
+			};
+			picture.src = thumbnail;
+		};
+
+		const pump = () => {
+			const remaining = SETTLE_MS - (performance.now() - lastScroll);
+			if (remaining > 0) {
+				schedule(remaining);
+				return;
+			}
+			const waiting = [...visible]
+				.filter(card => card.dataset.state === 'idle')
+				.sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
+			for (const card of waiting) {
+				if (loading.size >= MAX_PARALLEL) break;
+				load(card);
+			}
+		};
+
+		const observer = new IntersectionObserver(entries => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) visible.add(entry.target);
+				else visible.delete(entry.target);
+			}
+			schedule();
+		}, { rootMargin: '100px 0px' });
+
+		const cancelLoads = () => {
+			observer.disconnect();
+			for (const card of loading) {
+				card.picture.onload = card.picture.onerror = null;
+				card.picture.removeAttribute('src');
+			}
+			loading.clear();
+			visible.clear();
+		};
+
+		const element = (tag, className, text) => {
+			const node = document.createElement(tag);
+			if (className) node.className = className;
+			if (text !== undefined) node.textContent = text;
+			return node;
+		};
+
+		const link = (href, text) => {
+			const node = element('a', 'button', text);
+			node.href = href;
+			return node;
+		};
+
+		const createCard = (item, index) => {
+			const card = element('article', 'card');
+			card.item = item;
+			card.dataset.state = 'idle';
+			if (item.accent) card.style.setProperty('--edge', `${item.accent}d9`);
+			if (item.from) card.style.setProperty('--from', `${item.from}f2`);
+			if (item.to) card.style.setProperty('--to', `${item.to}f2`);
+
+			const preview = element('button', 'preview');
+			preview.type = 'button';
+			preview.setAttribute('aria-label', `Preview image ${item.id}`);
+			card.picture = element('img');
+			card.picture.alt = '';
+			card.picture.decoding = 'async';
+			preview.append(card.picture);
+			preview.addEventListener('click', () => {
+				if (card.dataset.state !== 'failed') {
+					openLightbox(index);
+					return;
+				}
+				card.picture.removeAttribute('src');
+				card.dataset.state = 'idle';
+				pump();
+			});
+
+			const details = element('div', 'details');
+			const actions = element('div', 'group');
+			actions.append(link(item.image, 'View'), link(item.booru, 'Booru'));
+			details.append(element('span', '', dateFormat.format(item.time)), actions);
+			card.append(preview, details);
+			return card;
+		};
+
+		const rangeStart = () => {
+			const now = new Date();
+			switch (state.range) {
+				case 'today': return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+				case 'week': return now.getTime() - 7 * 24 * 60 * 60 * 1000;
+				case 'month': return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+				case 'year': return new Date(now.getFullYear(), 0, 1).getTime();
+				default: return -Infinity;
+			}
+		};
+
+		const pageCount = () => Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+		const saveState = () => {
+			const next = new URLSearchParams();
+			if (state.query) next.set('q', state.query);
+			if (state.range !== 'all') next.set('range', state.range);
+			if (state.oldest) next.set('sort', 'oldest');
+			if (state.page > 1) next.set('page', state.page);
+			history.replaceState(null, '', `#${next}`);
+		};
+
+		const updateControls = () => {
+			search.value = state.query;
+			range.value = state.range;
+			grid.dataset.view = state.view;
+			for (const button of document.querySelectorAll('[data-view]'))
+				if (button !== grid) button.setAttribute('aria-pressed', button.dataset.view === state.view);
+			for (const button of document.querySelectorAll('[data-sort]'))
+				button.setAttribute('aria-pressed', (button.dataset.sort === 'oldest') === state.oldest);
+		};
+
+		const render = () => {
+			cancelLoads();
+			const query = state.query.toLowerCase().trim();
+			const start = rangeStart();
+			filtered = items
+				.filter(item => item.time >= start && item.text.includes(query))
+				.sort((a, b) => state.oldest ? a.time - b.time : b.time - a.time);
+			state.page = Math.min(Math.max(1, Math.trunc(state.page)), pageCount());
+
+			const first = (state.page - 1) * PAGE_SIZE;
+			const cards = filtered.slice(first, first + PAGE_SIZE).map((item, offset) => createCard(item, first + offset));
+			grid.replaceChildren(...cards);
+			for (const card of cards) observer.observe(card);
+
+			byId('summary').textContent = filtered.length === items.length
+				? `${items.length} images saved`
+				: `${filtered.length} of ${items.length} images`;
+			byId('empty').hidden = filtered.length > 0;
+			byId('emptyTitle').textContent = items.length ? 'No images found' : 'Your collection is empty';
+			byId('emptyHint').textContent = items.length ? 'Try a different search or reset the filters.' : 'Browse some images to build your collection.';
+
+			for (const pager of pagers) {
+				pager.hidden = pageCount() < 2;
+				pager.querySelector('span').textContent = `Page ${state.page} of ${pageCount()}`;
+				pager.querySelector('[data-step="-1"]').disabled = state.page <= 1;
+				pager.querySelector('[data-step="1"]').disabled = state.page >= pageCount();
+			}
+			updateControls();
+			saveState();
+		};
+
+		const change = values => {
+			Object.assign(state, { page: 1 }, values);
+			render();
+			window.scrollTo({ top: 0 });
+		};
+
+		const goToPage = page => {
+			if (page >= 1 && page <= pageCount() && page !== state.page) change({ page });
+		};
+
+		for (const pager of pagers) {
+			for (const [step, text] of [[-1, 'Previous'], [1, 'Next']]) {
+				const button = element('button', '', text);
+				button.type = 'button';
+				button.dataset.step = step;
+				button.addEventListener('click', () => goToPage(state.page + step));
+				pager.append(button);
+			}
+			pager.insertBefore(element('span'), pager.lastChild);
+		}
+
+		let lightboxIndex = -1;
+		let lightboxTimer;
+		let fullImage;
+
+		const showPreview = index => {
+			lightboxIndex = (index + filtered.length) % filtered.length;
+			const item = filtered[lightboxIndex];
+			clearTimeout(lightboxTimer);
+			if (fullImage) {
+				fullImage.onload = null;
+				fullImage.src = '';
+				fullImage = null;
+			}
+			lightboxImage.removeAttribute('src');
+			lightboxImage.alt = `Image ${item.id}`;
+			byId('lightboxInfo').textContent = `Image ${lightboxIndex + 1} of ${filtered.length} - ${dateFormat.format(item.time)}`;
+			lightboxTimer = setTimeout(() => {
+				lightboxImage.src = item.thumbnail;
+				if (item.image === item.thumbnail) return;
+				fullImage = new Image();
+				fullImage.onload = () => lightboxImage.src = item.image;
+				fullImage.src = item.image;
+			}, PREVIEW_DELAY_MS);
+		};
+
+		const openLightbox = index => {
+			lightbox.hidden = false;
+			document.body.style.overflow = 'hidden';
+			showPreview(index);
+			lightbox.querySelector('.lightbox-close').focus();
+		};
+
+		const closeLightbox = () => {
+			clearTimeout(lightboxTimer);
+			if (fullImage) {
+				fullImage.onload = null;
+				fullImage.src = '';
+				fullImage = null;
+			}
+			lightboxImage.removeAttribute('src');
+			lightbox.hidden = true;
+			document.body.style.overflow = '';
+			lightboxIndex = -1;
+		};
+
+		window.dismissPreview = () => {
+			if (lightbox.hidden) return false;
+			closeLightbox();
+			return true;
+		};
+
+		lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+		lightbox.querySelector('.lightbox-previous').addEventListener('click', () => showPreview(lightboxIndex - 1));
+		lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPreview(lightboxIndex + 1));
+		lightbox.addEventListener('click', event => {
+			if (event.target === lightbox) closeLightbox();
+		});
+
+		search.addEventListener('input', () => change({ query: search.value }));
+		range.addEventListener('change', () => change({ range: range.value }));
+		for (const button of document.querySelectorAll('button[data-sort]'))
+			button.addEventListener('click', () => change({ oldest: button.dataset.sort === 'oldest' }));
+
+		const setView = view => {
+			state.view = view;
+			try {
+				localStorage.setItem('viewMode', view);
+			} catch {
+				console.warn('The card size cannot be remembered.');
+			}
+			updateControls();
+			schedule();
+		};
+
+		for (const button of document.querySelectorAll('button[data-view]'))
+			button.addEventListener('click', () => setView(button.dataset.view));
+
+		const reset = () => change({ query: '', range: 'all', oldest: false });
+		byId('reset').addEventListener('click', reset);
+
+		byId('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+		window.addEventListener('scroll', () => {
+			lastScroll = performance.now();
+			byId('toTop').hidden = window.scrollY < 400;
+			schedule();
+		}, { passive: true });
+
+		document.addEventListener('keydown', event => {
+			if (!lightbox.hidden) {
+				if (event.key === 'Escape') closeLightbox();
+				else if (event.key === 'ArrowLeft' && !event.altKey) showPreview(lightboxIndex - 1);
+				else if (event.key === 'ArrowRight' && !event.altKey) showPreview(lightboxIndex + 1);
+				return;
+			}
+			if (event.ctrlKey && event.key === 'f') {
+				event.preventDefault();
+				search.focus();
+			} else if (event.ctrlKey && ['1', '2', '3'].includes(event.key)) {
+				event.preventDefault();
+				setView(VIEWS[Number(event.key) - 1]);
+			} else if (event.key === 'Escape') {
+				reset();
+			} else if (!event.altKey && !event.target.closest('input, select')) {
+				if (event.key === 'ArrowLeft') goToPage(state.page - 1);
+				else if (event.key === 'ArrowRight') goToPage(state.page + 1);
+			}
+		});
+
+		render();
+	})();
+</script>
+</body>
+</html>

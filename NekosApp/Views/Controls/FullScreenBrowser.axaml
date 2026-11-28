@@ -1,0 +1,173 @@
+<UserControl x:Class="AnimeImages.Views.Controls.FullScreenBrowser" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="rootControl" Background="Black" Focusable="True" xmlns:local="using:AnimeImages.Views.Controls" Classes="FullScreenBrowser">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+		<Border Grid.Row="0" Background="{DynamicResource BackgroundBox}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="0,0,0,1">
+			<Grid Margin="10,8">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+				<StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,10,0">
+					<Button x:Name="Back" AutomationProperties.Name="Back" Width="32" Height="32" Click="Back_Click" ToolTip.Tip="Back (Alt+Left)">
+						<PathIcon Classes="icon large" Data="{StaticResource IconChevronLeft}" />
+					</Button>
+					<Button x:Name="Forward" AutomationProperties.Name="Forward" Width="32" Height="32" Margin="6,0,0,0" Click="Forward_Click" ToolTip.Tip="Forward (Alt+Right)">
+						<PathIcon Classes="icon large" Data="{StaticResource IconChevronRight}" />
+					</Button>
+					<Button x:Name="Reload" AutomationProperties.Name="Reload" Width="32" Height="32" Margin="6,0,0,0" Click="Reload_Click" ToolTip.Tip="Reload (F5)">
+						<PathIcon Classes="icon large" Data="{StaticResource IconRefresh}" x:Name="ReloadIcon" />
+					</Button>
+				</StackPanel>
+				<Border x:Name="addressBarBorder" Grid.Column="1" Classes="field" Height="34" ClipToBounds="True">
+					<Grid>
+						<Border x:Name="Progress" Background="{StaticResource TabBackground}" CornerRadius="8,0,0,8" HorizontalAlignment="Left" Width="0" IsVisible="False" />
+						<Grid Margin="10,0,6,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="Auto" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<Button x:Name="Security" AutomationProperties.Name="Connection security" Grid.Column="0" Width="24" Height="24" Margin="0,0,4,0" Click="Security_Click" IsVisible="False" ToolTip.Tip="Connection security">
+								<PathIcon Classes="icon large" x:Name="securityIconPath" Data="{StaticResource IconLock}" />
+							</Button>
+							<Popup x:Name="securityPopup" PlacementTarget="{Binding #Security}" Placement="Bottom" IsLightDismissEnabled="True">
+								<Border Background="{DynamicResource PopupDarkBackground}" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1" CornerRadius="8" Padding="0" Width="560">
+									<StackPanel>
+										<Border Padding="16,14" CornerRadius="8,8,0,0" Background="{DynamicResource PopupBackground}">
+											<StackPanel>
+												<StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+													<PathIcon Classes="icon" x:Name="securityPopupIcon" Data="{StaticResource IconLock}" Foreground="{StaticResource LinkActive}" Margin="0,0,8,0" VerticalAlignment="Center">
+														<PathIcon.Effect>
+															<DropShadowEffect Color="{StaticResource LinkActiveHex}" BlurRadius="8" Opacity="0.3" OffsetX="0" OffsetY="0" />
+														</PathIcon.Effect>
+													</PathIcon>
+													<TextBlock Classes="section" x:Name="txtSecurityTitle" Text="Connection is secure" Foreground="{StaticResource LinkActive}" VerticalAlignment="Center">
+														<TextBlock.Effect>
+															<DropShadowEffect Color="{StaticResource LinkActiveHex}" BlurRadius="8" Opacity="0.3" OffsetX="0" OffsetY="0" />
+														</TextBlock.Effect>
+														<ToolTip.Tip>
+															<ToolTip x:Name="tooltipSecurityTitle" Content="" />
+														</ToolTip.Tip>
+													</TextBlock>
+												</StackPanel>
+												<TextBlock Classes="caption" x:Name="txtSecurityUrl" Text="" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+											</StackPanel>
+										</Border>
+										<TabControl x:Name="tabControl" Background="Transparent" BorderThickness="0" Padding="0" Margin="0">
+											<TabItem Header="Security">
+												<ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+													<StackPanel Margin="16,14">
+														<TextBlock x:Name="txtSecurityNoticeTitle" Text="Connection is secure" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10" />
+														<TextBlock Classes="caption" x:Name="txtSecurityNoticeDescription" Text="Your information (for example, passwords or credit card numbers) is private when it is sent to this site." Foreground="{StaticResource TextDim}" TextWrapping="Wrap" />
+														<HyperlinkButton x:Name="linkLearnMore" Padding="0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="LearnMore_Click">
+															<TextBlock Classes="caption" Text="Learn more" TextDecorations="Underline" />
+														</HyperlinkButton>
+													</StackPanel>
+												</ScrollViewer>
+											</TabItem>
+											<TabItem Header="Certificate" x:Name="tabCertificate">
+												<ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+													<ItemsControl x:Name="panelCertDetails" Margin="16,14" Grid.IsSharedSizeScope="True">
+														<ItemsControl.ItemTemplate>
+															<DataTemplate x:DataType="local:CertificateDetail">
+																<Border Classes="certificateDetail">
+																	<Grid>
+																		<Grid.ColumnDefinitions>
+																			<ColumnDefinition Width="Auto" SharedSizeGroup="CertificateLabel" />
+																			<ColumnDefinition Width="*" />
+																		</Grid.ColumnDefinitions>
+																		<TextBlock Classes="caption" Grid.Column="0" Text="{Binding Label, StringFormat='{}{0}:'}" FontWeight="Medium" Foreground="{DynamicResource TextDim}" Margin="0,0,16,0" />
+																		<TextBlock Classes="caption" Grid.Column="1" Text="{Binding Value}" Foreground="{DynamicResource TextLight}" TextWrapping="Wrap" />
+																	</Grid>
+																</Border>
+															</DataTemplate>
+														</ItemsControl.ItemTemplate>
+													</ItemsControl>
+												</ScrollViewer>
+											</TabItem>
+											<TabItem Header="Details">
+												<ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+													<StackPanel Margin="16,14" Grid.IsSharedSizeScope="True">
+														<TextBlock Text="Connection" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10" />
+														<Border Background="{DynamicResource PopupBackground}" CornerRadius="6" Padding="12,10" Margin="0,0,0,16">
+															<Grid>
+																<Grid.ColumnDefinitions>
+																	<ColumnDefinition Width="Auto" SharedSizeGroup="DetailsLabel" />
+																	<ColumnDefinition Width="*" />
+																</Grid.ColumnDefinitions>
+																<Grid.RowDefinitions>
+																	<RowDefinition Height="Auto" />
+																	<RowDefinition Height="Auto" />
+																	<RowDefinition Height="Auto" />
+																	<RowDefinition Height="Auto" />
+																</Grid.RowDefinitions>
+																<TextBlock Classes="caption" Grid.Row="0" Grid.Column="0" Text="Protocol:" Foreground="{StaticResource TextDim}" Margin="0,0,16,5" />
+																<TextBlock Classes="caption" Grid.Row="0" Grid.Column="1" x:Name="txtProtocol" Text="" Foreground="{StaticResource TextLight}" Margin="0,0,0,5" TextWrapping="Wrap" />
+																<TextBlock Classes="caption" Grid.Row="1" Grid.Column="0" Text="Host:" Foreground="{StaticResource TextDim}" Margin="0,0,16,5" />
+																<TextBlock Classes="caption" Grid.Row="1" Grid.Column="1" x:Name="txtHost" Text="" Foreground="{StaticResource TextLight}" Margin="0,0,0,5" TextWrapping="Wrap" />
+																<TextBlock Classes="caption" Grid.Row="2" Grid.Column="0" Text="Port:" Foreground="{StaticResource TextDim}" Margin="0,0,16,5" />
+																<TextBlock Classes="caption" Grid.Row="2" Grid.Column="1" x:Name="txtPort" Text="" Foreground="{StaticResource TextLight}" Margin="0,0,0,5" />
+																<TextBlock Classes="caption" Grid.Row="3" Grid.Column="0" Text="Full URL:" Foreground="{StaticResource TextDim}" Margin="0,0,16,0" />
+																<TextBlock Classes="caption" Grid.Row="3" Grid.Column="1" x:Name="txtFullUrl" Text="" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
+															</Grid>
+														</Border>
+														<TextBlock Text="WebView2 Engine" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10" />
+														<Border Background="{DynamicResource PopupBackground}" CornerRadius="6" Padding="12,10">
+															<Grid>
+																<Grid.ColumnDefinitions>
+																	<ColumnDefinition Width="Auto" SharedSizeGroup="DetailsLabel" />
+																	<ColumnDefinition Width="*" />
+																</Grid.ColumnDefinitions>
+																<Grid.RowDefinitions>
+																	<RowDefinition Height="Auto" />
+																	<RowDefinition Height="Auto" />
+																	<RowDefinition Height="Auto" />
+																</Grid.RowDefinitions>
+																<TextBlock Classes="caption" Grid.Row="0" Grid.Column="0" Text="Browser Version:" Foreground="{StaticResource TextDim}" Margin="0,0,16,5" />
+																<TextBlock Classes="caption" Grid.Row="0" Grid.Column="1" x:Name="txtBrowserVersion" Text="" Foreground="{StaticResource TextLight}" Margin="0,0,0,5" TextWrapping="Wrap" />
+																<TextBlock Classes="caption" Grid.Row="1" Grid.Column="0" Text="User Agent:" Foreground="{StaticResource TextDim}" Margin="0,0,16,5" />
+																<TextBlock Classes="caption" Grid.Row="1" Grid.Column="1" x:Name="txtUserAgent" Text="" Foreground="{StaticResource TextLight}" Margin="0,0,0,5" TextWrapping="Wrap" />
+																<TextBlock Classes="caption" Grid.Row="2" Grid.Column="0" Text="Engine:" Foreground="{StaticResource TextDim}" Margin="0,0,16,0" />
+																<TextBlock Classes="caption" Grid.Row="2" Grid.Column="1" x:Name="txtEngine" Foreground="{StaticResource TextLight}" />
+															</Grid>
+														</Border>
+													</StackPanel>
+												</ScrollViewer>
+											</TabItem>
+										</TabControl>
+									</StackPanel>
+									<Border.Effect>
+										<DropShadowEffect Color="Black" BlurRadius="12" Opacity="0.5" OffsetX="0" OffsetY="4" />
+									</Border.Effect>
+								</Border>
+							</Popup>
+							<TextBox x:Name="Address" AutomationProperties.Name="Address" Classes="bare" Grid.Column="1" Text="" Foreground="{StaticResource TextSecondary}" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" IsReadOnly="True" Margin="0,0,6,0" Cursor="IBeam" />
+							<Button x:Name="btnCopyUrl" AutomationProperties.Name="Copy address" Grid.Column="2" Width="28" Height="28" Click="Copy_Click" ToolTip.Tip="Copy URL">
+								<PathIcon Classes="icon" Data="{StaticResource IconCopy}" />
+							</Button>
+						</Grid>
+					</Grid>
+				</Border>
+				<StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+					<Button x:Name="btnHome" AutomationProperties.Name="Home" Width="32" Height="32" Margin="0,0,6,0" Click="Home_Click" ToolTip.Tip="Home">
+						<PathIcon Classes="icon large" Data="{StaticResource IconHome}" />
+					</Button>
+					<Button x:Name="faviconButton" Width="32" Height="32" Margin="0,0,2,0" ToolTip.Tip="Site favicon" Click="Home_Click" AutomationProperties.Name="Site favicon, open home page">
+						<Grid>
+							<PathIcon Classes="icon large" x:Name="faviconPlaceholder" Data="{StaticResource IconWeb}" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+							<Image x:Name="imgFavicon" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="False" />
+						</Grid>
+					</Button>
+					<Button x:Name="btnClose" AutomationProperties.Name="Close browser" Width="32" Height="32" Click="Close_Click" ToolTip.Tip="Close fullscreen (Esc)">
+						<PathIcon Classes="icon" Data="{StaticResource IconClose}" />
+					</Button>
+				</StackPanel>
+			</Grid>
+		</Border>
+		<local:BrowserHost x:Name="Web" Grid.Row="1" Focusable="True" UserAgentProduct="NekosiaBrowserFull" />
+	</Grid>
+</UserControl>

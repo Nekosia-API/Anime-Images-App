@@ -1,0 +1,7 @@
+.idea
+.vs
+*.user
+[Bb]in/
+[Oo]bj/
+artifacts/
+.avalonia-build-tasks/

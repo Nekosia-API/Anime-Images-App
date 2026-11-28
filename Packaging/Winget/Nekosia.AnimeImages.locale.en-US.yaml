@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: Nekosia.AnimeImages
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: Nekosia
+PublisherUrl: https://nekosia.cat
+PublisherSupportUrl: https://nekosia.cat/#support
+PackageName: Nekosia API App
+PackageUrl: https://github.com/Nekosia-API/Anime-Images-App
+License: MIT
+LicenseUrl: https://github.com/Nekosia-API/Anime-Images-App/blob/main/LICENSE
+Copyright: Copyright © 2024-2026 Nekosia
+ShortDescription: Browse anime images from the Nekosia API.
+Description: |-
+  A desktop app for browsing anime images from the Nekosia API, with categories, a local collection, browsing history and relaxation reminders.
+Moniker: nekosia
+Tags:
+- anime
+- catgirl
+- images
+- neko
+- nekosia
+ReleaseNotes: |-
+__RELEASE_NOTES__
+ReleaseNotesUrl: https://github.com/Nekosia-API/Anime-Images-App/releases/tag/v__VERSION__
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

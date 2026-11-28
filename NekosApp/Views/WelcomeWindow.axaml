@@ -1,0 +1,192 @@
+<Window x:Class="AnimeImages.Views.WelcomeWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Welcome to Anime Images" Height="840" Width="900" WindowStartupLocation="CenterScreen" Background="{DynamicResource BackgroundPrimary}" CanResize="False">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+		</Grid.RowDefinitions>
+		<Border Grid.Row="0" Padding="40,28" Background="{StaticResource HeroGradient}">
+			<Grid HorizontalAlignment="Center">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="24" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+				<Border Grid.Column="0" Width="110" Height="110" CornerRadius="20" ClipToBounds="True" VerticalAlignment="Center">
+					<Image x:Name="imgLogo" Source="/Resources/Images/catgirl.ico" Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+				</Border>
+				<StackPanel Grid.Column="2" VerticalAlignment="Center">
+					<TextBlock Classes="display" Text="Welcome to Anime Images!" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,10" />
+					<TextBlock Classes="section" Text="Your gateway to the Nekosia ecosystem" Foreground="White" Opacity="0.95" TextWrapping="Wrap" />
+				</StackPanel>
+			</Grid>
+			<Border.Effect>
+				<DropShadowEffect Color="{StaticResource ShadowStrong}" BlurRadius="10" Opacity="0.4" OffsetX="0" OffsetY="3" />
+			</Border.Effect>
+		</Border>
+		<Border Grid.Row="1" Padding="40,28,24,28">
+			<ScrollViewer Classes="page" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+				<StackPanel>
+					<TextBlock Classes="title" Text="Who are you?" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,20" />
+					<Grid Margin="0,0,0,28">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="20" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+						<Button x:Name="btnDeveloper" Grid.Column="0" Classes="roleCard" Click="Developer_Click" AutomationProperties.Name="I'm a Developer">
+							<StackPanel HorizontalAlignment="Center">
+								<Border Background="{StaticResource ShadowMediumBrush}" Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Center" Margin="0,0,0,4">
+									<PathIcon Classes="icon avatar" Data="{StaticResource IconCode}" />
+								</Border>
+								<TextBlock Classes="section" Text="I'm a Developer" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+								<TextBlock Text="Show me technical details" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+							</StackPanel>
+							<Button.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowMedium}" BlurRadius="8" Opacity="0.3" OffsetX="0" OffsetY="2" />
+							</Button.Effect>
+						</Button>
+						<Button x:Name="btnUser" Grid.Column="2" Classes="roleCard" Click="User_Click" AutomationProperties.Name="I'm a User">
+							<StackPanel HorizontalAlignment="Center">
+								<Border Background="{StaticResource ShadowMediumBrush}" Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Center" Margin="0,0,0,4">
+									<PathIcon Classes="icon avatar" Data="{StaticResource IconUser}" />
+								</Border>
+								<TextBlock Classes="section" Text="I'm a User" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+								<TextBlock Text="Just here for cute images" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+							</StackPanel>
+							<Button.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowMedium}" BlurRadius="8" Opacity="0.3" OffsetX="0" OffsetY="2" />
+							</Button.Effect>
+						</Button>
+					</Grid>
+					<Border Background="{DynamicResource BackgroundBox}" CornerRadius="12" Padding="24" Margin="0,0,0,20" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+						<StackPanel>
+							<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+								<PathIcon Classes="icon large" Data="{StaticResource IconFlower}" />
+								<TextBlock Classes="section" Text="The Nekosia Ecosystem" Foreground="{StaticResource TextPrimary}" />
+							</StackPanel>
+							<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12">
+								<Run Text="Nekosia" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" /><Run Text=" is the main service offering three integrated components:" />
+							</TextBlock>
+							<Border Background="{DynamicResource BackgroundTertiary}" CornerRadius="10" Padding="18,14" Margin="0,0,0,12">
+								<StackPanel>
+									<TextBlock Foreground="{StaticResource TextPrimary}" FontWeight="SemiBold" Margin="0,0,0,2">
+										<Run Text="Nekosia API" /><Run Text=" – " Foreground="{StaticResource TextSecondary}" /><Run Text="The Developer's Gateway" FontWeight="Normal" Foreground="{StaticResource TextSecondary}" />
+									</TextBlock>
+									<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="20">
+										<Run Text="A free, powerful RESTful API providing access to thousands of anime images. No authentication required, generous rate limits, perfect for Discord bots, websites, and applications." />
+									</TextBlock>
+								</StackPanel>
+							</Border>
+							<Border Background="{DynamicResource BackgroundTertiary}" CornerRadius="10" Padding="18,14" Margin="0,0,0,12">
+								<StackPanel>
+									<TextBlock Foreground="{StaticResource TextPrimary}" FontWeight="SemiBold" Margin="0,0,0,2">
+										<Run Text="Nekosia Booru" /><Run Text=" – " Foreground="{StaticResource TextSecondary}" /><Run Text="The Image Gallery" FontWeight="Normal" Foreground="{StaticResource TextSecondary}" />
+									</TextBlock>
+									<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="20">
+										<Run Text="Browse beautiful anime artworks, rate images, and discover new favorites. Fully integrated with the API for seamless image management." />
+									</TextBlock>
+								</StackPanel>
+							</Border>
+							<Border Background="{DynamicResource BackgroundTertiary}" CornerRadius="10" Padding="18,14">
+								<StackPanel>
+									<TextBlock Foreground="{StaticResource TextPrimary}" FontWeight="SemiBold" Margin="0,0,0,2">
+										<Run Text="Anime Images" /><Run Text=" – " Foreground="{StaticResource TextSecondary}" /><Run Text="This Application" FontWeight="Normal" Foreground="{StaticResource TextSecondary}" />
+									</TextBlock>
+									<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="20">
+										<Run Text="The official desktop application for Nekosia API. Browse beautiful anime images, explore categories, manage your viewing history, and enjoy dynamic UI theming based on image colors. Available on Microsoft Store." />
+									</TextBlock>
+								</StackPanel>
+							</Border>
+						</StackPanel>
+						<Border.Effect>
+							<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="8" Opacity="0.25" OffsetX="0" OffsetY="2" />
+						</Border.Effect>
+					</Border>
+					<StackPanel x:Name="panelDeveloper" IsVisible="False">
+						<Border Background="{DynamicResource BackgroundBox}" CornerRadius="12" Padding="24" Margin="0,0,0,20" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+									<PathIcon Classes="icon large" Data="{StaticResource IconCode}" />
+									<TextBlock Classes="section" Text="API Features" Foreground="{StaticResource TextPrimary}" />
+								</StackPanel>
+								<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="22">
+									<Run Text="Key Features:" FontWeight="SemiBold" /><LineBreak /><Run Text="• " /><Run Text="Free with no authentication" FontWeight="Medium" /><Run Text=" – Start using immediately without API keys or registration" /><LineBreak /><Run Text="• " /><Run Text="Generous rate limits" FontWeight="Medium" /><Run Text=" – Fair usage policy with high request limits" /><LineBreak /><Run Text="• " /><Run Text="Session-based duplicate prevention" FontWeight="Medium" /><Run Text=" – Ensures variety in random images" /><LineBreak /><Run Text="• " /><Run Text="Dominant color data" FontWeight="Medium" /><Run Text=" – Perfect for dynamic UI theming (see this app!)" /><LineBreak /><Run Text="• " /><Run Text="100% Safe for Work" FontWeight="Medium" /><Run Text=" – All images appropriate for all audiences" /><LineBreak /><Run Text="• " /><Run Text="Rich metadata" FontWeight="Medium" /><Run Text=" – Anime info, character names, tags, and sources" /><LineBreak /><Run Text="• " /><Run Text="Multiple categories" FontWeight="Medium" /><Run Text=" – Catgirls, foxgirls, uniforms, and more" />
+								</TextBlock>
+							</StackPanel>
+							<Border.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="8" Opacity="0.25" OffsetX="0" OffsetY="2" />
+							</Border.Effect>
+						</Border>
+						<Border Background="{DynamicResource BackgroundBox}" CornerRadius="12" Padding="24" Margin="0,0,0,20" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+									<PathIcon Classes="icon large" Data="{StaticResource IconBulb}" />
+									<TextBlock Classes="section" Text="Integration Examples" Foreground="{StaticResource TextPrimary}" />
+								</StackPanel>
+								<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="22">
+									<Run Text="This application demonstrates:" /><LineBreak /><LineBreak /><Run Text="• " /><Run Text="GET request handling" FontWeight="Medium" /><Run Text=" – Simple HTTP calls to API endpoints" /><LineBreak /><Run Text="• " /><Run Text="JSON response parsing" FontWeight="Medium" /><Run Text=" – Deserializing into typed models" /><LineBreak /><Run Text="• " /><Run Text="Session management" FontWeight="Medium" /><Run Text=" – Using session IDs for duplicate prevention" /><LineBreak /><Run Text="• " /><Run Text="Dynamic theming" FontWeight="Medium" /><Run Text=" – Extracting and applying color palettes" /><LineBreak /><Run Text="• " /><Run Text="Image caching" FontWeight="Medium" /><Run Text=" – Local database for history and favicons" /><LineBreak /><LineBreak /><Run Text="Visit " /><Run Text="nekosia.cat" Foreground="{StaticResource LinkColor}" FontWeight="Medium" /><Run Text=" for full API documentation, wrappers (JS, Python, C#), and code examples." />
+								</TextBlock>
+							</StackPanel>
+							<Border.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="8" Opacity="0.25" OffsetX="0" OffsetY="2" />
+							</Border.Effect>
+						</Border>
+					</StackPanel>
+					<StackPanel x:Name="panelUser" IsVisible="False">
+						<Border Background="{DynamicResource BackgroundBox}" CornerRadius="12" Padding="24" Margin="0,0,0,20" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+									<PathIcon Classes="icon large" Data="{StaticResource IconRocket}" />
+									<TextBlock Classes="section" Text="How to Use This App" Foreground="{StaticResource TextPrimary}" />
+								</StackPanel>
+								<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="22">
+									<Run Text="1. " FontWeight="SemiBold" /><Run Text="Click any category button" FontWeight="Medium" /><Run Text=" (Catgirl, Foxgirl, etc.) to fetch a random image" /><LineBreak /><Run Text="2. " FontWeight="SemiBold" /><Run Text="Watch the magic happen" FontWeight="Medium" /><Run Text=" – Notice how the UI colors change to match each image!" /><LineBreak /><Run Text="3. " FontWeight="SemiBold" /><Run Text="Browse your history" FontWeight="Medium" /><Run Text=" – Click the History button to revisit images" /><LineBreak /><Run Text="4. " FontWeight="SemiBold" /><Run Text="Customize your experience" FontWeight="Medium" /><Run Text=" – Visit Settings for auto-load, notifications, and more" /><LineBreak /><Run Text="5. " FontWeight="SemiBold" /><Run Text="Explore sources" FontWeight="Medium" /><Run Text=" – Click links to view artworks on their original platforms" /><LineBreak /><LineBreak /><Run Text="Pro tip:" FontWeight="SemiBold" Foreground="{StaticResource LinkColor}" /><Run Text=" Visit " /><Run Text="Nekosia Booru" Foreground="{StaticResource LinkColor}" FontWeight="Medium" /><Run Text=" to browse thousands more images in a beautiful gallery interface!" />
+								</TextBlock>
+							</StackPanel>
+							<Border.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="8" Opacity="0.25" OffsetX="0" OffsetY="2" />
+							</Border.Effect>
+						</Border>
+						<Border Background="{DynamicResource BackgroundBox}" CornerRadius="12" Padding="24" Margin="0,0,0,20" BorderBrush="{StaticResource BorderPrimary}" BorderThickness="1">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+									<PathIcon Classes="icon large" Data="{StaticResource IconSparkle}" />
+									<TextBlock Classes="section" Text="What Makes This Special" Foreground="{StaticResource TextPrimary}" />
+								</StackPanel>
+								<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="22">
+									<Run Text="• " /><Run Text="Beautiful anime artwork" FontWeight="Medium" /><Run Text=" – Handpicked, high-quality images" /><LineBreak /><Run Text="• " /><Run Text="Dynamic color themes" FontWeight="Medium" /><Run Text=" – UI adapts to each image's palette" /><LineBreak /><Run Text="• " /><Run Text="100% safe content" FontWeight="Medium" /><Run Text=" – All images are appropriate for everyone" /><LineBreak /><Run Text="• " /><Run Text="No duplicates" FontWeight="Medium" /><Run Text=" – Smart session system ensures variety" /><LineBreak /><Run Text="• " /><Run Text="Rich categories" FontWeight="Medium" /><Run Text=" – Catgirls, foxgirls, uniforms, hair colors, and more" /><LineBreak /><Run Text="• " /><Run Text="Browse history" FontWeight="Medium" /><Run Text=" – Never lose track of your favorite images" /><LineBreak /><Run Text="• " /><Run Text="Relaxation notifications" FontWeight="Medium" /><Run Text=" – Optional gentle reminders to take breaks" />
+								</TextBlock>
+							</StackPanel>
+							<Border.Effect>
+								<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="8" Opacity="0.25" OffsetX="0" OffsetY="2" />
+							</Border.Effect>
+						</Border>
+					</StackPanel>
+				</StackPanel>
+			</ScrollViewer>
+		</Border>
+		<Border Grid.Row="2" Background="{DynamicResource BackgroundSecondary}" Padding="32,20">
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+				<Button Content="Visit Nekosia.cat" MinWidth="170" Height="42" FontWeight="SemiBold" Margin="0,0,12,0" Click="Website_Click" ToolTip.Tip="Open Nekosia website in fullscreen browser">
+					<Button.Effect>
+						<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="6" OffsetX="0" OffsetY="2" Opacity="0.3" />
+					</Button.Effect>
+				</Button>
+				<Button Content="Visit Nekosia Booru" MinWidth="190" Height="42" FontWeight="SemiBold" Margin="0,0,12,0" Click="Booru_Click" ToolTip.Tip="Browse beautiful anime artworks in the Booru gallery">
+					<Button.Effect>
+						<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="6" OffsetX="0" OffsetY="2" Opacity="0.3" />
+					</Button.Effect>
+				</Button>
+				<Button Content="Get Started!" MinWidth="150" Height="42" FontWeight="SemiBold" Click="Start_Click" Classes="accent" ToolTip.Tip="Close this welcome screen and start using the application">
+					<Button.Effect>
+						<DropShadowEffect Color="{StaticResource ShadowSoft}" BlurRadius="6" OffsetX="0" OffsetY="2" Opacity="0.3" />
+					</Button.Effect>
+				</Button>
+			</StackPanel>
+			<Border.Effect>
+				<DropShadowEffect Color="{StaticResource ShadowMedium}" BlurRadius="8" Opacity="0.3" OffsetX="0" OffsetY="2" />
+			</Border.Effect>
+		</Border>
+	</Grid>
+</Window>

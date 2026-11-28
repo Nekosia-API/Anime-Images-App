@@ -1,0 +1,78 @@
+<Window x:Class="AnimeImages.Views.HistoryWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Browsing History" Height="800" Width="1152" MinHeight="500" MinWidth="800" WindowStartupLocation="CenterOwner" Background="{DynamicResource BackgroundPrimary}" xmlns:vm="using:AnimeImages.ViewModels" x:DataType="vm:HistoryViewModel">
+	<Grid Margin="20">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+		<Border Grid.Row="0" Classes="HeaderSectionBorder">
+			<Grid>
+				<StackPanel VerticalAlignment="Center">
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<PathIcon Classes="icon large" Data="{StaticResource IconHistory}" />
+						<TextBlock Classes="title" Text="Browsing History" Foreground="{StaticResource TextPrimary}" />
+					</StackPanel>
+					<TextBlock Classes="caption" Text="Click any entry to open it in browser" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0" />
+				</StackPanel>
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+					<Border Margin="0,0,8,0" Classes="InnerBorder">
+						<TextBlock Classes="caption" x:Name="txtHistoryCount" Text="{Binding Count}" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+					</Border>
+					<Button Margin="0,0,6,0" Click="Refresh_Click" Classes="compact" ToolTip.Tip="Refresh history">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<PathIcon Classes="icon" Data="{StaticResource IconRefresh}" />
+							<TextBlock Text="Reload" />
+						</StackPanel>
+					</Button>
+					<Button Click="Clear_Click" Classes="compact" ToolTip.Tip="Delete all browsing history">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<PathIcon Classes="icon" Data="{StaticResource IconTrash}" />
+							<TextBlock Text="Clear All" />
+						</StackPanel>
+					</Button>
+				</StackPanel>
+			</Grid>
+		</Border>
+		<Border Grid.Row="1" Classes="field search" Height="40" Margin="0,0,0,12">
+			<Grid ColumnDefinitions="Auto,*" Margin="12,0,6,0">
+				<PathIcon Classes="icon" Data="{StaticResource IconSearch}" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
+				<TextBox x:Name="txtSearch" AutomationProperties.Name="Search history" Grid.Column="1" Classes="bare" Text="{Binding Search}" PlaceholderText="Search by title or URL..." VerticalAlignment="Center" />
+			</Grid>
+		</Border>
+		<Border Grid.Row="2" Classes="CompactSectionBorder">
+			<ListBox x:Name="HistoryList" Classes="history" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Items}" KeyDown="List_KeyDown">
+				<ListBox.ItemsPanel>
+					<ItemsPanelTemplate>
+						<VirtualizingStackPanel />
+					</ItemsPanelTemplate>
+				</ListBox.ItemsPanel>
+				<ListBox.ItemTemplate>
+					<DataTemplate x:DataType="vm:HistoryItem">
+						<Border CornerRadius="8" Padding="14,10" Margin="0,0,0,6" BorderThickness="1" Cursor="Hand" Tapped="Entry_Tapped" Classes="historyEntry">
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+									<ColumnDefinition Width="Auto" />
+								</Grid.ColumnDefinitions>
+								<Border Grid.Column="0" Background="{DynamicResource BackgroundTertiary}" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
+									<Panel>
+										<PathIcon Classes="icon large" Data="{StaticResource IconWeb}" Foreground="{StaticResource TextMuted}" IsVisible="{Binding Favicon, Converter={x:Static ObjectConverters.IsNull}}" />
+										<Image Source="{Binding Favicon}" Width="24" Height="24" VerticalAlignment="Center" HorizontalAlignment="Center" />
+									</Panel>
+								</Border>
+								<StackPanel Grid.Column="1" VerticalAlignment="Center">
+									<TextBlock Text="{Binding Title}" Foreground="{StaticResource TextPrimary}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Margin="0,0,0,3" />
+									<TextBlock Classes="caption" Text="{Binding Url}" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
+								</StackPanel>
+								<Border Grid.Column="2" Background="{DynamicResource BackgroundTertiary}" CornerRadius="4" Padding="8,4" VerticalAlignment="Center" Margin="12,0,0,0">
+									<TextBlock Classes="caption" Text="{Binding VisitDate}" Foreground="{StaticResource TextSecondary}" />
+								</Border>
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</Border>
+	</Grid>
+</Window>
