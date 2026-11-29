@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project Overview
 
 **Nekosia API App** (internally "Anime Images") is a .NET 11 Avalonia desktop application for Windows, macOS and Linux that browses anime images from the Nekosia API (api.nekosia.cat). It includes browsing history with favicon caching, session management, an embedded native browser and relaxation toast notifications.
@@ -41,8 +39,8 @@ NekosApp/
 ├── App.axaml(.cs)           # Startup sequence, global exception handlers, shutdown cleanup
 ├── Core/Program.cs          # App metadata, paths, shared HttpClient, logger
 ├── Data/Repositories/       # BrowserHistoryRepository, ImageIdsRepository
-├── Helpers/                 # Config, logging, session, images, notification timer
-├── Models/                  # API models, ImageCategory (category groups and rows)
+├── Helpers/                 # Config, logging, session, images, notification timer, single instance, autostart, environment info
+├── Models/                  # API models, ImageCategory (category groups and rows), EnvironmentDetail
 ├── Services/                # NekosiaService, FaviconService, ToastBuilder
 ├── ViewModels/              # Main, history and settings view models, AsyncCommand
 ├── Views/                   # Windows and dialogs
@@ -58,21 +56,21 @@ Controls use their native Fluent 2 templates; do not replace them without a reas
 
 Text inputs that sit inside their own bar (address bar, history search) use `Border.field` around a `TextBox.bare`; add the `search` class to highlight the border on focus.
 
-Define colors in `Colors.axaml`, not in views. Anything clickable is a `Button` or `HyperlinkButton` (never pointer events on a `Border` or `TextBlock`), and icon-only buttons set `AutomationProperties.Name`.
+Define colors in `Colors.axaml`, not in views. Anything clickable is a `Button` or `HyperlinkButton` (never pointer events on a `Border` or `TextBlock`), and icon-only buttons set `AutomationProperties.Name`. A clickable `ListBox` row is a `Button` with `Focusable="False"`, so the list keeps keyboard navigation and opens the selection on Enter.
 
 Fluent 2 scrollbars overlay the content. Give a content `ScrollViewer` the `page` class (16 px right gutter) and shrink the surrounding right padding to match, or use `gutter` to place the scrollbar in an outer 12 px margin.
 
 ## Typography and Icons
 
-Do not set `FontSize` in views. Body text and controls inherit 14 px from the window; text blocks use the `caption` (13), `section` (16), `title` (22) or `display` (32) class from `Styles.axaml`. Do not use emoji in the app UI; the link cards in `home.html` are the exception and use system emoji. Icons are hand-written 24x24 line geometries in `Icons.axaml`, shown with `<PathIcon Classes="icon" />` (`small`, `large`, `hero` change the size, `filled` fills the shape).
+Do not set `FontSize` in views. Body text and controls inherit 14 px from the window; text blocks use the `caption` (13), `section` (16), `title` (22) or `display` (32) class from `Styles.axaml`. Do not use emoji in the app UI; the link cards in `home.html` are the exception and use system emoji. Icons are hand-written 24x24 line geometries in `Icons.axaml`, shown with `<PathIcon Classes="icon" />` (`small`, `large`, `avatar`, `hero` change the size, `filled` fills the shape).
 
 ## Startup and Shutdown
 
 `Desktop.Main` allows a single instance (`SingleInstance`); a second launch activates the running window and exits. Exceptions in unobserved tasks are only logged.
 
-`App.StartAsync` shows the splash screen, initializes the session ID, both databases and the configuration, creates `MainWindow` with zero opacity, waits for WebView2, then loads the first image and shows the welcome or update dialogs.
+`App.StartAsync` shows the splash screen, initializes the session ID, both databases and the configuration, creates `MainWindow` with zero opacity, waits for the browser, then loads the first image (`AutoLoadImage`), shows the welcome or update dialogs and starts the notification timer. With `--smoke-test` it only loads a local page and exits.
 
-`MainWindow.OnClosing` cancels pending requests and clears WebView2 data according to `ClearDataOnExit`/`ClearCacheOnExit`. On OS shutdown it does not cancel closing; it sets `PendingBrowserDataClear` and cleans up on the next start. `App.Shutdown` clears local history and caches and closes the repositories.
+`MainWindow.OnClosing` cancels pending requests and clears browser data according to `ClearDataOnExit`/`ClearCacheOnExit`. On OS shutdown it does not cancel closing; it sets `PendingBrowserDataClear` and cleans up on the next start. `App.Shutdown` clears local history and caches according to the same settings and closes the repositories.
 
 ## Browsers
 
@@ -90,6 +88,7 @@ Do not set `FontSize` in views. Body text and controls inherit 14 px from the wi
 - All data lives in `%APPDATA%/Nekosia API` (`SpecialFolder.ApplicationData` on other systems); the session ID is in `HKCU\SOFTWARE\NekosiaAPI` on Windows and in the `session-id` file elsewhere.
 - Repositories use one persistent connection each, guarded by a static `Lock`. Call them off the UI thread when practical. Keep the existing schema compatible.
 - `browser_history.db`: `urls`, `visits`, `favicons`, `icon_mapping`, with foreign keys enabled. Favicons are keyed by `{scheme}://{authority}/favicon.ico`.
+- `ids.db`: `ImageIds`, the image collection (also resolves history entries whose preview file is gone).
 - `config.ini` is `key=value`, written atomically, cached with a 5-second filesystem re-check.
 - Keys: `SessionType` (0 none, 1 ID, 2 IP), `CompressedImages`, `GradientBackground`, `AutoLoadImage`, `StartWithWindows`, `DefaultCategory`, `ClearDataOnExit`, `ClearCacheOnExit`, `EnableDevTools`, `RelaxNotifications`, `NotificationMinMinutes`, `NotificationMaxMinutes`, `NotificationCategory` (`_startup` follows `DefaultCategory`), `FirstRunCompleted`, `LastVersion`, `PendingBrowserDataClear`.
 
@@ -106,7 +105,3 @@ The collection page receives its images as JSON in a non-executed `<script id="d
 - WebView2 objects belong to the UI thread; pass plain values to background work.
 - Logs: `%APPDATA%/Nekosia API/logs/{version}.log`, archived above 5 MB (3 archives kept). Release logs `Info` and above.
 - Only startup and fatal errors close the app; UI thread exceptions show a recoverable error dialog.
-
-## Working with Files on Windows
-
-Use backslashes (`\`) in file paths passed to the Edit and Write tools.

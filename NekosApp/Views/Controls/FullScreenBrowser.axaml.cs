@@ -161,7 +161,7 @@ public partial class FullScreenBrowser : UserControl
 
 			if (url == "about:blank") return;
 			string title = await Web.GetTitleAsync();
-			if (TopLevel.GetTopLevel(this) is Window window) window.Title = $"Nekosia API v{Program.AppVersion} - {title}";
+			if (TopLevel.GetTopLevel(this) is Window window) window.Title = $"Nekosia App v{Program.AppVersion} - {title}";
 			long id = await Task.Run(() => BrowserHistoryRepository.AddVisit(url, title));
 			await LoadFaviconAsync(url, id);
 		}
@@ -232,6 +232,13 @@ public partial class FullScreenBrowser : UserControl
 	private void Home_Click(object? sender, RoutedEventArgs e)
 	{
 		Navigate(new Uri(Program.WelcomePage).AbsoluteUri);
+	}
+
+	private void SiteHome_Click(object? sender, RoutedEventArgs e)
+	{
+		if (Uri.TryCreate(Web.Source, UriKind.Absolute, out Uri? uri) && uri.Scheme is "https" or "http")
+			Navigate(uri.GetLeftPart(UriPartial.Authority));
+		else Home_Click(sender, e);
 	}
 
 	private void Close_Click(object? sender, RoutedEventArgs e)

@@ -38,7 +38,7 @@ public partial class HistoryWindow : Window
 		App.Main?.Activate();
 	}
 
-	private void Entry_Tapped(object? sender, TappedEventArgs e)
+	private void Entry_Click(object? sender, RoutedEventArgs e)
 	{
 		if (sender is Control { DataContext: HistoryItem item }) Open(item.Url);
 	}

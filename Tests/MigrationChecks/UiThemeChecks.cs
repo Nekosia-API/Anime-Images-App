@@ -117,6 +117,19 @@ internal static class UiThemeChecks
 		var parts = item.GetVisualDescendants().ToArray();
 		check(item.Padding == default && parts.OfType<ContentPresenter>().First().Background == null &&
 			!parts.OfType<Avalonia.Controls.Shapes.Rectangle>().Any(), "History rows have no list highlight behind the card");
+
+		var card = new Button { Content = "https://nekosia.cat" };
+		card.Classes.Add("historyEntry");
+		window.Content = card;
+		window.ApplyStyling();
+		Realize(card);
+		var presenter = Presenter(card);
+		var idle = Describe(presenter.Background);
+		((IPseudoClasses)card.Classes).Set(":pointerover", true);
+		var hover = Describe(presenter.Background);
+		((IPseudoClasses)card.Classes).Set(":pressed", true);
+		check(idle != hover && hover == Describe(presenter.Background) && card.RenderTransform?.Value.M11 is null or 1,
+			"History cards highlight on hover without shrinking");
 	}
 
 	private static void CheckAddressBar(Action<bool, string> check)

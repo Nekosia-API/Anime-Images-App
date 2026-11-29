@@ -31,7 +31,7 @@ public partial class MainWindow : Window
 	{
 		InitializeComponent();
 		DataContext = _model;
-		Title = $"Nekosia API v{Program.AppVersion}";
+		Title = $"Nekosia App v{Program.AppVersion}";
 		_model.DisplayPageAsync = DisplayPageAsync;
 		_model.OperationFailed += async ex => await Dialogs.MessageAsync(this, "Error", ex.Message);
 		_model.PropertyChanged += (_, e) =>
@@ -219,7 +219,7 @@ public partial class MainWindow : Window
 	{
 		ExternalBrowser.IsVisible = false;
 		Workspace.IsVisible = true;
-		Title = $"Nekosia API v{Program.AppVersion}";
+		Title = $"Nekosia App v{Program.AppVersion}";
 	}
 
 	private void Back_Click(object? sender, RoutedEventArgs e)

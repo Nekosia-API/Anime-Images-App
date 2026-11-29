@@ -88,7 +88,17 @@
 		<Setter Property="Margin" Value="0,0,8,8" />
 		<Setter Property="MinWidth" Value="140" />
 	</Style>
-	<Style Selector="Border.historyEntry">
+	<Style Selector="Button.historyEntry">
+		<Setter Property="Padding" Value="14,10" />
+		<Setter Property="Margin" Value="0,0,0,6" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="8" />
+		<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+	</Style>
+	<Style Selector="Button.historyEntry:pressed">
+		<Setter Property="RenderTransform" Value="none" />
+	</Style>
+	<Style Selector="Button.historyEntry /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="Background" Value="{DynamicResource BackgroundBox}" />
 		<Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
 		<Setter Property="Transitions">
@@ -98,7 +108,7 @@
 			</Transitions>
 		</Setter>
 	</Style>
-	<Style Selector="Border.historyEntry:pointerover">
+	<Style Selector="Button.historyEntry:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.historyEntry:pressed /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="Background" Value="{DynamicResource PopupBackground}" />
 		<Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
 	</Style>
@@ -115,7 +125,7 @@
 			</ControlTemplate>
 		</Setter>
 	</Style>
-	<Style Selector="ListBox.history ListBoxItem:focus-visible Border.historyEntry">
+	<Style Selector="ListBox.history ListBoxItem:focus-visible Button.historyEntry /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="BorderBrush" Value="{DynamicResource LinkActive}" />
 	</Style>
 	<Style Selector="Button.roleCard">

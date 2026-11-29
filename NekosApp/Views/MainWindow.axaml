@@ -1,4 +1,4 @@
-<Window x:Class="AnimeImages.Views.MainWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:AnimeImages.Views.Controls" Title="Nekosia API" Height="981" Width="2041" WindowState="Maximized" Background="{DynamicResource BackgroundPrimary}" xmlns:vm="using:AnimeImages.ViewModels" x:DataType="vm:MainViewModel">
+<Window x:Class="AnimeImages.Views.MainWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:AnimeImages.Views.Controls" Title="Nekosia App" Height="981" Width="2041" WindowState="Maximized" Background="{DynamicResource BackgroundPrimary}" xmlns:vm="using:AnimeImages.ViewModels" x:DataType="vm:MainViewModel">
 	<Grid>
 		<Grid x:Name="Workspace">
 			<Grid.ColumnDefinitions>

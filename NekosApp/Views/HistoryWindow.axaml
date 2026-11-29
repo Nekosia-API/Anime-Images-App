@@ -48,7 +48,7 @@
 				</ListBox.ItemsPanel>
 				<ListBox.ItemTemplate>
 					<DataTemplate x:DataType="vm:HistoryItem">
-						<Border CornerRadius="8" Padding="14,10" Margin="0,0,0,6" BorderThickness="1" Cursor="Hand" Tapped="Entry_Tapped" Classes="historyEntry">
+						<Button Classes="historyEntry" Focusable="False" Click="Entry_Click" AutomationProperties.Name="{Binding Title}">
 							<Grid>
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto" />
@@ -69,7 +69,7 @@
 									<TextBlock Classes="caption" Text="{Binding VisitDate}" Foreground="{StaticResource TextSecondary}" />
 								</Border>
 							</Grid>
-						</Border>
+						</Button>
 					</DataTemplate>
 				</ListBox.ItemTemplate>
 			</ListBox>
