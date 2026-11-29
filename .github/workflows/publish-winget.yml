@@ -37,6 +37,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Update winget
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.WinGet.Client -Repository PSGallery -Force
+          Repair-WinGetPackageManager -Latest -Force
+
       - name: Write the manifests
         shell: pwsh
         env:
@@ -45,8 +51,8 @@ jobs:
           $manifests = Join-Path $env:RUNNER_TEMP 'manifests'
           ./Packaging/Winget/New-Manifests.ps1 -Tag $env:TAG -OutputDirectory $manifests
           Get-ChildItem $manifests | ForEach-Object { "=== $($_.Name)"; Get-Content $_.FullName -Encoding utf8 }
-          winget --version 2>$null
-          if ($?) { winget validate --manifest $manifests }
+          winget --version
+          winget validate --manifest $manifests
 
       - name: Submit the pull request
         shell: pwsh
