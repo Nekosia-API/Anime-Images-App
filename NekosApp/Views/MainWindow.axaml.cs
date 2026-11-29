@@ -108,7 +108,7 @@ public partial class MainWindow : Window
 
 	public Task LoadInitialImageAsync(string? category = null)
 	{
-		return _model.LoadAsync(category ?? "catgirl");
+		return _model.LoadAsync(category ?? ConfigHelper.GetSetting("DefaultCategory"));
 	}
 
 	private async Task DisplayPageAsync(string url, CancellationToken cancellationToken)
@@ -265,7 +265,7 @@ public partial class MainWindow : Window
 		try
 		{
 			string? url = await NekosiaService.CreateCollectionPageAsync();
-			if (url == null) await Dialogs.MessageAsync(this, "Information", "No images found in the database.");
+			if (url == null) await Dialogs.MessageAsync(this, "Your collection is empty", "Choose a category and load an image to start your collection.");
 			else NavigateToUrl(url);
 		}
 		catch (Exception ex)
@@ -289,7 +289,7 @@ public partial class MainWindow : Window
 		try
 		{
 			if (NotificationHelper.LastImage is { } image) await _model.DisplayAsync(image);
-			else await LoadInitialImageAsync(ConfigHelper.GetSetting("DefaultCategory", "catgirl"));
+			else await LoadInitialImageAsync();
 		}
 		catch (Exception ex)
 		{

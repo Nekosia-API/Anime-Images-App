@@ -62,7 +62,7 @@
 												<ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
 													<StackPanel Margin="16,14">
 														<TextBlock x:Name="txtSecurityNoticeTitle" Text="Connection is secure" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10" />
-														<TextBlock Classes="caption" x:Name="txtSecurityNoticeDescription" Text="Your information (for example, passwords or credit card numbers) is private when it is sent to this site." Foreground="{StaticResource TextDim}" TextWrapping="Wrap" />
+														<TextBlock Classes="caption" x:Name="txtSecurityNoticeDescription" Text="HTTPS encrypts data sent between your browser and this site." Foreground="{StaticResource TextDim}" TextWrapping="Wrap" />
 														<HyperlinkButton x:Name="linkLearnMore" Padding="0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="LearnMore_Click">
 															<TextBlock Classes="caption" Text="Learn more" TextDecorations="Underline" />
 														</HyperlinkButton>
@@ -156,13 +156,13 @@
 					<Button x:Name="btnHome" AutomationProperties.Name="Home" Width="32" Height="32" Margin="0,0,6,0" Click="Home_Click" ToolTip.Tip="Home">
 						<PathIcon Classes="icon large" Data="{StaticResource IconHome}" />
 					</Button>
-					<Button x:Name="faviconButton" Width="32" Height="32" Margin="0,0,2,0" ToolTip.Tip="Site favicon" Click="Home_Click" AutomationProperties.Name="Site favicon, open home page">
+					<Button x:Name="faviconButton" Width="32" Height="32" Margin="0,0,2,0" ToolTip.Tip="Site favicon" Click="Home_Click" AutomationProperties.Name="Open home page">
 						<Grid>
 							<PathIcon Classes="icon large" x:Name="faviconPlaceholder" Data="{StaticResource IconWeb}" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" HorizontalAlignment="Center" />
 							<Image x:Name="imgFavicon" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="False" />
 						</Grid>
 					</Button>
-					<Button x:Name="btnClose" AutomationProperties.Name="Close browser" Width="32" Height="32" Click="Close_Click" ToolTip.Tip="Close fullscreen (Esc)">
+					<Button x:Name="btnClose" AutomationProperties.Name="Close browser" Width="32" Height="32" Click="Close_Click" ToolTip.Tip="Close browser (Esc)">
 						<PathIcon Classes="icon" Data="{StaticResource IconClose}" />
 					</Button>
 				</StackPanel>

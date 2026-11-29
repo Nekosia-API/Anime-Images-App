@@ -3,7 +3,7 @@
 <head>
 	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; style-src 'unsafe-inline'; script-src 'sha256-{{SCRIPT_HASH}}'">
 	<meta charset="utf-8">
-	<title>Your Anime Images Collection</title>
+	<title>Your Anime Image Collection</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="preconnect" href="https://cdn.nekosia.cat">
 
@@ -701,7 +701,7 @@
 				: `${filtered.length} of ${items.length} images`;
 			byId('empty').hidden = filtered.length > 0;
 			byId('emptyTitle').textContent = items.length ? 'No images found' : 'Your collection is empty';
-			byId('emptyHint').textContent = items.length ? 'Try a different search or reset the filters.' : 'Browse some images to build your collection.';
+			byId('emptyHint').textContent = items.length ? 'Try a different search or reset the filters.' : 'Choose a category and load an image to start your collection.';
 
 			for (const pager of pagers) {
 				pager.hidden = pageCount() < 2;

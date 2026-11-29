@@ -13,7 +13,7 @@ LicenseUrl: https://github.com/Nekosia-API/nekosia-app/blob/main/LICENSE
 Copyright: Copyright © 2024-2026 Nekosia
 ShortDescription: Browse anime images from the Nekosia API.
 Description: |-
-  A desktop app for browsing anime images from the Nekosia API, with categories, a local collection, browsing history and relaxation reminders.
+  Browse anime images by category, revisit illustrations in your local collection, and get optional reminders to take a break. The app uses the Nekosia API and includes a browsing history.
 Moniker: nekosia
 Tags:
 - anime

@@ -46,7 +46,7 @@ public partial class SettingsWindow : Window
 			foreach (BrowserHost browser in _browsers)
 				complete &= await browser.ClearDataAsync(data);
 			await Task.Run(after);
-			if (complete) NotificationWindow.Show(title, "The selected local data has been removed.", NotificationWindow.NotificationType.Success);
+			if (complete) NotificationWindow.Show(title, "The selected data was cleared.", NotificationWindow.NotificationType.Success);
 			else NotificationWindow.Show("Partially cleared", "App data was removed. The browser engine cache can only be cleared on Windows.", NotificationWindow.NotificationType.Warning);
 		}
 		catch (Exception ex)
@@ -63,7 +63,7 @@ public partial class SettingsWindow : Window
 
 	private async void ClearFavicons_Click(object? sender, RoutedEventArgs e)
 	{
-		if (!await Dialogs.ConfirmAsync(this, "Clear favicons and cookies?", "You may be signed out of websites opened inside Nekosia.")) return;
+		if (!await Dialogs.ConfirmAsync(this, "Clear favicons and cookies?", "Clearing cookies may sign you out of sites you opened in Nekosia.")) return;
 		await ClearAsync(BrowserData.Cookies, FaviconService.ClearCache, "Favicons and cookies cleared");
 	}
 
@@ -136,7 +136,7 @@ public partial class SettingsWindow : Window
 		decimal actual = isMinimum ? _model.MinimumMinutes : _model.MaximumMinutes;
 		bool corrected = !parsed || actual != number;
 		NotificationWindow.Show(corrected ? "Corrected" : "Saved", corrected
-				? $"Value adjusted to valid range: {_model.MinimumMinutes:0}-{_model.MaximumMinutes:0} min"
+				? $"Interval adjusted to {_model.MinimumMinutes:0}-{_model.MaximumMinutes:0} min"
 				: $"Notification interval: {_model.MinimumMinutes:0}-{_model.MaximumMinutes:0} min",
 			corrected ? NotificationWindow.NotificationType.Warning : NotificationWindow.NotificationType.Success);
 	}

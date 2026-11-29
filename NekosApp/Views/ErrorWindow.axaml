@@ -14,8 +14,8 @@
 					</Grid.ColumnDefinitions>
 					<PathIcon Grid.Column="0" Classes="icon hero" Data="{StaticResource IconAlert}" Foreground="White" Margin="0,0,20,0" />
 					<StackPanel Grid.Column="1" VerticalAlignment="Center">
-						<TextBlock x:Name="Headline" Classes="title" Text="Critical Error Occurred" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,2" />
-						<TextBlock x:Name="Summary" Text="The application encountered a problem and needs to close" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
+						<TextBlock x:Name="Headline" Classes="title" Text="Critical Error" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,2" />
+						<TextBlock x:Name="Summary" Text="The app encountered an error and needs to close." Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
 					</StackPanel>
 				</Grid>
 			</Border>
@@ -28,7 +28,7 @@
 					<Border Background="{StaticResource AccentPrimary}" BorderBrush="{StaticResource AccentHover}" BorderThickness="1" CornerRadius="6" Padding="13" Margin="0,0,0,16">
 						<StackPanel>
 							<TextBlock Classes="section" Text="What can I do?" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-							<TextBlock Text="Try restarting the application, check your internet connection, or clear your browser cache in Settings. If the error persists, paste the details copied with the &quot;Copy Details&quot; button into a message to our support:" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
+							<TextBlock Text="Try restarting the app, checking your internet connection, or clearing the browser cache in Settings. If the error persists, select Copy Details and email the error report to support." Foreground="{StaticResource TextLight}" TextWrapping="Wrap" />
 							<HyperlinkButton Classes="inline" Content="support@nekosia.cat" NavigateUri="mailto:support@nekosia.cat" Margin="0,6,0,0" Foreground="{StaticResource LinkColor}" FontWeight="SemiBold" />
 						</StackPanel>
 					</Border>

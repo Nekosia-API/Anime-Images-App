@@ -7,7 +7,7 @@
 		</Grid.RowDefinitions>
 		<Border Grid.Row="0" Background="{StaticResource HeroGradient}" Padding="24">
 			<StackPanel>
-				<TextBlock Classes="display" x:Name="Header" Text="Yay~~ successfully updated!&#xA;{0}" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+				<TextBlock Classes="display" x:Name="Header" Text="Update complete!&#xA;{0}" Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
 				<Border Width="128" Height="128" Margin="0,16,0,0" HorizontalAlignment="Center" CornerRadius="16" ClipToBounds="True">
 					<Image x:Name="imgLogo" Source="/Resources/Images/catgirl.ico" Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" />
 				</Border>
@@ -16,7 +16,7 @@
 		<Border Grid.Row="1" Padding="24,24,8,24">
 			<ScrollViewer Classes="page" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 				<TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="24">
-					<Run x:Name="ReleaseNotes" Text="The application has been successfully updated to the latest version! To learn about the new features, improvements, or fixes included in this release, please visit the app's page on the Microsoft Store." /><LineBreak /><LineBreak /><Run Text="Please note that Nekosia API is a tool primarily intended for developers – it allows them to integrate graphical resources and API functions into their own projects, applications, or Discord bots. Users without programming experience may require additional technical knowledge to fully utilize its capabilities." /><LineBreak /><LineBreak /><Run Text="The Anime Images application serves only as an example of integration with the Nekosia API, demonstrating how the interface works in practice. However, it does not represent the full range of features and capabilities offered by the API." />
+					<Run x:Name="ReleaseNotes" Text="Visit the app's Microsoft Store page to see what changed in this release." /><LineBreak /><LineBreak /><Run Text="Developers can use the Nekosia API to add anime images to websites, apps, and Discord bots." /><LineBreak /><LineBreak /><Run Text="Anime Images demonstrates some of the API's features, including image categories, sessions, and color palettes." />
 				</TextBlock>
 			</ScrollViewer>
 		</Border>

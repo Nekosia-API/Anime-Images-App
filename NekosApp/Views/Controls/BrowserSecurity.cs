@@ -21,7 +21,7 @@ public partial class FullScreenBrowser
 		securityPopupIcon.Foreground = brush;
 		txtSecurityTitle.Text = title;
 		txtSecurityNoticeTitle.Text = title;
-		txtSecurityUrl.Text = local ? $"Local file - {Path.GetFileName(uri.LocalPath)}" : $"Certificate is {(secure ? "valid" : "not valid")} - {uri.Host}";
+		txtSecurityUrl.Text = local ? $"Local file - {Path.GetFileName(uri.LocalPath)}" : $"{uri.Scheme.ToUpperInvariant()} - {uri.Host}";
 		tooltipSecurityTitle.Content = txtSecurityUrl.Text;
 		txtProtocol.Text = uri.Scheme.ToUpperInvariant();
 		txtHost.Text = local ? "localhost" : uri.Host;
@@ -33,10 +33,10 @@ public partial class FullScreenBrowser
 		tabCertificate.Header = local ? "File Info" : "Certificate";
 		tabCertificate.IsVisible = local || secure;
 		txtSecurityNoticeDescription.Text = local
-			? "This is a local file from your computer. The content is loaded directly from your hard drive."
+			? "The browser opened this file from your device."
 			: secure
-				? "Your information (for example, passwords or credit card numbers) is private when it is sent to this site."
-				: "Your information is not private when it is sent to this site.";
+				? "HTTPS encrypts data sent between your browser and this site."
+				: "This site uses an unencrypted connection. Avoid sending sensitive information.";
 		linkLearnMore.IsVisible = !local;
 		linkLearnMore.Foreground = brush;
 		if (!local) return;

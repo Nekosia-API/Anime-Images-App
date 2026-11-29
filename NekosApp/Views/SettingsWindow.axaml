@@ -6,12 +6,12 @@
 					<StackPanel>
 						<TextBlock Classes="section" Text="Startup &amp; Behavior" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
 						<CheckBox x:Name="chkStartWithWindows" Content="Start at login" IsChecked="{Binding Options[StartWithWindows].Value}" />
-						<TextBlock Classes="caption" Text="Automatically launch the application when you sign in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
-						<CheckBox x:Name="chkAutoLoadImage" Content="Automatically load image on startup" IsChecked="{Binding Options[AutoLoadImage].Value}" />
-						<TextBlock Classes="caption" Text="When enabled, the app will automatically fetch and display a random image on startup." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Open the app when you sign in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkAutoLoadImage" Content="Load an image on startup" IsChecked="{Binding Options[AutoLoadImage].Value}" />
+						<TextBlock Classes="caption" Text="Show a random image from the default category when the app opens." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<TextBlock Text="Default category on startup:" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
 						<ComboBox x:Name="cmbDefaultCategory" AutomationProperties.Name="Default category on startup" Margin="0,0,0,6" ItemsSource="{Binding Categories}" SelectedItem="{Binding DefaultCategory}" IsEnabled="{Binding CanChangeDefaultCategory}" />
-						<TextBlock Classes="caption" Text="Choose which category to load on startup. Leave as 'Random' for variety." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Choose a startup category or select Random (default) to browse across categories." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<CheckBox x:Name="chkClearDataOnExit" Content="Clear browsing data on exit" IsChecked="{Binding Options[ClearDataOnExit].Value}" />
 						<TextBlock Classes="caption" Text="Automatically clear browsing history and favicons when closing the application." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
 					</StackPanel>
@@ -19,24 +19,24 @@
 				<Border Classes="SectionBorder">
 					<StackPanel>
 						<TextBlock Classes="section" Text="Session Type" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
-						<TextBlock Text="Choose how your session is tracked by the API:" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Text="Choose how the API tracks your session." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<ComboBox x:Name="cmbSessionType" AutomationProperties.Name="Session type" Margin="0,0,0,8" SelectedIndex="{Binding SessionIndex}">
 							<ComboBoxItem Content="No session (random images)" />
 							<ComboBoxItem Content="Session by ID (recommended)" />
 							<ComboBoxItem Content="Session by IP address" />
 						</ComboBox>
-						<TextBlock Classes="caption" Text="Session by ID prevents image duplication during random generation, regardless of the device used. Session by IP applies to all devices on your network." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="The API uses a session ID or IP address to reduce repeats within each category. Devices using the same IP address share an IP-based session." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
 					</StackPanel>
 				</Border>
 				<Border Classes="SectionBorder">
 					<StackPanel>
 						<TextBlock Classes="section" Text="Images" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
 						<CheckBox x:Name="chkCompressedImages" Content="Use compressed images" IsChecked="{Binding Options[CompressedImages].Value}" />
-						<TextBlock Classes="caption" Text="Compressed images load faster, though with a slight loss of quality. You won't notice the difference without zooming in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
-						<CheckBox x:Name="chkGradientBackground" Content="Render gradient background from image palette" IsChecked="{Binding Options[GradientBackground].Value}" />
-						<TextBlock Classes="caption" Text="Display a dynamic gradient behind images using the color palette extracted from each image by the API." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Compressed images load faster. You may notice a slight drop in quality when you zoom in." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkGradientBackground" Content="Match the background to the image" IsChecked="{Binding Options[GradientBackground].Value}" />
+						<TextBlock Classes="caption" Text="Use the image's color palette to create a gradient behind it." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<CheckBox x:Name="chkRelaxNotifications" Content="Enable relaxation notifications" IsChecked="{Binding Options[RelaxNotifications].Value}" />
-						<TextBlock Classes="caption" Text="Receive gentle notifications at random intervals inviting you to view a new image. Click the notification to load a fresh image." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Get reminders at random intervals to take a break and view an image. On Windows, click a reminder to view an image in the app." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<TextBlock Text="Notification interval (minutes):" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
 						<Grid Margin="0,0,0,6">
 							<Grid.ColumnDefinitions>
@@ -51,24 +51,24 @@
 							<TextBlock Grid.Column="3" Text="Max:" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,8,0" />
 							<TextBox x:Name="txtNotificationMax" AutomationProperties.Name="Maximum notification interval in minutes" Classes="numeric" Grid.Column="4" Padding="8,4" MaxLength="3" />
 						</Grid>
-						<TextBlock Classes="caption" Text="Set the random interval range for notifications (5-360 minutes). E.g., Min: 30, Max: 120 means notifications appear randomly between 30-120 minutes." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Set the minimum and maximum time between reminders. Both values can range from 5 to 360 minutes." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<TextBlock Text="Notification category:" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8" />
 						<ComboBox x:Name="cmbNotificationCategory" AutomationProperties.Name="Notification category" Margin="0,0,0,6" ItemsSource="{Binding NotificationCategories}" SelectedItem="{Binding NotificationCategory}" />
-						<TextBlock Classes="caption" Text="Choose which category to show in notifications. 'Same as startup' uses your default category setting." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+						<TextBlock Classes="caption" Text="Choose a category for notification images, or select Same as startup to use your default category." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
 					</StackPanel>
 				</Border>
 				<Border Classes="SectionBorder">
 					<StackPanel>
 						<TextBlock Classes="section" Text="Advanced" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
-						<CheckBox x:Name="chkEnableDevTools" Content="Enable developer tools (F12)" IsChecked="{Binding Options[EnableDevTools].Value}" />
-						<TextBlock Classes="caption" Text="Allow browser developer tools (F12 on Windows, the page context menu elsewhere after a restart)." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkEnableDevTools" Content="Enable browser developer tools" IsChecked="{Binding Options[EnableDevTools].Value}" />
+						<TextBlock Classes="caption" Text="On Windows, press F12 to open developer tools. On macOS and Linux, restart the app and use the page's context menu." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
 					</StackPanel>
 				</Border>
 				<Border Classes="SectionBorder">
 					<StackPanel>
 						<TextBlock Classes="section" Text="Cache &amp; Data Management" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12" />
-						<CheckBox x:Name="chkClearCacheOnExit" Content="Clear cache and favicons automatically on exit" IsChecked="{Binding Options[ClearCacheOnExit].Value}" />
-						<TextBlock Classes="caption" Text="Automatically removes browser cache and favicon data when closing the application (does not clear browsing history)." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
+						<CheckBox x:Name="chkClearCacheOnExit" Content="Clear cache and favicons on exit" IsChecked="{Binding Options[ClearCacheOnExit].Value}" />
+						<TextBlock Classes="caption" Text="Clear the browser cache and saved site icons when you close the app. Your browsing history stays available." Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12" TextWrapping="Wrap" />
 						<Grid>
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="*" />
@@ -78,7 +78,7 @@
 								<ColumnDefinition Width="*" />
 							</Grid.ColumnDefinitions>
 							<Button Grid.Column="0" Content="Clear browser cache" Click="ClearCache_Click" />
-							<Button Grid.Column="2" Content="Delete favicons" Click="ClearFavicons_Click" />
+							<Button Grid.Column="2" Content="Clear favicons and cookies" Click="ClearFavicons_Click" />
 							<Button Grid.Column="4" Content="Clear browsing history" Click="ClearHistory_Click" />
 						</Grid>
 					</StackPanel>

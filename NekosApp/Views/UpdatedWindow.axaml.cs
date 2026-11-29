@@ -17,7 +17,7 @@ public partial class UpdatedWindow : Window
 		InitializeComponent();
 		if (!Program.IsStorePackage)
 		{
-			ReleaseNotes.Text = "The application has been successfully updated to the latest version! To learn about the new features, improvements, or fixes included in this release, please visit the releases page on GitHub.";
+			ReleaseNotes.Text = "Visit the GitHub releases page to see what changed in this release.";
 			StoreButton.Content = "View releases";
 		}
 

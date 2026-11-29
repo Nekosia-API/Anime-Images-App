@@ -21,6 +21,7 @@ internal static partial class NekosiaService
 
 	public static async Task<NekosiaResponse> FetchAsync(string category, CancellationToken cancellationToken, bool compressedPreview = false)
 	{
+		if (string.IsNullOrEmpty(category)) category = "random";
 		var query = new List<string>();
 		string session = ConfigHelper.GetSetting("SessionType", "1");
 		if (session == "1" && !string.IsNullOrEmpty(SessionHelper.SessionId))

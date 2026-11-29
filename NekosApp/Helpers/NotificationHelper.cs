@@ -15,45 +15,45 @@ internal static partial class NotificationHelper
 
 	private static readonly (string Title, string Message)[] NotificationMessages =
 	[
-		("Time for a break!", "Your eyes deserve a moment of rest~ I prepared something cute for you!"),
+		("Time for a break!", "Give your eyes a little break. I found something cute for you~"),
 		("Hey!", "I have something sweet for you! A little gift to brighten your day~"),
-		("Hey, senpai!", "How about some tea and a cute picture? Perfect combo for a little break!"),
+		("Hey, senpai!", "How about a cup of tea and a cute picture? Sounds like a good break to me!"),
 		("*poke*", "Psst~ I brought you a dose of kawaii! Hope you like it~"),
 		("Moe moe kyun~!", "You deserve a moment of relaxation! Treat yourself to something cute~"),
-		("Hey hey~!", "Don't forget about yourself! I prepared a little gift just for you~"),
+		("Hey hey~!", "Take a little time for yourself. I brought you a gift~"),
 		("Konnichiwa~!", "Your daily dose of sweetness is waiting! Hope I can cheer you up~"),
-		("Hello hello~", "Something beautiful is waiting for you! Take a little break and look~"),
-		("Sweet alert!", "Time for a moment for yourself~ A cozy picture is waiting to cheer you up!"),
+		("Hello hello~", "Take a little break and see the lovely picture I found for you~"),
+		("Sweet alert!", "Take a moment for yourself. I found a cozy picture to cheer you up~"),
 		("Kawaii!", "A cozy picture just for you~ Hope it warms your heart!"),
 		("Attention~!", "Time for a little dose of happiness! A cute picture is waiting for you~"),
 		("I'm here~!", "I brought you something special~ Hope I can make you smile!"),
 		("Hug time~!", "We all need something nice sometimes~ Here's my gift for you!"),
-		("Kawaii magic~!", "Casting a good mood spell on you! Look at this cute picture~"),
+		("Kawaii magic~!", "I'm casting a little spell to brighten your day. Take a look~"),
 		("Postcard for you!", "Sending you some warmth and smiles~ Hope you like it!"),
-		("Relaxation time~!", "Take a breath and treat yourself to something nice for the eyes~"),
+		("Relaxation time~!", "Take a deep breath and enjoy a little anime art~"),
 		("Smile!", "I prepared something to warm your heart! Take a look~"),
 		("Surprise~!", "I have a surprise for you! A cute picture waiting to be discovered~"),
-		("Doki doki~!", "My heart beats with joy that I can show you this! Look~"),
+		("Doki doki~!", "I couldn't wait to show you this picture~"),
 		("Fluffy time~!", "Time for something fluffy and cute! A cozy picture is waiting~"),
-		("Anime time~!", "I found a beautiful illustration with a cute girl! Come, let me show you~"),
+		("Anime time~!", "I found a cute anime illustration. Want to see it?"),
 		("New picture~!", "A cute illustration is waiting! Hope you like it~"),
 		("Senpai, look!", "I have something you'll like! A cute picture straight from the anime world~"),
-		("Anime break~!", "Time for a moment with beautiful illustrations! I prepared something special~"),
-		("Kawaii delivery~!", "Sweetness package has arrived! Inside there's a cute anime girl~"),
+		("Anime break~!", "Take an anime break! I picked out an illustration for you~"),
+		("Kawaii delivery~!", "Special delivery! There's a cute anime illustration inside~"),
 		("Otaku moment~!", "Time for a dose of anime aesthetics! Check out this cute picture~"),
 		("Sugoi~!", "I found something amazing! This illustration is beautiful~"),
-		("Anime love~!", "Sending you some love from the anime world! A sweet girl is waiting~"),
-		("Cute overload~!", "Warning, high level of cuteness! This illustration is gorgeous~"),
-		("Moe alert~!", "High cuteness levels detected! This girl is wonderful~"),
+		("Anime love~!", "Sending a little love from the anime world with this illustration~"),
+		("Cute overload~!", "Warning: extreme cuteness ahead! This illustration is gorgeous~"),
+		("Moe alert~!", "Cuteness levels are off the charts in this picture~"),
 		("Break time~!", "You deserve a moment of relaxation! Here's a cute picture for you~"),
 		("Art time~!", "A beautiful illustration is waiting to be discovered! Take a little break~"),
 		("Gift~!", "I have something special for you! A cute picture to lift your mood~"),
 		("Aesthetic moment~!", "Time for a moment of beauty! I prepared something special for you~"),
 		("Sweet dreams~!", "A sweet illustration is waiting! Hope you like it~"),
 		("Sparkle time~!", "A sparkling picture for a wonderful person! That means you~"),
-		("Pastel vibes~!", "Something delicate and cute for your relaxation moment~"),
-		("Ribbon alert~!", "A cute surprise wrapped with a ribbon! Unwrap it~"),
-		("Heart delivery~!", "Delivering some love and a beautiful picture! Accept it~"),
+		("Pastel vibes~!", "Here's something soft and cute to enjoy on your break~"),
+		("Ribbon alert~!", "A cute surprise, all tied up with a ribbon. Go ahead and unwrap it~"),
+		("Heart delivery~!", "Here's a little love and a lovely picture for your day~"),
 		("So cute!", "This picture is so adorable! Take a look~")
 	];
 
@@ -111,8 +111,7 @@ internal static partial class NotificationHelper
 			try
 			{
 				string category = ConfigHelper.GetSetting("NotificationCategory", "_startup");
-				if (category == "_startup") category = ConfigHelper.GetSetting("DefaultCategory", "catgirl");
-				if (string.IsNullOrEmpty(category)) category = "catgirl";
+				if (category == "_startup") category = ConfigHelper.GetSetting("DefaultCategory");
 				NekosiaResponse response = await NekosiaService.FetchAsync(category, cancellationToken, true);
 				LastImage = response;
 				string? imageUrl = response.Image!.Compressed?.Url ?? response.Image.Original!.Url;

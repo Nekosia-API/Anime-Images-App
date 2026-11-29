@@ -98,7 +98,7 @@ public class App : Application
 			splash.Close();
 			main.Opacity = 1;
 			if (ConfigHelper.GetSetting("AutoLoadImage", "True") == "True")
-				await main.LoadInitialImageAsync(ConfigHelper.GetSetting("DefaultCategory", "catgirl"));
+				await main.LoadInitialImageAsync();
 			if (_exiting) return;
 			if (Program.ShouldShowWelcomeWindow()) await new WelcomeWindow().ShowDialog(main);
 			if (_exiting) return;

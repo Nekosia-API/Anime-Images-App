@@ -27,7 +27,7 @@
 		<Application Id="App" Executable="Nekosia API.exe" EntryPoint="Windows.FullTrustApplication">
 			<uap:VisualElements
 				DisplayName="Cute Anime Images"
-				Description="The best anime and nekos API for your projects! Let your projects thrive with anime magic and a touch of feline charm! Explore a wide range of endpoints tailored to all your anime-related needs."
+				Description="Browse anime images from the Nekosia API. Pick a category, revisit illustrations in your collection, and set optional reminders to take a break."
 				BackgroundColor="transparent"
 				Square150x150Logo="Assets\Square150x150Logo.png"
 				Square44x44Logo="Assets\Square44x44Logo.png">

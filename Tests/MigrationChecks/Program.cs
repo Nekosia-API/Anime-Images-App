@@ -47,7 +47,10 @@ try
 	Directory.CreateDirectory(TestProgram.AppData);
 	ImageIdsRepository.Initialize();
 	var response = await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
+	Check(handler.LastRequest!.AbsolutePath == "/api/v1/images/catgirl", "Explicit image category");
 	Check(handler.LastRequest!.Query.Contains("session=id&id=regression-session"), "Persistent session query");
+	await NekosiaService.FetchAsync("", CancellationToken.None);
+	Check(handler.LastRequest!.AbsolutePath == "/api/v1/images/random", "Random startup category");
 	ConfigHelper.SetSetting("SessionType", "2");
 	await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
 	Check(handler.LastRequest!.Query == "?session=ip", "IP session query");
@@ -58,7 +61,8 @@ try
 	await NekosiaService.FetchAsync("catgirl", CancellationToken.None);
 	Check(handler.LastRequest!.Query == "?compressed=true", "Compression without session");
 	ConfigHelper.SetSetting("CompressedImages", "False");
-	await NekosiaService.FetchAsync("catgirl", CancellationToken.None, true);
+	await NekosiaService.FetchAsync("", CancellationToken.None, true);
+	Check(handler.LastRequest!.AbsolutePath == "/api/v1/images/random", "Random reminder category");
 	Check(handler.LastRequest!.Query == "?compressed=true", "Compressed reminder preview");
 	var invalidRejected = false;
 	try { NekosiaService.Validate(new NekosiaResponse { Id = "bad", Image = new ImageUrls(new ImageDetail("http://example.com/image.jpg"), null) }); }

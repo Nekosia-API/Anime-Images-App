@@ -93,7 +93,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 	}
 	public string? SourceUrl => CurrentImage?.Source?.Url;
 	public string? ImageId => CurrentImage?.Id;
-	public string? BooruTooltip => CurrentImage == null ? null : $"If you want to add images to folders, comment on them, etc., register with the Nekosia service. Image ID: {CurrentImage.Id}";
+	public string? BooruTooltip => CurrentImage == null ? null : $"Create a Nekosia account to organize images into folders and leave comments. Image ID: {CurrentImage.Id}";
 
 	public void Dispose()
 	{
@@ -136,7 +136,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 		Status = "Finding a little inspiration...";
 		try
 		{
-			NekosiaResponse response = await NekosiaService.FetchAsync(string.IsNullOrEmpty(category) ? "catgirl" : category, request.Token);
+			NekosiaResponse response = await NekosiaService.FetchAsync(category, request.Token);
 			await DisplayAsync(response, request.Token);
 		}
 		catch (OperationCanceledException) when (request.IsCancellationRequested)
@@ -167,7 +167,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 		Anime = response.Anime?.Title ?? "-";
 		Character = response.Anime?.Character ?? "-";
 		Tags = response.Tags is { Length: > 0 } ? string.Join(", ", response.Tags) : "-";
-		Copyright = response.Attribution?.Copyright ?? "Nekosia API does not claim any copyrights to any illustrations.";
+		Copyright = response.Attribution?.Copyright ?? "Nekosia API does not claim copyright over the illustrations.";
 		SourceDisplay = response.Source?.Url is { } source
 			? source.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ? source[8..]
 			: source.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ? source[7..] : source
